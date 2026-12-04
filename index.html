@@ -538,7 +538,7 @@
                 <svg class="w-4 h-4 shrink-0 text-emerald-600" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.97.57 3.81 1.56 5.36L2 22l4.78-1.52A9.97 9.97 0 0012.03 22C17.56 22 22 17.52 22 12S17.56 2 12.03 2zm5.82 14.12c-.25.7-1.45 1.34-2.01 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.74-.65-3.06-1.32-5.05-4.43-5.2-4.63-.15-.21-1.24-1.65-1.24-3.15s.78-2.23 1.06-2.53c.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.53.25.6.86 2.09.94 2.24.08.15.13.33.02.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.21.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/>
                 </svg>
-                Copiar para WhatsApp
+                <span id="btn-copy-whatsapp-label">Copiar para WhatsApp</span>
               </button>
 
               <button
@@ -557,8 +557,147 @@
           </div>
         </div>
 
-        <!-- ABA 1: Lista de Eventos no Modo Admin -->
-        <div id="admin-tab-events-panel" class="space-y-7">
+        <!-- ABA 1: Calendário, Filtros e Lista de Eventos no Modo Admin -->
+        <div id="admin-tab-events-panel" class="space-y-6">
+          <!-- Calendário Visual Interativo (Admin) -->
+          <div class="tpf-card rounded-lg overflow-hidden">
+            <button
+              id="btn-toggle-admin-calendar"
+              type="button"
+              aria-expanded="false"
+              class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-gray-50/70 transition"
+            >
+              <div class="flex items-center gap-2.5 min-w-0">
+                <svg class="w-4 h-4 text-gold-500 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span class="text-sm font-medium text-gray-900">Calendário da Escala</span>
+                <span id="admin-calendar-selected-pill" class="hidden px-2 py-0.5 rounded-md bg-gold-50 border border-gold-200 text-gold-700 text-[11px] font-medium"></span>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="hidden sm:flex items-center gap-3 text-[11px] text-gray-400">
+                  <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Vagas abertas</span>
+                  <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-500"></span>Completo</span>
+                </div>
+                <svg id="admin-calendar-chevron" class="w-4 h-4 text-gray-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </button>
+
+            <div id="admin-calendar-body" class="hidden border-t border-gray-100 px-4 py-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <button
+                  id="btn-admin-cal-prev"
+                  type="button"
+                  aria-label="Mês anterior"
+                  class="p-2 rounded-lg border border-gray-200 bg-white hover:bg-gray-50 text-gray-600 transition"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+
+                <h3 id="admin-calendar-month-label" class="text-sm font-semibold text-gray-900 capitalize"></h3>
+
+                <button
+                  id="btn-admin-cal-next"
+                  type="button"
+                  aria-label="Próximo mês"
+                  class="p-2 rounded-lg border border-gray-200 bg-white hover:bg-gray-50 text-gray-600 transition"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-medium text-gray-400 uppercase tracking-wider">
+                <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+              </div>
+
+              <div id="admin-calendar-days-grid" class="grid grid-cols-7 gap-1.5"></div>
+
+              <div class="pt-2 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-500">
+                <div class="flex items-center gap-3">
+                  <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Vagas abertas</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-500"></span>100% preenchido</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-gray-300"></span>Sem evento</span>
+                </div>
+                <button
+                  id="btn-admin-clear-date-filter"
+                  type="button"
+                  class="hidden text-xs font-medium text-gold-700 hover:text-gold-600 underline underline-offset-2"
+                >
+                  Limpar filtro de data
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Busca, Seletor Rápido de Data e Filtros de Status (Admin) -->
+          <div class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2.5">
+              <div class="relative">
+                <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+                </svg>
+                <input
+                  id="admin-search"
+                  type="search"
+                  placeholder="Filtrar pessoa escalada, cliente, local ou função..."
+                  class="tpf-input w-full pl-10 pr-4 rounded-lg bg-white border border-gray-200 text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-500 shadow-sm"
+                />
+              </div>
+
+              <input
+                id="admin-date-picker"
+                type="date"
+                aria-label="Filtrar por data específica no painel admin"
+                class="tpf-input px-3 rounded-lg bg-white border border-gray-200 text-gray-700 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-500 shadow-sm"
+              />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-medium uppercase tracking-wider text-gray-400 mr-0.5">Data:</span>
+              <button type="button" data-admin-date-mode="all" class="admin-date-mode-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">
+                Todas as datas
+              </button>
+              <button type="button" data-admin-date-mode="today" class="admin-date-mode-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">
+                Hoje
+              </button>
+              <button type="button" data-admin-date-mode="upcoming" class="admin-date-mode-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">
+                Próximos dias
+              </button>
+              <button
+                id="btn-admin-clear-date-inline"
+                type="button"
+                class="hidden px-3 py-1.5 rounded-lg text-xs font-medium bg-gold-50 border border-gold-300 text-gold-700 hover:bg-gold-100 transition"
+              >
+                Limpar filtro de data &times;
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="Filtrar eventos por status no painel admin">
+              <button type="button" data-admin-filter="all" class="admin-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition">
+                Todos
+              </button>
+              <button type="button" data-admin-filter="open" class="admin-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition">
+                Vagas Abertas
+              </button>
+              <button type="button" data-admin-filter="full" class="admin-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition">
+                Completos
+              </button>
+              <button type="button" data-admin-filter="past" class="admin-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition">
+                Passados
+              </button>
+            </div>
+
+            <!-- Aviso discreto quando há filtro ativo no Admin (informa o escopo do WhatsApp) -->
+            <div id="admin-active-filter-bar" class="hidden rounded-lg bg-gold-50/70 border border-gold-200 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-gold-800">
+              <span id="admin-active-filter-text"></span>
+              <button id="btn-admin-clear-all-filters" type="button" class="font-medium underline underline-offset-2 text-gold-700 hover:text-gold-600">
+                Limpar todos os filtros
+              </button>
+            </div>
+          </div>
+
           <div id="admin-events-container" class="space-y-9">
             <!-- Renderizado dinamicamente -->
           </div>
@@ -1868,6 +2007,13 @@
       calendarYear: _todayInit.getFullYear(),
       calendarMonth: _todayInit.getMonth(),
       searchQuery: '',
+      adminFilter: 'all', // 'all' | 'open' | 'full' | 'past'
+      adminDateMode: 'all', // 'all' | 'today' | 'upcoming' | 'specific'
+      adminSelectedDate: '',
+      adminCalendarOpen: false,
+      adminCalendarYear: _todayInit.getFullYear(),
+      adminCalendarMonth: _todayInit.getMonth(),
+      adminSearchQuery: '',
       lastMemberId: '',
       activeClaim: null,
       confirmCallback: null,
@@ -2108,7 +2254,8 @@
           const slotsHtml = slots
             .map((slot) => {
               if (slot.ocupante) {
-                const canRemoveSlot = isAdminMode || !isPast;
+                // Remoção de nomes permitida exclusivamente para a dona no Painel Admin
+                const canRemoveSlot = isAdminMode;
                 return `
                   <div class="flex items-center justify-between gap-3 rounded-lg bg-[#F3F4F6] px-3.5 py-2.5">
                     <div class="flex items-center gap-2.5 min-w-0">
@@ -2127,12 +2274,12 @@
                         ? `
                           <button
                             type="button"
-                            data-action="${isAdminMode ? 'admin-remove-slot' : 'member-cancel-slot'}"
+                            data-action="admin-remove-slot"
                             data-event-id="${escapeHtml(evt.id)}"
                             data-slot-id="${escapeHtml(slot.id)}"
                             class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-gray-400 hover:text-red-600 hover:bg-white transition shrink-0 min-h-[36px]"
                           >
-                            ${isAdminMode ? 'Remover' : 'Desistir'}
+                            Remover
                           </button>
                         `
                         : ''
@@ -2325,9 +2472,9 @@
       }
 
       if (!events || events.length === 0) {
-        const hasSearchOrFilter =
-          !isAdminMode &&
-          (state.searchQuery.trim() !== '' || state.teamFilter !== 'all' || state.dateMode !== 'all');
+        const hasSearchOrFilter = isAdminMode
+          ? hasActiveAdminFilter()
+          : state.searchQuery.trim() !== '' || state.teamFilter !== 'all' || state.dateMode !== 'all';
         container.innerHTML = `
           <div class="tpf-card rounded-lg p-10 text-center">
             <div class="w-11 h-11 rounded-lg bg-gold-50 border border-gold-200/80 text-gold-500 flex items-center justify-center mx-auto mb-3.5">
@@ -2340,10 +2487,10 @@
             </h3>
             <p class="text-sm text-gray-500 mt-1.5 max-w-sm mx-auto leading-relaxed">
               ${
-                isAdminMode
-                  ? 'Clique em "Novo Evento" acima ou em "Adicionar eventos de exemplo" abaixo para começar.'
-                  : hasSearchOrFilter
-                    ? 'Tente limpar a busca ou trocar o filtro para visualizar outros eventos.'
+                hasSearchOrFilter
+                  ? 'Tente limpar a busca ou trocar o filtro de data/status para visualizar outros eventos.'
+                  : isAdminMode
+                    ? 'Clique em "Novo Evento" acima ou em "Adicionar eventos de exemplo" abaixo para começar.'
                     : 'Assim que a coordenação publicar novos eventos, eles aparecerão aqui automaticamente.'
               }
             </p>
@@ -2382,29 +2529,38 @@
       'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
     ];
 
-    function renderCalendar() {
-      const body = $('calendar-body');
-      const chevron = $('calendar-chevron');
-      const toggleBtn = $('btn-toggle-calendar');
+    function renderCalendarForScope(scope) {
+      const isAdmin = scope === 'admin';
+      const body = $(isAdmin ? 'admin-calendar-body' : 'calendar-body');
+      const chevron = $(isAdmin ? 'admin-calendar-chevron' : 'calendar-chevron');
+      const toggleBtn = $(isAdmin ? 'btn-toggle-admin-calendar' : 'btn-toggle-calendar');
+      const monthLabel = $(isAdmin ? 'admin-calendar-month-label' : 'calendar-month-label');
+      const selectedPill = $(isAdmin ? 'admin-calendar-selected-pill' : 'calendar-selected-pill');
+      const clearCalBtn = $(isAdmin ? 'btn-admin-clear-date-filter' : 'btn-clear-date-filter');
+      const clearInlineBtn = $(isAdmin ? 'btn-admin-clear-date-inline' : 'btn-clear-date-inline');
+      const datePicker = $(isAdmin ? 'admin-date-picker' : 'team-date-picker');
+      const grid = $(isAdmin ? 'admin-calendar-days-grid' : 'calendar-days-grid');
+
+      const isOpen = isAdmin ? state.adminCalendarOpen : state.calendarOpen;
+      const calYear = isAdmin ? state.adminCalendarYear : state.calendarYear;
+      const calMonth = isAdmin ? state.adminCalendarMonth : state.calendarMonth;
+      const dateMode = isAdmin ? state.adminDateMode : state.dateMode;
+      const selectedDate = isAdmin ? state.adminSelectedDate : state.selectedDate;
+      const hasSpecificDate = dateMode === 'specific' && Boolean(selectedDate);
+
       if (body && chevron && toggleBtn) {
-        body.classList.toggle('hidden', !state.calendarOpen);
-        chevron.classList.toggle('rotate-180', state.calendarOpen);
-        toggleBtn.setAttribute('aria-expanded', String(state.calendarOpen));
+        body.classList.toggle('hidden', !isOpen);
+        chevron.classList.toggle('rotate-180', isOpen);
+        toggleBtn.setAttribute('aria-expanded', String(isOpen));
       }
 
-      const monthLabel = $('calendar-month-label');
       if (monthLabel) {
-        monthLabel.textContent = `${MONTH_NAMES_PT[state.calendarMonth]} ${state.calendarYear}`;
+        monthLabel.textContent = `${MONTH_NAMES_PT[calMonth]} ${calYear}`;
       }
-
-      const selectedPill = $('calendar-selected-pill');
-      const clearCalBtn = $('btn-clear-date-filter');
-      const clearInlineBtn = $('btn-clear-date-inline');
-      const hasSpecificDate = state.dateMode === 'specific' && Boolean(state.selectedDate);
 
       if (selectedPill) {
         if (hasSpecificDate) {
-          selectedPill.textContent = Rules.formatShortDate(state.selectedDate);
+          selectedPill.textContent = Rules.formatShortDate(selectedDate);
           selectedPill.classList.remove('hidden');
         } else {
           selectedPill.classList.add('hidden');
@@ -2413,9 +2569,8 @@
       if (clearCalBtn) clearCalBtn.classList.toggle('hidden', !hasSpecificDate);
       if (clearInlineBtn) clearInlineBtn.classList.toggle('hidden', !hasSpecificDate);
 
-      const datePicker = $('team-date-picker');
-      if (datePicker && datePicker.value !== (hasSpecificDate ? state.selectedDate : '')) {
-        datePicker.value = hasSpecificDate ? state.selectedDate : '';
+      if (datePicker && datePicker.value !== (hasSpecificDate ? selectedDate : '')) {
+        datePicker.value = hasSpecificDate ? selectedDate : '';
       }
 
       // Mapeia status de cada data ('open' = verde | 'full' = vermelho)
@@ -2433,11 +2588,10 @@
         }
       }
 
-      const grid = $('calendar-days-grid');
       if (!grid) return;
 
-      const firstDayWeekday = new Date(state.calendarYear, state.calendarMonth, 1).getDay();
-      const daysInMonth = new Date(state.calendarYear, state.calendarMonth + 1, 0).getDate();
+      const firstDayWeekday = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
       const todayStr = Rules.getTodayDateStr();
 
       const cells = [];
@@ -2446,12 +2600,12 @@
       }
 
       for (let day = 1; day <= daysInMonth; day++) {
-        const yyyy = state.calendarYear;
-        const mm = String(state.calendarMonth + 1).padStart(2, '0');
+        const yyyy = calYear;
+        const mm = String(calMonth + 1).padStart(2, '0');
         const dd = String(day).padStart(2, '0');
         const dateStr = `${yyyy}-${mm}-${dd}`;
         const status = dayStatusMap.get(dateStr);
-        const isSelected = hasSpecificDate && state.selectedDate === dateStr;
+        const isSelected = hasSpecificDate && selectedDate === dateStr;
         const isToday = dateStr === todayStr;
 
         let cellClasses = 'bg-gray-50/70 text-gray-500 border-transparent hover:border-gray-200 hover:bg-gray-100/70';
@@ -2487,46 +2641,74 @@
       grid.innerHTML = cells.join('');
     }
 
-    function setSpecificDateFilter(dateStr) {
-      if (!dateStr) {
-        state.dateMode = 'all';
-        state.selectedDate = '';
-      } else {
-        state.dateMode = 'specific';
-        state.selectedDate = dateStr;
-        const [y, m] = dateStr.split('-').map(Number);
-        if (y && m) {
-          state.calendarYear = y;
-          state.calendarMonth = m - 1;
-        }
-      }
-      renderCalendar();
-      renderDateModeButtons();
-      renderGroupedEvents($('team-events-container'), getFilteredTeamEvents(), false);
+    function renderCalendar() {
+      renderCalendarForScope('team');
     }
 
-    function getFilteredTeamEvents() {
-      const query = Rules.normalizeName(state.searchQuery);
+    function renderAdminCalendar() {
+      renderCalendarForScope('admin');
+    }
+
+    function setSpecificDateFilter(dateStr, scope = 'team') {
+      const isAdmin = scope === 'admin';
+      if (!dateStr) {
+        if (isAdmin) {
+          state.adminDateMode = 'all';
+          state.adminSelectedDate = '';
+        } else {
+          state.dateMode = 'all';
+          state.selectedDate = '';
+        }
+      } else {
+        const [y, m] = dateStr.split('-').map(Number);
+        if (isAdmin) {
+          state.adminDateMode = 'specific';
+          state.adminSelectedDate = dateStr;
+          if (y && m) {
+            state.adminCalendarYear = y;
+            state.adminCalendarMonth = m - 1;
+          }
+        } else {
+          state.dateMode = 'specific';
+          state.selectedDate = dateStr;
+          if (y && m) {
+            state.calendarYear = y;
+            state.calendarMonth = m - 1;
+          }
+        }
+      }
+
+      if (isAdmin) {
+        renderAdminEventsSection();
+      } else {
+        renderCalendar();
+        renderDateModeButtons();
+        renderGroupedEvents($('team-events-container'), getFilteredTeamEvents(), false);
+      }
+    }
+
+    function filterEventsByConfig(events, { searchQuery, dateMode, selectedDate, statusFilter }) {
+      const query = Rules.normalizeName(searchQuery);
       const todayStr = Rules.getTodayDateStr();
 
-      return state.events.filter((evt) => {
+      return events.filter((evt) => {
         const vagas = evt.vagas || [];
         const openCount = vagas.filter((v) => !v.ocupante).length;
         const isPast = Rules.isEventPast(evt);
 
         // Filtro por data
-        if (state.dateMode === 'specific' && state.selectedDate) {
-          if (evt.data !== state.selectedDate) return false;
-        } else if (state.dateMode === 'today') {
+        if (dateMode === 'specific' && selectedDate) {
+          if (evt.data !== selectedDate) return false;
+        } else if (dateMode === 'today') {
           if (evt.data !== todayStr) return false;
-        } else if (state.dateMode === 'upcoming') {
+        } else if (dateMode === 'upcoming') {
           if (evt.data < todayStr || isPast) return false;
         }
 
         // Filtro por status
-        if (state.teamFilter === 'open' && (isPast || openCount === 0)) return false;
-        if (state.teamFilter === 'full' && (vagas.length === 0 || openCount > 0)) return false;
-        if (state.teamFilter === 'past' && !isPast) return false;
+        if (statusFilter === 'open' && (isPast || openCount === 0)) return false;
+        if (statusFilter === 'full' && (vagas.length === 0 || openCount > 0)) return false;
+        if (statusFilter === 'past' && !isPast) return false;
 
         if (!query) return true;
 
@@ -2541,6 +2723,32 @@
           .map(Rules.normalizeName)
           .join(' ');
         return haystack.includes(query);
+      });
+    }
+
+    function getFilteredTeamEvents() {
+      return filterEventsByConfig(state.events, {
+        searchQuery: state.searchQuery,
+        dateMode: state.dateMode,
+        selectedDate: state.selectedDate,
+        statusFilter: state.teamFilter
+      });
+    }
+
+    function hasActiveAdminFilter() {
+      return (
+        state.adminSearchQuery.trim() !== '' ||
+        state.adminDateMode !== 'all' ||
+        state.adminFilter !== 'all'
+      );
+    }
+
+    function getFilteredAdminEvents() {
+      return filterEventsByConfig(state.events, {
+        searchQuery: state.adminSearchQuery,
+        dateMode: state.adminDateMode,
+        selectedDate: state.adminSelectedDate,
+        statusFilter: state.adminFilter
       });
     }
 
@@ -2560,6 +2768,54 @@
           ? 'team-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition bg-gold-50 text-gold-700 border border-gold-400'
           : 'team-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white text-gray-500 border border-gray-200 hover:border-gray-300 hover:text-gray-800';
       });
+    }
+
+    function renderAdminFilterControls(filteredCount) {
+      document.querySelectorAll('.admin-date-mode-btn').forEach((btn) => {
+        const active = btn.dataset.adminDateMode === state.adminDateMode;
+        btn.className = active
+          ? 'admin-date-mode-btn px-3 py-1.5 rounded-lg text-xs font-medium transition bg-gray-900 text-white border border-gray-900'
+          : 'admin-date-mode-btn px-3 py-1.5 rounded-lg text-xs font-medium transition bg-white text-gray-500 border border-gray-200 hover:border-gray-300 hover:text-gray-800';
+      });
+
+      document.querySelectorAll('.admin-filter-btn').forEach((btn) => {
+        const active = btn.dataset.adminFilter === state.adminFilter;
+        btn.className = active
+          ? 'admin-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition bg-gold-50 text-gold-700 border border-gold-400'
+          : 'admin-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white text-gray-500 border border-gray-200 hover:border-gray-300 hover:text-gray-800';
+      });
+
+      const searchInput = $('admin-search');
+      if (searchInput && searchInput.value !== state.adminSearchQuery) {
+        searchInput.value = state.adminSearchQuery;
+      }
+
+      const isFiltered = hasActiveAdminFilter();
+      const filterBar = $('admin-active-filter-bar');
+      const filterText = $('admin-active-filter-text');
+      const waLabel = $('btn-copy-whatsapp-label');
+
+      if (filterBar && filterText) {
+        if (isFiltered) {
+          filterText.innerHTML = `Exibindo <strong>${filteredCount}</strong> de <strong>${state.events.length}</strong> ${state.events.length === 1 ? 'evento' : 'eventos'} &middot; O botão do WhatsApp enviará apenas os filtrados.`;
+          filterBar.classList.remove('hidden');
+        } else {
+          filterBar.classList.add('hidden');
+        }
+      }
+
+      if (waLabel) {
+        waLabel.textContent = isFiltered
+          ? `Copiar para WhatsApp (${filteredCount})`
+          : 'Copiar para WhatsApp';
+      }
+    }
+
+    function renderAdminEventsSection() {
+      const filtered = getFilteredAdminEvents();
+      renderAdminCalendar();
+      renderAdminFilterControls(filtered.length);
+      renderGroupedEvents($('admin-events-container'), filtered, true);
     }
 
     function renderAdminTeamList() {
@@ -2691,7 +2947,7 @@
 
       renderAdminTeamList();
       if (isEventsTab) {
-        renderGroupedEvents($('admin-events-container'), state.events, true);
+        renderAdminEventsSection();
       }
     }
 
@@ -2883,28 +3139,26 @@
       });
     }
 
-    function requestRemoveSlot(eventId, slotId, isAdminAction) {
+    function requestRemoveSlot(eventId, slotId) {
+      if (!state.isAdminAuthenticated) {
+        showToast('Apenas a coordenação (Área da Dona) pode remover nomes da escala.', 'error');
+        return;
+      }
+
       const evt = state.events.find((e) => e.id === eventId);
       if (!evt) return;
       const slot = (evt.vagas || []).find((v) => v.id === slotId);
       if (!slot || !slot.ocupante) return;
 
       openConfirmModal({
-        title: isAdminAction ? 'Remover colaborador da vaga?' : 'Confirmar desistência?',
-        message: isAdminAction
-          ? `Deseja remover ${slot.ocupante} da função "${slot.funcao}" no evento "${evt.cliente}"? A vaga ficará livre imediatamente para toda a equipe.`
-          : `${slot.ocupante}, tem certeza que deseja cancelar sua participação como "${slot.funcao}" no evento "${evt.cliente}"?`,
-        confirmLabel: isAdminAction ? 'Sim, remover' : 'Sim, desistir da vaga',
+        title: 'Remover colaborador da vaga?',
+        message: `Deseja remover ${slot.ocupante} da função "${slot.funcao}" no evento "${evt.cliente}"? A vaga ficará livre imediatamente para toda a equipe.`,
+        confirmLabel: 'Sim, remover',
         onConfirm: async () => {
           try {
             const res = await dataStore.removeSlot(eventId, slotId);
             if (res.ok) {
-              showToast(
-                isAdminAction
-                  ? `${res.previousMember} foi removido(a) da vaga.`
-                  : `Desistência registrada. A vaga de ${slot.funcao} está livre novamente.`,
-                'info'
-              );
+              showToast(`${res.previousMember} foi removido(a) da vaga.`, 'info');
             }
           } catch (err) {
             console.error('[Firestore] Erro ao liberar vaga:', err);
@@ -3277,10 +3531,23 @@
     }
 
     async function handleCopyWhatsApp() {
-      const text = Rules.formatScheduleForWhatsApp(state.events);
+      const eventsToExport = getFilteredAdminEvents();
+      const isFiltered = hasActiveAdminFilter();
+
+      if (eventsToExport.length === 0) {
+        showToast('Nenhum evento encontrado com os filtros atuais para copiar.', 'info');
+        return;
+      }
+
+      const text = Rules.formatScheduleForWhatsApp(eventsToExport);
       const copied = await copyTextToClipboard(text);
       if (copied) {
-        showToast('Escala copiada! Agora é só colar no grupo do WhatsApp.', 'success');
+        showToast(
+          isFiltered
+            ? `Escala filtrada (${eventsToExport.length} ${eventsToExport.length === 1 ? 'evento' : 'eventos'}) copiada para o WhatsApp!`
+            : 'Escala copiada! Agora é só colar no grupo do WhatsApp.',
+          'success'
+        );
       } else {
         openWhatsAppPreviewModal();
         showToast('Selecione e copie o texto abaixo para o WhatsApp.', 'info');
@@ -3288,7 +3555,12 @@
     }
 
     function openWhatsAppPreviewModal() {
-      const text = Rules.formatScheduleForWhatsApp(state.events);
+      const eventsToExport = getFilteredAdminEvents();
+      if (eventsToExport.length === 0) {
+        showToast('Nenhum evento encontrado com os filtros atuais.', 'info');
+        return;
+      }
+      const text = Rules.formatScheduleForWhatsApp(eventsToExport);
       $('whatsapp-preview-text').value = text;
       $('btn-open-whatsapp-app').href = `https://wa.me/?text=${encodeURIComponent(text)}`;
       openModal('modal-whatsapp');
@@ -3467,6 +3739,76 @@
         });
       });
 
+      // Calendário e Filtros do Painel Admin (refletem no botão do WhatsApp)
+      $('btn-toggle-admin-calendar').addEventListener('click', () => {
+        state.adminCalendarOpen = !state.adminCalendarOpen;
+        renderAdminCalendar();
+      });
+
+      $('btn-admin-cal-prev').addEventListener('click', () => {
+        state.adminCalendarMonth -= 1;
+        if (state.adminCalendarMonth < 0) {
+          state.adminCalendarMonth = 11;
+          state.adminCalendarYear -= 1;
+        }
+        renderAdminCalendar();
+      });
+
+      $('btn-admin-cal-next').addEventListener('click', () => {
+        state.adminCalendarMonth += 1;
+        if (state.adminCalendarMonth > 11) {
+          state.adminCalendarMonth = 0;
+          state.adminCalendarYear += 1;
+        }
+        renderAdminCalendar();
+      });
+
+      $('admin-calendar-days-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cal-date]');
+        if (!btn) return;
+        const clickedDate = btn.dataset.calDate;
+        if (state.adminDateMode === 'specific' && state.adminSelectedDate === clickedDate) {
+          setSpecificDateFilter('', 'admin');
+        } else {
+          setSpecificDateFilter(clickedDate, 'admin');
+        }
+      });
+
+      $('btn-admin-clear-date-filter').addEventListener('click', () => setSpecificDateFilter('', 'admin'));
+      $('btn-admin-clear-date-inline').addEventListener('click', () => setSpecificDateFilter('', 'admin'));
+
+      $('admin-date-picker').addEventListener('change', (e) => {
+        setSpecificDateFilter(e.target.value, 'admin');
+      });
+
+      document.querySelectorAll('.admin-date-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.adminDateMode = btn.dataset.adminDateMode;
+          state.adminSelectedDate = '';
+          renderAdminEventsSection();
+        });
+      });
+
+      $('admin-search').addEventListener('input', (e) => {
+        state.adminSearchQuery = e.target.value;
+        renderAdminEventsSection();
+      });
+
+      document.querySelectorAll('.admin-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.adminFilter = btn.dataset.adminFilter;
+          renderAdminEventsSection();
+        });
+      });
+
+      $('btn-admin-clear-all-filters').addEventListener('click', () => {
+        state.adminSearchQuery = '';
+        state.adminDateMode = 'all';
+        state.adminSelectedDate = '';
+        state.adminFilter = 'all';
+        renderAdminEventsSection();
+      });
+
       // Cadastro oficial de membros da equipe
       $('team-member-form').addEventListener('submit', handleAddTeamMember);
       $('btn-seed-team-demo').addEventListener('click', () => {
@@ -3497,8 +3839,7 @@
         if (actionBtn) {
           const { action, eventId, slotId, memberId } = actionBtn.dataset;
           if (action === 'open-claim') openClaimModal(eventId, slotId);
-          else if (action === 'member-cancel-slot') requestRemoveSlot(eventId, slotId, false);
-          else if (action === 'admin-remove-slot') requestRemoveSlot(eventId, slotId, true);
+          else if (action === 'admin-remove-slot') requestRemoveSlot(eventId, slotId);
           else if (action === 'admin-edit-event') {
             const evt = state.events.find((item) => item.id === eventId);
             if (evt) openEventFormModal(evt);
