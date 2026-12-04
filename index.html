@@ -142,7 +142,7 @@
     }
 
     @keyframes tpfToastIn {
-      from { opacity: 0; transform: translateY(12px); }
+      from { opacity: 0; transform: translateY(-10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -166,35 +166,50 @@
     }
   </style>
 </head>
-<body class="bg-[#F9FAFB] text-gray-800 antialiased selection:bg-gold-100 selection:text-gold-700">
+<body class="min-h-screen flex flex-col bg-[#F9FAFB] text-gray-800 antialiased selection:bg-gold-100 selection:text-gold-700">
 
   <!-- ====================================================================== -->
-  <!-- CABEÇALHO LIMPO E MINIMALISTA                                          -->
+  <!-- CABEÇALHO LIMPO COM COROA DOURADA E RECARREGAMENTO AO CLICAR           -->
   <!-- ====================================================================== -->
-  <header class="bg-white border-b border-gray-200 sticky top-0 z-30">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-3">
-      <!-- Marca -->
-      <div class="flex items-center gap-3 min-w-0">
-        <span class="w-8 h-8 rounded-lg bg-gold-50 border border-gold-200/80 text-gold-500 flex items-center justify-center shrink-0" aria-hidden="true">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.6 3.9L17.5 8.5l-3.9 1.6L12 14l-1.6-3.9L6.5 8.5l3.9-1.6L12 3z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 19h14" />
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-30 shrink-0">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 min-h-[72px] py-2.5 flex items-center justify-between gap-3">
+      <!-- Marca clicável (recarrega a página) -->
+      <button
+        id="btn-brand-reload"
+        type="button"
+        title="Recarregar escala"
+        class="group flex items-center gap-3 min-w-0 text-left cursor-pointer rounded-lg py-1 pr-2 -ml-1 pl-1 transition hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-gold-400/30"
+      >
+        <!-- Coroa Dourada Elegante (SVG inline com acabamento fino) -->
+        <span class="w-10 h-10 rounded-lg bg-gold-50/90 border border-gold-200/80 flex items-center justify-center shrink-0 transition group-hover:border-gold-400 group-hover:bg-gold-50" aria-hidden="true">
+          <svg class="w-6 h-6 text-gold-500" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5.5 22.5L3.5 11.5L10.2 15.8L16 7.5L21.8 15.8L28.5 11.5L26.5 22.5H5.5Z" stroke="#C59B27" stroke-width="1.6" stroke-linejoin="round" fill="url(#tpfCrownFill)" fill-opacity="0.22"/>
+            <path d="M6.5 25.5H25.5" stroke="#C59B27" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="16" cy="5.5" r="1.4" fill="#D4AF37"/>
+            <circle cx="3.5" cy="9.5" r="1.2" fill="#D4AF37"/>
+            <circle cx="28.5" cy="9.5" r="1.2" fill="#D4AF37"/>
+            <circle cx="16" cy="18.2" r="1.1" fill="#C59B27"/>
+            <defs>
+              <linearGradient id="tpfCrownFill" x1="3.5" y1="7.5" x2="28.5" y2="22.5" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#D4AF37"/>
+                <stop offset="1" stop-color="#C59B27"/>
+              </linearGradient>
+            </defs>
           </svg>
         </span>
         <div class="min-w-0">
-          <h1 class="font-serif text-2xl sm:text-[26px] font-medium tracking-wide text-gray-900 leading-none truncate">
+          <h1 class="font-serif text-2xl sm:text-[27px] font-semibold tracking-wide text-gray-900 leading-none truncate group-hover:text-gold-700 transition">
             Tudo Pra Festa
           </h1>
-          <div class="mt-1 flex items-center gap-2 text-[11px] text-gray-400 font-normal">
-            <span class="truncate">Escala de Equipe</span>
-            <span class="text-gray-300">&bull;</span>
-            <span id="sync-status-pill" class="inline-flex items-center gap-1.5 text-gray-500">
+          <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] tracking-[0.11em] uppercase text-gray-400 font-medium">
+            <span class="truncate">BUFFET EM DOMICÍLIO &bull; GESTÃO DE ESCALAS</span>
+            <span id="sync-status-pill" class="inline-flex items-center gap-1 text-[10px] normal-case tracking-normal text-gray-500">
               <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse"></span>
               <span>Conectando...</span>
             </span>
           </div>
         </div>
-      </div>
+      </button>
 
       <!-- Botão de Alternância Equipe / Área da Dona -->
       <button
@@ -209,9 +224,9 @@
   </header>
 
   <!-- ====================================================================== -->
-  <!-- CONTEÚDO PRINCIPAL                                                     -->
+  <!-- CONTEÚDO PRINCIPAL (flex-1 para garantir Sticky Footer)                -->
   <!-- ====================================================================== -->
-  <main class="max-w-3xl mx-auto px-4 sm:px-6 pt-7 pb-24">
+  <main class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 pt-7 pb-16">
 
     <!-- Resumo discreto em texto simples -->
     <div id="hero-summary" class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-gray-500">
@@ -239,7 +254,7 @@
     <!-- ==================================================================== -->
     <section id="view-team" aria-label="Escala da Equipe">
       <!-- Nota discreta da regra de 5 horas -->
-      <div class="mb-6 rounded-lg bg-white border border-gray-200 border-l-2 border-l-gold-500 px-4 py-3 flex items-start gap-3 text-xs sm:text-sm text-gray-600 shadow-sm">
+      <div class="mb-5 rounded-lg bg-white border border-gray-200 border-l-2 border-l-gold-500 px-4 py-3 flex items-start gap-3 text-xs sm:text-sm text-gray-600 shadow-sm">
         <svg class="w-4 h-4 text-gold-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
@@ -249,29 +264,143 @@
         </p>
       </div>
 
-      <!-- Busca e Filtros -->
+      <!-- Calendário Visual Interativo (Recolhível) -->
+      <div class="mb-5 tpf-card rounded-lg overflow-hidden">
+        <button
+          id="btn-toggle-calendar"
+          type="button"
+          aria-expanded="true"
+          class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-gray-50/70 transition"
+        >
+          <div class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 text-gold-500 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span class="text-sm font-medium text-gray-900">Calendário da Escala</span>
+            <span id="calendar-selected-pill" class="hidden px-2 py-0.5 rounded-md bg-gold-50 border border-gold-200 text-gold-700 text-[11px] font-medium"></span>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <div class="hidden sm:flex items-center gap-3 text-[11px] text-gray-400">
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Vagas abertas</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-500"></span>Completo</span>
+            </div>
+            <svg id="calendar-chevron" class="w-4 h-4 text-gray-400 transition-transform duration-200 rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+        </button>
+
+        <div id="calendar-body" class="border-t border-gray-100 px-4 py-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <button
+              id="btn-cal-prev"
+              type="button"
+              aria-label="Mês anterior"
+              class="p-2 rounded-lg border border-gray-200 bg-white hover:bg-gray-50 text-gray-600 transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+
+            <h3 id="calendar-month-label" class="text-sm font-semibold text-gray-900 capitalize">
+              <!-- Mês / Ano -->
+            </h3>
+
+            <button
+              id="btn-cal-next"
+              type="button"
+              aria-label="Próximo mês"
+              class="p-2 rounded-lg border border-gray-200 bg-white hover:bg-gray-50 text-gray-600 transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+
+          <!-- Dias da semana -->
+          <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-medium text-gray-400 uppercase tracking-wider">
+            <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+          </div>
+
+          <!-- Grade de dias -->
+          <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5">
+            <!-- Renderizado via JS -->
+          </div>
+
+          <!-- Legenda mobile + botão limpar data -->
+          <div class="pt-2 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-500">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Vagas abertas</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-500"></span>100% preenchido</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-gray-300"></span>Sem evento</span>
+            </div>
+            <button
+              id="btn-clear-date-filter"
+              type="button"
+              class="hidden text-xs font-medium text-gold-700 hover:text-gold-600 underline underline-offset-2"
+            >
+              Limpar filtro de data
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Busca, Seletor Rápido de Data e Filtros de Status -->
       <div class="mb-7 space-y-3">
-        <div class="relative">
-          <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
-          </svg>
+        <!-- Busca por texto + Seletor de data -->
+        <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2.5">
+          <div class="relative">
+            <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <input
+              id="team-search"
+              type="search"
+              placeholder="Buscar pessoa escalada, cliente, local ou função..."
+              class="tpf-input w-full pl-10 pr-4 rounded-lg bg-white border border-gray-200 text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-500 shadow-sm"
+            />
+          </div>
+
           <input
-            id="team-search"
-            type="search"
-            placeholder="Buscar cliente, local, função ou seu nome..."
-            class="tpf-input w-full pl-10 pr-4 rounded-lg bg-white border border-gray-200 text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-500 shadow-sm"
+            id="team-date-picker"
+            type="date"
+            aria-label="Filtrar por data específica"
+            class="tpf-input px-3 rounded-lg bg-white border border-gray-200 text-gray-700 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-500 shadow-sm"
           />
         </div>
 
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="Filtrar eventos">
+        <!-- Atalhos rápidos de data -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-medium uppercase tracking-wider text-gray-400 mr-0.5">Data:</span>
+          <button type="button" data-date-mode="all" class="date-mode-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">
+            Todas as datas
+          </button>
+          <button type="button" data-date-mode="today" class="date-mode-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">
+            Hoje
+          </button>
+          <button type="button" data-date-mode="upcoming" class="date-mode-btn px-3 py-1.5 rounded-lg text-xs font-medium transition">
+            Próximos dias
+          </button>
+          <button
+            id="btn-clear-date-inline"
+            type="button"
+            class="hidden px-3 py-1.5 rounded-lg text-xs font-medium bg-gold-50 border border-gold-300 text-gold-700 hover:bg-gold-100 transition"
+          >
+            Limpar filtro de data &times;
+          </button>
+        </div>
+
+        <!-- Filtros de Status -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="Filtrar eventos por status">
           <button type="button" data-filter="all" class="team-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition">
-            Todos os eventos
+            Todos
           </button>
           <button type="button" data-filter="open" class="team-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition">
-            Com vagas livres
+            Vagas Abertas
           </button>
           <button type="button" data-filter="full" class="team-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition">
-            Escala completa
+            Completos
+          </button>
+          <button type="button" data-filter="past" class="team-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition">
+            Passados
           </button>
         </div>
       </div>
@@ -368,8 +497,27 @@
             </button>
           </div>
 
-          <!-- Botões Principais -->
-          <div class="mt-5 pt-5 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Abas do Painel Admin: Eventos vs Membros da Equipe -->
+          <div class="mt-5 pt-4 border-t border-gray-100 flex items-center gap-2">
+            <button
+              type="button"
+              data-admin-tab="events"
+              class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition"
+            >
+              Eventos e Escala
+            </button>
+            <button
+              type="button"
+              data-admin-tab="team"
+              class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5"
+            >
+              <span>Membros da Equipe</span>
+              <span id="admin-team-count-badge" class="px-1.5 py-0.5 rounded bg-gray-100 text-gray-600 text-[11px] font-medium">0</span>
+            </button>
+          </div>
+
+          <!-- Botões Principais (visíveis na aba Eventos) -->
+          <div id="admin-events-toolbar" class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button
               id="btn-new-event"
               type="button"
@@ -409,16 +557,63 @@
           </div>
         </div>
 
-        <!-- Lista de Eventos no Modo Admin -->
-        <div id="admin-events-container" class="space-y-9">
-          <!-- Renderizado dinamicamente -->
+        <!-- ABA 1: Lista de Eventos no Modo Admin -->
+        <div id="admin-tab-events-panel" class="space-y-7">
+          <div id="admin-events-container" class="space-y-9">
+            <!-- Renderizado dinamicamente -->
+          </div>
+        </div>
+
+        <!-- ABA 2: Gerenciamento Oficial de Membros da Equipe (coleção "equipe") -->
+        <div id="admin-tab-team-panel" class="hidden space-y-5">
+          <div class="tpf-card rounded-lg p-5 sm:p-6 space-y-4">
+            <div>
+              <h3 class="text-base font-semibold text-gray-900">Cadastro Oficial da Equipe</h3>
+              <p class="text-xs sm:text-sm text-gray-500 mt-1 leading-relaxed">
+                Cadastre os nomes oficiais dos colaboradores. Apenas integrantes desta lista poderão selecionar o próprio nome ao pegar vagas, evitando duplicidades e erros de digitação.
+              </p>
+            </div>
+
+            <form id="team-member-form" class="flex flex-col sm:flex-row gap-2.5">
+              <input
+                id="team-member-name-input"
+                type="text"
+                maxlength="60"
+                required
+                placeholder="Nome oficial (ex: Larissa, Evelin, Maria Clara, Miquéias...)"
+                class="tpf-input flex-1 px-3.5 rounded-lg bg-white border border-gray-300 text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-500"
+              />
+              <button
+                id="btn-add-team-member"
+                type="submit"
+                class="tpf-btn tpf-btn-primary px-5 rounded-lg font-medium text-sm shrink-0"
+              >
+                + Adicionar Membro
+              </button>
+            </form>
+
+            <div id="admin-team-list" class="space-y-2 pt-2">
+              <!-- Lista de membros cadastrados renderizada via JS -->
+            </div>
+
+            <div class="pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-400">
+              <span>Coleção sincronizada: <code class="px-1 py-0.5 bg-gray-50 border border-gray-200 rounded text-gray-600">equipe</code></span>
+              <button
+                id="btn-seed-team-demo"
+                type="button"
+                class="underline underline-offset-2 text-gray-500 hover:text-gold-600 font-medium transition"
+              >
+                Carregar nomes de exemplo
+              </button>
+            </div>
+          </div>
         </div>
 
         <!-- Rodapé utilitário do Admin -->
         <div class="pt-5 border-t border-gray-200 flex flex-wrap items-center justify-between gap-3 text-xs text-gray-400">
           <span class="flex items-center gap-1.5">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-            Sincronizado via <strong class="font-medium text-gray-600">Firebase Firestore</strong> (coleção <code class="px-1 py-0.5 bg-white border border-gray-200 rounded text-gray-600">eventos</code>)
+            Sincronizado via <strong class="font-medium text-gray-600">Firebase Firestore</strong> (<code class="px-1 py-0.5 bg-white border border-gray-200 rounded text-gray-600">eventos</code> &amp; <code class="px-1 py-0.5 bg-white border border-gray-200 rounded text-gray-600">equipe</code>)
           </span>
           <button
             id="btn-seed-demo"
@@ -432,16 +627,16 @@
     </section>
   </main>
 
-  <!-- Rodapé discreto -->
-  <footer class="border-t border-gray-200 bg-white py-6 px-4 text-center text-xs text-gray-400">
+  <!-- Rodapé travado na parte inferior (Sticky Footer via Flexbox) -->
+  <footer class="shrink-0 mt-auto border-t border-gray-200 bg-white py-6 px-4 text-center text-xs text-gray-400">
     <p class="font-serif text-base text-gray-700">Tudo Pra Festa</p>
     <p class="mt-1">
-      Gestão de Escalas &bull; <a href="https://tudoprafesta.com.br/" target="_blank" rel="noopener noreferrer" class="text-gold-600 hover:underline">tudoprafesta.com.br</a>
+      Buffet em Domicílio &bull; <a href="https://tudoprafesta.com.br/" target="_blank" rel="noopener noreferrer" class="text-gold-600 hover:underline">tudoprafesta.com.br</a>
     </p>
   </footer>
 
   <!-- ====================================================================== -->
-  <!-- MODAL 1: PEGAR VAGA (INFORME SEU NOME + VALIDAÇÃO DE CONFLITO 5H)      -->
+  <!-- MODAL 1: PEGAR VAGA (SELETOR OFICIAL DE MEMBROS + VALIDAÇÃO 5H)        -->
   <!-- ====================================================================== -->
   <div id="modal-claim" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modal-claim-title">
     <div class="tpf-modal-backdrop fixed inset-0 bg-gray-900/30 backdrop-blur-[2px]" data-close-modal="modal-claim"></div>
@@ -470,37 +665,24 @@
 
       <form id="claim-form" class="mt-5 space-y-4">
         <div>
-          <label for="claim-name-input" class="block text-xs font-medium text-gray-600 mb-1.5">
-            Seu nome completo
+          <label for="claim-member-select" class="block text-xs font-medium text-gray-600 mb-1.5">
+            Selecione seu nome na lista oficial da equipe
           </label>
-          <input
-            id="claim-name-input"
-            type="text"
-            placeholder="Ex: Maria Clara Silva"
-            autocomplete="name"
-            required
-            class="tpf-input w-full px-3.5 rounded-lg bg-white border border-gray-300 text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-500"
-          />
-          <div id="claim-saved-name-wrap" class="hidden mt-2">
-            <button
-              id="btn-use-saved-name"
-              type="button"
-              class="text-xs font-medium text-gold-700 bg-gold-50 hover:bg-gold-100 border border-gold-200 px-3 py-1.5 rounded-lg transition"
+          <div class="relative">
+            <select
+              id="claim-member-select"
+              required
+              class="tpf-input w-full appearance-none pl-3.5 pr-10 rounded-lg bg-white border border-gray-300 text-gray-900 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-500"
             >
-              Usar meu nome anterior: <span id="claim-saved-name-text" class="font-semibold"></span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Alerta de Conflito de Horário (5h) -->
-        <div id="claim-conflict-alert" class="hidden rounded-lg bg-red-50 border border-red-200 p-3.5 text-red-800 space-y-1.5" role="alert">
-          <div class="flex items-center gap-2 font-semibold text-sm text-red-700">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86l-7.5 13A1 1 0 003.65 18.5h16.7a1 1 0 00.86-1.5l-7.5-13a1 1 0 00-1.72 0z"/>
+              <option value="">Selecione seu nome...</option>
+            </select>
+            <svg class="w-4 h-4 text-gray-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
             </svg>
-            <span>Inscrição bloqueada por conflito de horário</span>
           </div>
-          <p id="claim-conflict-message" class="text-xs sm:text-sm leading-relaxed text-red-700"></p>
+          <p id="claim-empty-team-hint" class="hidden mt-2 text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 leading-relaxed">
+            Nenhum integrante cadastrado ainda. A coordenação precisa adicionar os nomes em <strong>Área da Dona &rarr; Membros da Equipe</strong>.
+          </p>
         </div>
 
         <div class="flex flex-col-reverse sm:flex-row gap-2.5 pt-2">
@@ -520,6 +702,42 @@
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL DE POP-UP: ERRO DE CONFLITO DE HORÁRIO (REGRA DAS 5 HORAS)       -->
+  <!-- ====================================================================== -->
+  <div id="modal-conflict" class="hidden fixed inset-0 z-[55] flex items-center justify-center p-4" role="alertdialog" aria-modal="true" aria-labelledby="conflict-modal-title">
+    <div class="tpf-modal-backdrop fixed inset-0 bg-gray-900/45 backdrop-blur-[2px]" data-close-modal="modal-conflict"></div>
+
+    <div class="tpf-modal-panel relative w-full max-w-md bg-white border border-red-200 rounded-lg shadow-2xl overflow-hidden">
+      <div class="bg-red-50 border-b border-red-100 px-6 py-4 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86l-7.5 13A1 1 0 003.65 18.5h16.7a1 1 0 00.86-1.5l-7.5-13a1 1 0 00-1.72 0z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-red-600">Bloqueio de Segurança</p>
+          <h3 id="conflict-modal-title" class="text-base font-semibold text-gray-900">Conflito de Horário Detectado</h3>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <p id="conflict-modal-message" class="text-sm text-gray-700 leading-relaxed"></p>
+        <div class="rounded-lg bg-gray-50 border border-gray-200 px-3.5 py-2.5 text-xs text-gray-500 leading-relaxed">
+          <strong class="font-medium text-gray-700">Regra da equipe:</strong> é obrigatório respeitar pelo menos <strong>5 horas de intervalo</strong> após o término de cada evento para desmontagem, retorno e descanso.
+        </div>
+
+        <button
+          type="button"
+          data-close-modal="modal-conflict"
+          class="tpf-btn w-full rounded-lg bg-gray-900 hover:bg-gray-800 text-white font-medium text-sm"
+        >
+          Entendi
+        </button>
+      </div>
     </div>
   </div>
 
@@ -644,7 +862,35 @@
             </button>
           </div>
 
-          <div id="role-quick-chips" class="flex flex-wrap gap-1.5"></div>
+          <div class="space-y-2">
+            <div id="role-quick-chips" class="flex flex-wrap items-center gap-1.5"></div>
+
+            <!-- Campo inline para adicionar novo atalho de função -->
+            <div id="new-preset-role-box" class="hidden flex items-center gap-2 pt-1">
+              <input
+                id="new-preset-role-input"
+                type="text"
+                maxlength="40"
+                placeholder="Nova função fixa (ex: Bartender, Recreador)..."
+                class="flex-1 min-w-0 px-3 py-2 rounded-lg bg-white border border-gold-300 text-xs sm:text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-500"
+              />
+              <button
+                id="btn-save-new-preset"
+                type="button"
+                class="px-3.5 py-2 rounded-lg bg-gold-500 hover:bg-gold-600 text-white text-xs font-medium transition shrink-0"
+              >
+                Salvar
+              </button>
+              <button
+                id="btn-cancel-new-preset"
+                type="button"
+                class="px-2.5 py-2 rounded-lg bg-white hover:bg-gray-50 border border-gray-200 text-gray-500 text-xs font-medium transition shrink-0"
+              >
+                Cancelar
+              </button>
+            </div>
+          </div>
+
           <div id="event-roles-list" class="space-y-2"></div>
 
           <p id="event-edit-slots-hint" class="hidden text-xs text-gray-600 bg-gold-50 border border-gold-200 rounded-lg px-3.5 py-2.5">
@@ -720,9 +966,9 @@
   </div>
 
   <!-- ====================================================================== -->
-  <!-- CONTAINER DE TOASTS (ALERTAS VISUAIS DE SUCESSO / ERRO)                -->
+  <!-- CONTAINER DE TOASTS FLUTUANTES (CANTO SUPERIOR DIREITO, AUTO-FECHAR 3s)-->
   <!-- ====================================================================== -->
-  <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-sm z-[60] flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toast-container" class="fixed top-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-sm z-[70] flex flex-col gap-2.5 pointer-events-none"></div>
 
   <!-- ====================================================================== -->
   <!-- APLICAÇÃO MODULAR + FIREBASE CLOUD FIRESTORE (ES MODULES VIA CDN)      -->
@@ -736,6 +982,7 @@
       onSnapshot,
       getDocs,
       addDoc,
+      setDoc,
       updateDoc,
       deleteDoc,
       runTransaction,
@@ -749,7 +996,26 @@
       ADMIN_PASSWORD: 'buffet123',
       REST_HOURS_AFTER_EVENT: 5,
       COLLECTION_NAME: 'eventos',
+      TEAM_COLLECTION_NAME: 'equipe',
+      TEAM_FALLBACK_KEY: 'tpf_official_team_v1',
+      PRESET_ROLES_COLLECTION: 'configuracoes',
+      PRESET_ROLES_DOC: 'funcoes',
+      PRESET_ROLES_FALLBACK_KEY: 'tpf_custom_preset_roles_v1',
       ADMIN_SESSION_KEY: 'tpf_admin_authenticated',
+      DEFAULT_DEMO_TEAM: [
+        'Ana Paula',
+        'Carlos Eduardo',
+        'Evelin',
+        'Fernanda Lima',
+        'Juliana Rocha',
+        'Larissa',
+        'Lucas Mendes',
+        'Maria Clara',
+        'Mariana Costa',
+        'Miquéias',
+        'Pedro Henrique',
+        'Rafael Souza'
+      ],
       BUFFET_TYPES: [
         'Rodízio de Crepe Francês',
         'Rodízio de Massas',
@@ -785,6 +1051,8 @@
     const firebaseApp = initializeApp(firebaseConfig);
     const db = getFirestore(firebaseApp);
     const eventosCollection = collection(db, CONFIG.COLLECTION_NAME);
+    const equipeCollection = collection(db, CONFIG.TEAM_COLLECTION_NAME);
+    const presetRolesDocRef = doc(db, CONFIG.PRESET_ROLES_COLLECTION, CONFIG.PRESET_ROLES_DOC);
 
     // =========================================================================
     // 2. REGRAS DE NEGÓCIO (INTERVALO +5H, CONFLITOS E FORMATAÇÃO WHATSAPP)
@@ -885,13 +1153,33 @@
         };
       },
 
+      getTodayDateStr() {
+        const now = new Date();
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      },
+
+      toDateStrOffset(daysOffset) {
+        const dt = new Date();
+        dt.setDate(dt.getDate() + daysOffset);
+        return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+      },
+
+      isEventPast(event, referenceNowMs) {
+        if (!event || !event.data || !event.horarioFim) return false;
+        const interval = this.getEventInterval(event);
+        const nowMs = typeof referenceNowMs === 'number' ? referenceNowMs : Date.now();
+        return interval.fim.getTime() < nowMs;
+      },
+
       checkScheduleConflict(allEvents, targetEvent, memberName, options = {}) {
         const normalizedTarget = this.normalizeName(memberName);
+        const targetMemberId = options.memberId || null;
+
         if (!normalizedTarget || normalizedTarget.length < 2) {
           return {
             hasConflict: true,
             type: 'INVALID_NAME',
-            message: 'Por favor, informe seu nome completo (mínimo 2 caracteres).'
+            message: 'Por favor, selecione seu nome na lista oficial da equipe.'
           };
         }
 
@@ -903,7 +1191,10 @@
           for (const slot of slots) {
             if (!slot.ocupante) continue;
             if (options.ignoreSlotId && slot.id === options.ignoreSlotId) continue;
-            if (this.normalizeName(slot.ocupante) !== normalizedTarget) continue;
+
+            const matchesById = Boolean(targetMemberId && slot.ocupanteId && slot.ocupanteId === targetMemberId);
+            const matchesByName = this.normalizeName(slot.ocupante) === normalizedTarget;
+            if (!matchesById && !matchesByName) continue;
 
             if (evt.id === targetEvent.id) {
               return {
@@ -1188,7 +1479,7 @@
        * 2) Transação atômica no documento do evento para evitar que duas pessoas
        *    peguem a mesma vaga simultaneamente em celulares diferentes.
        */
-      async assignSlot(eventId, slotId, memberName) {
+      async assignSlot(eventId, slotId, memberName, memberId = null) {
         const cleanedName = Rules.cleanDisplayName(memberName);
 
         // Busca lista fresca do Firestore para garantir validação exata da regra de 5h
@@ -1198,7 +1489,15 @@
           return { ok: false, errorType: 'NOT_FOUND', message: 'Evento não encontrado ou foi removido.' };
         }
 
-        const conflict = Rules.checkScheduleConflict(latestEvents, targetEvent, cleanedName);
+        if (Rules.isEventPast(targetEvent)) {
+          return {
+            ok: false,
+            errorType: 'EVENT_PAST',
+            message: 'Este evento já foi encerrado e não aceita novas inscrições.'
+          };
+        }
+
+        const conflict = Rules.checkScheduleConflict(latestEvents, targetEvent, cleanedName, { memberId });
         if (conflict.hasConflict) {
           return {
             ok: false,
@@ -1232,7 +1531,10 @@
 
           // Verifica novamente se o usuário já está neste mesmo evento na versão mais recente do doc
           const alreadyHere = vagas.find(
-            (v) => v.ocupante && Rules.normalizeName(v.ocupante) === Rules.normalizeName(cleanedName)
+            (v) =>
+              v.ocupante &&
+              ((memberId && v.ocupanteId === memberId) ||
+                Rules.normalizeName(v.ocupante) === Rules.normalizeName(cleanedName))
           );
           if (alreadyHere) {
             return {
@@ -1245,6 +1547,7 @@
           vagas[slotIdx] = {
             ...vagas[slotIdx],
             ocupante: cleanedName,
+            ocupanteId: memberId || null,
             confirmadoEm: new Date().toISOString()
           };
 
@@ -1275,6 +1578,7 @@
 
         const previousMember = vagas[slotIdx].ocupante;
         vagas[slotIdx].ocupante = null;
+        vagas[slotIdx].ocupanteId = null;
         vagas[slotIdx].confirmadoEm = null;
 
         await updateDoc(eventRef, {
@@ -1286,12 +1590,32 @@
       },
 
       /**
-       * Utilitário opcional no Painel da Dona para popular exemplos iniciais no Firestore.
+       * Utilitário opcional no Painel da Dona para popular exemplos iniciais no Firestore
+       * (inclui 1 evento encerrado ontem, 1 hoje e 2 amanhã para testar conflito de 5h).
        */
       async seedDemoEvents() {
+        const yesterday = Rules.toDateStrOffset(-1);
+        const today = Rules.toDateStrOffset(0);
+        const tomorrow = Rules.toDateStrOffset(1);
+
         const demoEvents = [
           {
-            data: '2026-12-04',
+            data: yesterday,
+            cliente: 'Jantar Corporativo — Clínica Bem Estar',
+            tipoBuffet: 'Rodízio de Massas',
+            local: 'Salão Nobre — Asa Sul (CLS 214)',
+            convidados: 40,
+            horarioChegada: '17:30',
+            horarioInicio: '19:00',
+            horarioFim: '22:30',
+            vagas: [
+              { id: generateSlotId(), funcao: 'Masseiro', ocupante: 'Larissa', confirmadoEm: new Date().toISOString() },
+              { id: generateSlotId(), funcao: 'Auxiliar', ocupante: 'Evelin', confirmadoEm: new Date().toISOString() },
+              { id: generateSlotId(), funcao: 'Garçom', ocupante: 'Miquéias', confirmadoEm: new Date().toISOString() }
+            ]
+          },
+          {
+            data: today,
             cliente: 'Família Oliveira (15 Anos da Sofia)',
             tipoBuffet: 'Rodízio de Crepe Francês',
             local: 'Salão de Festas Res. Vista Parque — Águas Claras',
@@ -1302,14 +1626,14 @@
             vagas: [
               { id: generateSlotId(), funcao: 'Crepeiro', ocupante: 'Carlos Eduardo', confirmadoEm: new Date().toISOString() },
               { id: generateSlotId(), funcao: 'Crepeiro', ocupante: null, confirmadoEm: null },
-              { id: generateSlotId(), funcao: 'Auxiliar', ocupante: 'Mariana Costa', confirmadoEm: new Date().toISOString() },
+              { id: generateSlotId(), funcao: 'Auxiliar', ocupante: 'Maria Clara', confirmadoEm: new Date().toISOString() },
               { id: generateSlotId(), funcao: 'Auxiliar', ocupante: null, confirmadoEm: null },
               { id: generateSlotId(), funcao: 'Garçom', ocupante: 'Lucas Mendes', confirmadoEm: new Date().toISOString() },
               { id: generateSlotId(), funcao: 'Garçom', ocupante: 'Fernanda Lima', confirmadoEm: new Date().toISOString() }
             ]
           },
           {
-            data: '2026-12-05',
+            data: tomorrow,
             cliente: 'Aniversário do Miguel (5 Anos)',
             tipoBuffet: 'Buffet Infantil Completo',
             local: 'Condomínio Jardim Botânico III — Casa 14',
@@ -1318,15 +1642,14 @@
             horarioInicio: '12:00',
             horarioFim: '16:00',
             vagas: [
-              { id: generateSlotId(), funcao: 'Fritadeira / Salgados', ocupante: 'Ana Paula', confirmadoEm: new Date().toISOString() },
+              { id: generateSlotId(), funcao: 'Fritadeira / Salgados', ocupante: 'Larissa', confirmadoEm: new Date().toISOString() },
               { id: generateSlotId(), funcao: 'Auxiliar', ocupante: null, confirmadoEm: null },
-              { id: generateSlotId(), funcao: 'Auxiliar', ocupante: null, confirmadoEm: null },
-              { id: generateSlotId(), funcao: 'Garçom', ocupante: 'Rafael Souza', confirmadoEm: new Date().toISOString() },
+              { id: generateSlotId(), funcao: 'Garçom', ocupante: 'Miquéias', confirmadoEm: new Date().toISOString() },
               { id: generateSlotId(), funcao: 'Garçom', ocupante: null, confirmadoEm: null }
             ]
           },
           {
-            data: '2026-12-05',
+            data: tomorrow,
             cliente: 'Casamento Civil — Camila & Thiago',
             tipoBuffet: 'Rodízio de Massas',
             local: 'Chácara Recanto das Flores — Vicente Pires',
@@ -1338,25 +1661,7 @@
               { id: generateSlotId(), funcao: 'Masseiro', ocupante: 'Juliana Rocha', confirmadoEm: new Date().toISOString() },
               { id: generateSlotId(), funcao: 'Masseiro', ocupante: null, confirmadoEm: null },
               { id: generateSlotId(), funcao: 'Auxiliar', ocupante: null, confirmadoEm: null },
-              { id: generateSlotId(), funcao: 'Auxiliar', ocupante: null, confirmadoEm: null },
               { id: generateSlotId(), funcao: 'Garçom', ocupante: 'Pedro Henrique', confirmadoEm: new Date().toISOString() },
-              { id: generateSlotId(), funcao: 'Garçom', ocupante: null, confirmadoEm: null },
-              { id: generateSlotId(), funcao: 'Garçom', ocupante: null, confirmadoEm: null }
-            ]
-          },
-          {
-            data: '2026-12-06',
-            cliente: 'Confraternização Equipe TechDF',
-            tipoBuffet: 'Comida de Boteco',
-            local: 'Espaço Gourmet SQSW 302 — Sudoeste',
-            convidados: 45,
-            horarioChegada: '13:30',
-            horarioInicio: '15:00',
-            horarioFim: '19:30',
-            vagas: [
-              { id: generateSlotId(), funcao: 'Cozinheiro / Boteco', ocupante: 'Mariana Costa', confirmadoEm: new Date().toISOString() },
-              { id: generateSlotId(), funcao: 'Auxiliar', ocupante: null, confirmadoEm: null },
-              { id: generateSlotId(), funcao: 'Garçom', ocupante: null, confirmadoEm: null },
               { id: generateSlotId(), funcao: 'Garçom', ocupante: null, confirmadoEm: null }
             ]
           }
@@ -1365,24 +1670,210 @@
         for (const evt of demoEvents) {
           await addDoc(eventosCollection, { ...evt, criadoEm: serverTimestamp() });
         }
+      },
+
+      // =======================================================================
+      // COLEÇÃO "equipe" NO FIRESTORE (CADASTRO OFICIAL DE COLABORADORES)
+      // =======================================================================
+      subscribeTeamMembers(onMembers) {
+        return onSnapshot(
+          equipeCollection,
+          (snapshot) => {
+            const members = snapshot.docs
+              .map((docSnap) => ({
+                id: docSnap.id,
+                nome: Rules.cleanDisplayName((docSnap.data() || {}).nome || '')
+              }))
+              .filter((m) => m.nome)
+              .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+
+            try { localStorage.setItem(CONFIG.TEAM_FALLBACK_KEY, JSON.stringify(members)); } catch (_) {}
+            onMembers(members);
+          },
+          (err) => {
+            console.warn('[Firestore] Erro ao escutar coleção "equipe", usando cache local:', err.code || err.message);
+          }
+        );
+      },
+
+      async addTeamMember(rawName) {
+        const nome = Rules.cleanDisplayName(rawName);
+        if (nome.length < 2) {
+          throw new Error('Informe um nome com pelo menos 2 caracteres.');
+        }
+
+        const normalized = Rules.normalizeName(nome);
+        const duplicate = state.teamMembers.some((m) => Rules.normalizeName(m.nome) === normalized);
+        if (duplicate) {
+          throw new Error(`"${nome}" já está cadastrado(a) na equipe oficial.`);
+        }
+
+        try {
+          const ref = await addDoc(equipeCollection, {
+            nome,
+            criadoEm: serverTimestamp()
+          });
+          return { id: ref.id, nome, syncedToCloud: true };
+        } catch (err) {
+          if (err && err.code === 'permission-denied') {
+            const localMember = { id: `local_${Date.now().toString(36)}`, nome };
+            const updated = [...state.teamMembers, localMember].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+            state.teamMembers = updated;
+            try { localStorage.setItem(CONFIG.TEAM_FALLBACK_KEY, JSON.stringify(updated)); } catch (_) {}
+            return { ...localMember, syncedToCloud: false };
+          }
+          throw err;
+        }
+      },
+
+      async updateTeamMember(memberId, rawName) {
+        const nome = Rules.cleanDisplayName(rawName);
+        if (nome.length < 2) {
+          throw new Error('Informe um nome com pelo menos 2 caracteres.');
+        }
+
+        const normalized = Rules.normalizeName(nome);
+        const duplicate = state.teamMembers.some(
+          (m) => m.id !== memberId && Rules.normalizeName(m.nome) === normalized
+        );
+        if (duplicate) {
+          throw new Error(`Já existe outro membro cadastrado como "${nome}".`);
+        }
+
+        try {
+          await updateDoc(doc(db, CONFIG.TEAM_COLLECTION_NAME, memberId), {
+            nome,
+            atualizadoEm: serverTimestamp()
+          });
+          return { id: memberId, nome, syncedToCloud: true };
+        } catch (err) {
+          if (err && err.code === 'permission-denied') {
+            const updated = state.teamMembers
+              .map((m) => (m.id === memberId ? { ...m, nome } : m))
+              .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+            state.teamMembers = updated;
+            try { localStorage.setItem(CONFIG.TEAM_FALLBACK_KEY, JSON.stringify(updated)); } catch (_) {}
+            return { id: memberId, nome, syncedToCloud: false };
+          }
+          throw err;
+        }
+      },
+
+      async deleteTeamMember(memberId) {
+        try {
+          await deleteDoc(doc(db, CONFIG.TEAM_COLLECTION_NAME, memberId));
+          return { syncedToCloud: true };
+        } catch (err) {
+          if (err && err.code === 'permission-denied') {
+            const updated = state.teamMembers.filter((m) => m.id !== memberId);
+            state.teamMembers = updated;
+            try { localStorage.setItem(CONFIG.TEAM_FALLBACK_KEY, JSON.stringify(updated)); } catch (_) {}
+            return { syncedToCloud: false };
+          }
+          throw err;
+        }
+      },
+
+      async seedDemoTeamMembers() {
+        let added = 0;
+        for (const name of CONFIG.DEFAULT_DEMO_TEAM) {
+          const exists = state.teamMembers.some(
+            (m) => Rules.normalizeName(m.nome) === Rules.normalizeName(name)
+          );
+          if (!exists) {
+            await this.addTeamMember(name);
+            added += 1;
+          }
+        }
+        return added;
+      },
+
+      /**
+       * Listener em tempo real dos atalhos de funções da dona (Firestore configuracoes/funcoes).
+       * Caso as regras do Firestore restrinjam coleções extras, faz fallback discreto local.
+       */
+      subscribePresetRoles(onRoles) {
+        return onSnapshot(
+          presetRolesDocRef,
+          (snap) => {
+            if (snap.exists() && Array.isArray(snap.data().funcoes)) {
+              const roles = snap.data().funcoes;
+              try { localStorage.setItem(CONFIG.PRESET_ROLES_FALLBACK_KEY, JSON.stringify(roles)); } catch (_) {}
+              onRoles(roles);
+            }
+          },
+          (err) => {
+            console.warn('[Firestore] Usando atalhos de funções locais (configuracoes/funcoes):', err.code || err.message);
+          }
+        );
+      },
+
+      async savePresetRoles(roles) {
+        const cleanRoles = roles.map((r) => Rules.cleanDisplayName(r)).filter(Boolean);
+        try { localStorage.setItem(CONFIG.PRESET_ROLES_FALLBACK_KEY, JSON.stringify(cleanRoles)); } catch (_) {}
+        try {
+          await setDoc(
+            presetRolesDocRef,
+            { funcoes: cleanRoles, atualizadoEm: serverTimestamp() },
+            { merge: true }
+          );
+          return { syncedToCloud: true };
+        } catch (err) {
+          console.warn('[Firestore] Não foi possível salvar em configuracoes/funcoes; mantido localmente:', err.code || err.message);
+          return { syncedToCloud: false };
+        }
       }
     };
 
     // =========================================================================
     // 4. ESTADO DA INTERFACE E HELPERS
     // =========================================================================
+    function getInitialPresetRoles() {
+      try {
+        const saved = localStorage.getItem(CONFIG.PRESET_ROLES_FALLBACK_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (_) {}
+      return [...CONFIG.COMMON_ROLES];
+    }
+
+    function getInitialTeamMembers() {
+      try {
+        const saved = localStorage.getItem(CONFIG.TEAM_FALLBACK_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (_) {}
+      return [];
+    }
+
+    const _todayInit = new Date();
     const state = {
       events: [],
+      teamMembers: getInitialTeamMembers(),
+      presetRoles: getInitialPresetRoles(),
       isLoading: true,
       connectionStatus: 'connecting', // 'connecting' | 'live' | 'error'
       currentView: 'team', // 'team' | 'admin'
+      adminTab: 'events', // 'events' | 'team'
+      editingMemberId: null,
       isAdminAuthenticated: sessionStorage.getItem(CONFIG.ADMIN_SESSION_KEY) === 'true',
-      teamFilter: 'all',
+      teamFilter: 'all', // 'all' | 'open' | 'full' | 'past'
+      dateMode: 'all', // 'all' | 'today' | 'upcoming' | 'specific'
+      selectedDate: '',
+      calendarOpen: true,
+      calendarYear: _todayInit.getFullYear(),
+      calendarMonth: _todayInit.getMonth(),
       searchQuery: '',
-      lastMemberName: '',
+      lastMemberId: '',
       activeClaim: null,
       confirmCallback: null,
-      unsubscribe: null
+      unsubscribe: null,
+      unsubscribeTeam: null,
+      unsubscribeRoles: null
     };
 
     const $ = (id) => document.getElementById(id);
@@ -1427,36 +1918,55 @@
     }
 
     // =========================================================================
-    // 5. TOASTS E MODAIS
+    // 5. TOASTS FLUTUANTES (AUTO-FECHAR 3s + BOTÃO FECHAR) E MODAIS
     // =========================================================================
-    function showToast(message, type = 'success') {
+    function showToast(message, type = 'success', durationMs = 3000) {
       const container = $('toast-container');
       if (!container) return;
 
       const styles = {
-        success: 'bg-emerald-600 text-white border-emerald-500',
-        error: 'bg-red-600 text-white border-red-500',
-        info: 'bg-graphite text-white border-slate-700'
+        success: 'bg-white text-gray-800 border-gray-200 border-l-4 border-l-emerald-500',
+        error: 'bg-white text-gray-800 border-gray-200 border-l-4 border-l-red-500',
+        info: 'bg-white text-gray-800 border-gray-200 border-l-4 border-l-gold-500'
       };
 
       const icons = {
-        success: '<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>',
-        error: '<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86l-7.5 13A1 1 0 003.65 18.5h16.7a1 1 0 00.86-1.5l-7.5-13a1 1 0 00-1.72 0z"/></svg>',
-        info: '<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>'
+        success: '<svg class="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>',
+        error: '<svg class="w-4 h-4 shrink-0 mt-0.5 text-red-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86l-7.5 13A1 1 0 003.65 18.5h16.7a1 1 0 00.86-1.5l-7.5-13a1 1 0 00-1.72 0z"/></svg>',
+        info: '<svg class="w-4 h-4 shrink-0 mt-0.5 text-gold-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>'
       };
 
       const toast = document.createElement('div');
-      toast.className = `tpf-toast pointer-events-auto rounded-xl border px-4 py-3 shadow-xl flex items-start gap-2.5 text-sm font-semibold ${styles[type] || styles.info}`;
+      toast.className = `tpf-toast pointer-events-auto rounded-lg border px-4 py-3 shadow-lg flex items-start justify-between gap-2.5 text-sm font-medium ${styles[type] || styles.info}`;
       toast.setAttribute('role', 'status');
-      toast.innerHTML = `${icons[type] || icons.info}<span class="leading-snug">${escapeHtml(message)}</span>`;
-      container.appendChild(toast);
+      toast.innerHTML = `
+        <div class="flex items-start gap-2.5 min-w-0">
+          ${icons[type] || icons.info}
+          <span class="leading-snug">${escapeHtml(message)}</span>
+        </div>
+        <button type="button" class="toast-close-btn p-0.5 rounded text-gray-400 hover:text-gray-700 shrink-0" aria-label="Fechar notificação">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      `;
 
-      setTimeout(() => {
-        toast.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+      let removed = false;
+      const dismiss = () => {
+        if (removed) return;
+        removed = true;
+        toast.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
         toast.style.opacity = '0';
-        toast.style.transform = 'translateY(8px)';
-        setTimeout(() => toast.remove(), 260);
-      }, 4000);
+        toast.style.transform = 'translateY(-6px)';
+        setTimeout(() => toast.remove(), 220);
+      };
+
+      toast.querySelector('.toast-close-btn').addEventListener('click', dismiss);
+      container.appendChild(toast);
+      setTimeout(dismiss, durationMs);
+    }
+
+    function openConflictModal(message) {
+      $('conflict-modal-message').textContent = message || 'Conflito de horário detectado.';
+      openModal('modal-conflict');
     }
 
     function openModal(modalId) {
@@ -1470,7 +1980,7 @@
       const el = $(modalId);
       if (!el) return;
       el.classList.add('hidden');
-      if (document.querySelectorAll('[role="dialog"]:not(.hidden)').length === 0) {
+      if (document.querySelectorAll('[role="dialog"]:not(.hidden), [role="alertdialog"]:not(.hidden)').length === 0) {
         document.body.style.overflow = '';
       }
     }
@@ -1488,29 +1998,26 @@
     // =========================================================================
     function renderLoadingSkeleton() {
       return `
-        <div class="space-y-4" aria-busy="true" aria-label="Carregando eventos">
-          <div class="flex items-center gap-2 text-xs font-bold text-slate-500 px-1">
-            <svg class="w-4 h-4 animate-spin text-coral-500" fill="none" viewBox="0 0 24 24">
+        <div class="space-y-5" aria-busy="true" aria-label="Carregando eventos">
+          <div class="flex items-center gap-2 text-xs text-gray-400 px-1">
+            <svg class="w-4 h-4 animate-spin text-gold-500" fill="none" viewBox="0 0 24 24">
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
               <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
             </svg>
-            <span>Sincronizando escala com o servidor em tempo real...</span>
+            <span>Sincronizando escala em tempo real...</span>
           </div>
           ${[1, 2].map(() => `
-            <div class="tpf-card rounded-2xl p-5 space-y-4">
+            <div class="tpf-card rounded-lg p-6 space-y-4">
               <div class="flex justify-between">
-                <div class="tpf-skeleton h-6 w-40 rounded-full"></div>
-                <div class="tpf-skeleton h-6 w-28 rounded-full"></div>
+                <div class="tpf-skeleton h-5 w-36 rounded-md"></div>
+                <div class="tpf-skeleton h-5 w-24 rounded-md"></div>
               </div>
-              <div class="tpf-skeleton h-6 w-3/4 rounded-lg"></div>
-              <div class="tpf-skeleton h-4 w-2/3 rounded-lg"></div>
-              <div class="grid grid-cols-2 gap-2.5">
-                <div class="tpf-skeleton h-20 rounded-xl"></div>
-                <div class="tpf-skeleton h-20 rounded-xl"></div>
-              </div>
+              <div class="tpf-skeleton h-6 w-2/3 rounded-md"></div>
+              <div class="tpf-skeleton h-4 w-1/2 rounded-md"></div>
+              <div class="tpf-skeleton h-16 w-full rounded-lg"></div>
               <div class="space-y-2 pt-1">
-                <div class="tpf-skeleton h-14 rounded-xl"></div>
-                <div class="tpf-skeleton h-14 rounded-xl"></div>
+                <div class="tpf-skeleton h-12 rounded-lg"></div>
+                <div class="tpf-skeleton h-12 rounded-lg"></div>
               </div>
             </div>
           `).join('')}
@@ -1522,11 +2029,11 @@
       const pill = $('sync-status-pill');
       if (!pill) return;
       if (state.connectionStatus === 'live') {
-        pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span><span>Tempo real</span>`;
+        pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Tempo real</span>`;
       } else if (state.connectionStatus === 'error') {
-        pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-red-300"></span><span>Offline</span>`;
+        pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-red-400"></span><span>Offline</span>`;
       } else {
-        pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-gold-200 animate-pulse"></span><span>Conectando...</span>`;
+        pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse"></span><span>Conectando...</span>`;
       }
     }
 
@@ -1538,17 +2045,22 @@
       if (state.currentView === 'team') {
         toggleLabel.textContent = state.isAdminAuthenticated ? 'Painel Admin' : 'Área da Dona';
         toggleIcon.innerHTML =
-          '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>';
+          '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>';
       } else {
         toggleLabel.textContent = 'Ver Escala';
         toggleIcon.innerHTML =
-          '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>';
+          '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>';
       }
 
+      const heroSummary = $('hero-summary');
+      if (state.currentView === 'admin') {
+        heroSummary.classList.add('hidden');
+        return;
+      }
+      heroSummary.classList.remove('hidden');
+
       if (state.isLoading) {
-        $('hero-summary').innerHTML = `
-          <span class="px-3 py-1 rounded-full bg-white/15 animate-pulse">Carregando escala em tempo real...</span>
-        `;
+        heroSummary.innerHTML = `<span class="text-gray-400">Carregando escala...</span>`;
         return;
       }
 
@@ -1563,15 +2075,13 @@
       });
       const openSlots = totalSlots - filledSlots;
 
-      $('hero-summary').innerHTML = `
-        <span class="px-3 py-1 rounded-full bg-white/18 backdrop-blur-sm border border-white/20">
-          📅 ${totalEvents} ${totalEvents === 1 ? 'evento' : 'eventos'}
-        </span>
-        <span class="px-3 py-1 rounded-full bg-white/18 backdrop-blur-sm border border-white/20">
-          ✅ ${filledSlots}/${totalSlots} confirmadas
-        </span>
-        <span class="px-3 py-1 rounded-full ${openSlots > 0 ? 'bg-gold-500 text-graphite' : 'bg-emerald-500 text-white'} font-extrabold shadow-sm">
-          ${totalEvents === 0 ? '✨ Aguardando eventos' : openSlots > 0 ? `🔥 ${openSlots} ${openSlots === 1 ? 'vaga aberta' : 'vagas abertas'}` : '🏆 Tudo preenchido!'}
+      heroSummary.innerHTML = `
+        <span><strong class="font-medium text-gray-800">${totalEvents}</strong> ${totalEvents === 1 ? 'evento' : 'eventos'}</span>
+        <span class="text-gray-300">&middot;</span>
+        <span><strong class="font-medium text-gray-800">${filledSlots}/${totalSlots}</strong> confirmadas</span>
+        <span class="text-gray-300">&middot;</span>
+        <span class="${openSlots > 0 ? 'text-gold-600 font-medium' : 'text-emerald-600 font-medium'}">
+          ${totalEvents === 0 ? 'Nenhum evento cadastrado' : openSlots > 0 ? `${openSlots} ${openSlots === 1 ? 'vaga livre' : 'vagas livres'}` : 'Todas as vagas preenchidas'}
         </span>
       `;
     }
@@ -1581,6 +2091,7 @@
       const totalSlots = vagas.length;
       const filledSlots = vagas.filter((v) => Boolean(v.ocupante)).length;
       const isComplete = totalSlots > 0 && filledSlots === totalSlots;
+      const isPast = Rules.isEventPast(evt);
       const percent = totalSlots > 0 ? Math.round((filledSlots / totalSlots) * 100) : 0;
 
       const interval = Rules.getEventInterval(evt);
@@ -1597,49 +2108,69 @@
           const slotsHtml = slots
             .map((slot) => {
               if (slot.ocupante) {
+                const canRemoveSlot = isAdminMode || !isPast;
                 return `
-                  <div class="flex items-center justify-between gap-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200/90 px-3 py-2.5">
+                  <div class="flex items-center justify-between gap-3 rounded-lg bg-[#F3F4F6] px-3.5 py-2.5">
                     <div class="flex items-center gap-2.5 min-w-0">
-                      <div class="w-9 h-9 rounded-full bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0 shadow-sm">
-                        ${escapeHtml(getInitials(slot.ocupante))}
-                      </div>
+                      <span class="w-5 h-5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center shrink-0" aria-hidden="true">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                        </svg>
+                      </span>
                       <div class="min-w-0">
-                        <p class="font-bold text-sm text-graphite truncate">${escapeHtml(slot.ocupante)}</p>
-                        <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700">
-                          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                          Confirmado
-                        </span>
+                        <p class="font-medium text-sm text-gray-900 truncate">${escapeHtml(slot.ocupante)}</p>
+                        <span class="text-[11px] text-gray-500">${isPast ? 'Realizado' : 'Confirmado'}</span>
                       </div>
+                    </div>
+                    ${
+                      canRemoveSlot
+                        ? `
+                          <button
+                            type="button"
+                            data-action="${isAdminMode ? 'admin-remove-slot' : 'member-cancel-slot'}"
+                            data-event-id="${escapeHtml(evt.id)}"
+                            data-slot-id="${escapeHtml(slot.id)}"
+                            class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-gray-400 hover:text-red-600 hover:bg-white transition shrink-0 min-h-[36px]"
+                          >
+                            ${isAdminMode ? 'Remover' : 'Desistir'}
+                          </button>
+                        `
+                        : ''
+                    }
+                  </div>
+                `;
+              }
+
+              if (isPast) {
+                return `
+                  <div class="flex items-center justify-between gap-3 rounded-lg bg-gray-50 border border-gray-200 px-3.5 py-2.5">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="w-5 h-5 rounded-full border border-dashed border-gray-300 shrink-0" aria-hidden="true"></span>
+                      <span class="text-sm text-gray-400">Vaga não preenchida</span>
                     </div>
                     <button
                       type="button"
-                      data-action="${isAdminMode ? 'admin-remove-slot' : 'member-cancel-slot'}"
-                      data-event-id="${escapeHtml(evt.id)}"
-                      data-slot-id="${escapeHtml(slot.id)}"
-                      class="px-3 py-2 rounded-xl text-xs font-bold text-red-600 bg-white hover:bg-red-50 border border-red-200 transition shrink-0 min-h-[38px]"
+                      disabled
+                      class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed shrink-0 min-h-[38px]"
                     >
-                      ${isAdminMode ? 'Remover' : 'Desistir'}
+                      Encerrado
                     </button>
                   </div>
                 `;
               }
 
               return `
-                <div class="flex items-center justify-between gap-2.5 rounded-xl bg-cream/90 border border-dashed border-[#DDD2C2] px-3 py-2.5">
+                <div class="flex items-center justify-between gap-3 rounded-lg bg-white border border-gray-200 px-3.5 py-2.5">
                   <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-9 h-9 rounded-full bg-white border border-[#E5DDD0] text-slate-400 flex items-center justify-center shrink-0">
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-                      </svg>
-                    </div>
-                    <span class="text-sm font-semibold text-slate-500">Vaga disponível</span>
+                    <span class="w-5 h-5 rounded-full border border-dashed border-gray-300 shrink-0" aria-hidden="true"></span>
+                    <span class="text-sm text-gray-400">Vaga livre</span>
                   </div>
                   <button
                     type="button"
                     data-action="open-claim"
                     data-event-id="${escapeHtml(evt.id)}"
                     data-slot-id="${escapeHtml(slot.id)}"
-                    class="tpf-btn tpf-btn-primary px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold shrink-0"
+                    class="tpf-btn-slot px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium shrink-0"
                   >
                     ${isAdminMode ? 'Escalar' : 'Pegar Vaga'}
                   </button>
@@ -1651,8 +2182,8 @@
           return `
             <div class="space-y-2">
               <div class="flex items-center justify-between">
-                <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">${escapeHtml(funcao)}</h4>
-                <span class="text-xs font-bold ${roleFilled === slots.length ? 'text-emerald-600' : 'text-coral-600'}">
+                <h4 class="text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-400">${escapeHtml(funcao)}</h4>
+                <span class="text-xs font-medium ${roleFilled === slots.length ? 'text-emerald-600' : 'text-gray-400'}">
                   ${roleFilled}/${slots.length}
                 </span>
               </div>
@@ -1664,23 +2195,23 @@
 
       const adminActionsHtml = isAdminMode
         ? `
-          <div class="flex items-center gap-2 pt-3 mt-4 border-t border-[#EFE9DF]">
+          <div class="flex items-center justify-end gap-2.5 pt-4 mt-5 border-t border-gray-100">
             <button
               type="button"
               data-action="admin-edit-event"
               data-event-id="${escapeHtml(evt.id)}"
-              class="tpf-btn flex-1 rounded-xl bg-gold-50 hover:bg-gold-100 text-gold-700 border border-gold-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5"
+              class="tpf-btn px-4 rounded-lg bg-white hover:bg-gold-50 text-gray-700 hover:text-gold-700 border border-gray-200 hover:border-gold-300 font-medium text-xs sm:text-sm flex items-center justify-center gap-1.5"
             >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-              Editar Evento
+              <svg class="w-4 h-4 text-gold-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+              Editar
             </button>
             <button
               type="button"
               data-action="admin-delete-event"
               data-event-id="${escapeHtml(evt.id)}"
-              class="tpf-btn flex-1 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5"
+              class="tpf-btn px-4 rounded-lg bg-white hover:bg-red-50/70 text-gray-500 hover:text-red-600 border border-gray-200 hover:border-red-200 font-medium text-xs sm:text-sm flex items-center justify-center gap-1.5"
             >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
               Excluir
             </button>
           </div>
@@ -1688,75 +2219,98 @@
         : '';
 
       return `
-        <article class="tpf-card rounded-2xl p-4 sm:p-5 overflow-hidden">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-50 border border-gold-200 text-gold-700 text-xs font-extrabold">
-              🍽️ ${escapeHtml(evt.tipoBuffet)}
-            </span>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-extrabold ${
-              isComplete ? 'bg-emerald-100 text-emerald-700' : 'bg-coral-50 text-coral-600'
+        <article class="tpf-card rounded-lg p-5 sm:p-6 ${isPast ? 'opacity-60' : ''}">
+          <!-- Topo: Serviço + Status / Encerrado -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md ${
+                isPast
+                  ? 'bg-gray-100 border border-gray-200 text-gray-500'
+                  : 'bg-gold-50 border border-gold-200/80 text-gold-700'
+              } text-xs font-medium">
+                ${escapeHtml(evt.tipoBuffet)}
+              </span>
+              ${
+                isPast
+                  ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-gray-100 border border-gray-200 text-gray-500 text-xs font-medium">Encerrado / Realizado</span>'
+                  : ''
+              }
+            </div>
+            <span class="inline-flex items-center gap-1 text-xs font-medium ${
+              isPast ? 'text-gray-400' : isComplete ? 'text-emerald-600' : 'text-gray-400'
             }">
-              ${isComplete ? '✓ Escala completa' : `${filledSlots}/${totalSlots} vagas preenchidas`}
+              ${
+                isComplete && !isPast
+                  ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Escala completa'
+                  : `${filledSlots}/${totalSlots} confirmadas`
+              }
             </span>
           </div>
 
-          <h3 class="text-lg sm:text-xl font-extrabold text-graphite leading-snug">
+          <!-- Nome do Cliente -->
+          <h3 class="text-lg sm:text-xl font-semibold tracking-tight leading-snug mt-3 ${
+            isPast ? 'line-through text-gray-500' : 'text-gray-900'
+          }">
             ${escapeHtml(evt.cliente)}
           </h3>
 
-          <div class="mt-2 space-y-1.5 text-xs sm:text-sm text-slate-600">
+          <!-- Local e Convidados -->
+          <div class="mt-2.5 space-y-1.5 text-sm text-gray-600">
             <div class="flex items-start gap-2">
-              <svg class="w-4 h-4 text-coral-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 ${isPast ? 'text-gray-400' : 'text-gold-500'} shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/>
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
               </svg>
               <span class="leading-snug">${escapeHtml(evt.local)}</span>
             </div>
             <div class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-gold-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
               </svg>
-              <span class="font-semibold text-graphite">${escapeHtml(evt.convidados)} convidados</span>
+              <span>${escapeHtml(evt.convidados)} convidados</span>
             </div>
           </div>
 
-          <div class="mt-4 grid grid-cols-2 gap-2.5">
-            <div class="rounded-xl bg-coral-50 border border-coral-200/80 px-3.5 py-2.5">
-              <span class="block text-[11px] font-extrabold uppercase tracking-wide text-coral-700">
-                ⏰ Chegada Equipe
+          <!-- Bloco de Horários Limpo e Elegante -->
+          <div class="mt-5 rounded-lg bg-[#F9FAFB] border border-gray-200/80 grid grid-cols-2 divide-x divide-gray-200">
+            <div class="px-4 py-3">
+              <span class="block text-[11px] font-medium uppercase tracking-wider ${isPast ? 'text-gray-400' : 'text-gold-600'}">
+                Chegada da equipe
               </span>
-              <span class="block text-xl font-extrabold text-coral-600 leading-tight mt-0.5">
+              <span class="block text-lg sm:text-xl font-semibold text-gray-900 mt-0.5 leading-tight">
                 ${escapeHtml(evt.horarioChegada)}
               </span>
-              <span class="block text-[11px] text-coral-700/80 font-medium mt-0.5">
+              <span class="block text-[11px] text-gray-400 mt-0.5">
                 Montagem e carga
               </span>
             </div>
 
-            <div class="rounded-xl bg-cream border border-[#EAE2D6] px-3.5 py-2.5">
-              <span class="block text-[11px] font-extrabold uppercase tracking-wide text-slate-500">
-                🥂 Evento
+            <div class="px-4 py-3">
+              <span class="block text-[11px] font-medium uppercase tracking-wider text-gray-400">
+                Evento
               </span>
-              <span class="block text-base sm:text-lg font-extrabold text-graphite leading-tight mt-1">
+              <span class="block text-base sm:text-lg font-medium text-gray-800 mt-0.5 leading-tight">
                 ${escapeHtml(evt.horarioInicio)} às ${escapeHtml(evt.horarioFim)}${escapeHtml(fimNextDayBadge)}
               </span>
-              <span class="block text-[11px] text-slate-500 font-medium mt-0.5">
+              <span class="block text-[11px] text-gray-400 mt-0.5">
                 Descanso até ${escapeHtml(restEndTime)}${escapeHtml(restDayBadge)}
               </span>
             </div>
           </div>
 
-          <div class="mt-4 mb-4">
-            <div class="w-full h-2 rounded-full bg-[#F1EBE1] overflow-hidden">
+          <!-- Linha sutil de progresso -->
+          <div class="mt-5 mb-5">
+            <div class="w-full h-1 rounded-full bg-gray-100 overflow-hidden">
               <div
-                class="h-full rounded-full transition-all duration-300 ${isComplete ? 'bg-emerald-500' : 'bg-coral-500'}"
+                class="h-full rounded-full transition-all duration-300 ${isPast ? 'bg-gray-300' : isComplete ? 'bg-emerald-500' : 'bg-gold-500'}"
                 style="width: ${percent}%"
               ></div>
             </div>
           </div>
 
+          <!-- Vagas agrupadas por função -->
           <div class="space-y-4">
-            ${roleSectionsHtml || '<p class="text-sm text-slate-400 italic">Nenhuma vaga cadastrada neste evento.</p>'}
+            ${roleSectionsHtml || '<p class="text-sm text-gray-400 italic">Nenhuma vaga cadastrada neste evento.</p>'}
           </div>
 
           ${adminActionsHtml}
@@ -1771,21 +2325,25 @@
       }
 
       if (!events || events.length === 0) {
-        const hasSearchOrFilter = !isAdminMode && (state.searchQuery.trim() !== '' || state.teamFilter !== 'all');
+        const hasSearchOrFilter =
+          !isAdminMode &&
+          (state.searchQuery.trim() !== '' || state.teamFilter !== 'all' || state.dateMode !== 'all');
         container.innerHTML = `
-          <div class="tpf-card rounded-2xl p-8 text-center">
-            <div class="w-14 h-14 rounded-2xl bg-coral-50 text-coral-500 flex items-center justify-center mx-auto mb-3 text-2xl">
-              🎉
+          <div class="tpf-card rounded-lg p-10 text-center">
+            <div class="w-11 h-11 rounded-lg bg-gold-50 border border-gold-200/80 text-gold-500 flex items-center justify-center mx-auto mb-3.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
             </div>
-            <h3 class="text-base font-extrabold text-graphite">
+            <h3 class="text-base font-semibold text-gray-900">
               ${hasSearchOrFilter ? 'Nenhum evento encontrado para este filtro' : 'Nenhum evento cadastrado ainda'}
             </h3>
-            <p class="text-sm text-slate-500 mt-1">
+            <p class="text-sm text-gray-500 mt-1.5 max-w-sm mx-auto leading-relaxed">
               ${
                 isAdminMode
                   ? 'Clique em "Novo Evento" acima ou em "Adicionar eventos de exemplo" abaixo para começar.'
                   : hasSearchOrFilter
-                    ? 'Tente limpar a busca ou trocar o filtro para ver outros eventos.'
+                    ? 'Tente limpar a busca ou trocar o filtro para visualizar outros eventos.'
                     : 'Assim que a coordenação publicar novos eventos, eles aparecerão aqui automaticamente.'
               }
             </p>
@@ -1799,17 +2357,18 @@
         .map((group) => {
           const cardsHtml = group.events.map((evt) => renderEventCard(evt, isAdminMode)).join('');
           return `
-            <div class="space-y-3.5">
-              <div class="sticky top-2 z-10 flex items-center gap-2.5">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-graphite text-white text-xs sm:text-sm font-extrabold tracking-wide shadow-md">
-                  <span>📅 ${escapeHtml(group.header)}</span>
-                  <span class="px-2 py-0.5 rounded-full bg-white/15 text-[11px] font-bold">
-                    ${group.events.length} ${group.events.length === 1 ? 'evento' : 'eventos'}
-                  </span>
-                </div>
-                <div class="h-px flex-1 bg-[#E7DFD3]"></div>
+            <div class="space-y-4">
+              <div class="flex items-center gap-3 pt-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-500 shrink-0" aria-hidden="true"></span>
+                <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-gray-600 whitespace-nowrap">
+                  ${escapeHtml(group.header)}
+                </h2>
+                <span class="text-xs text-gray-400 whitespace-nowrap">
+                  (${group.events.length} ${group.events.length === 1 ? 'evento' : 'eventos'})
+                </span>
+                <div class="h-px flex-1 bg-gray-200"></div>
               </div>
-              <div class="space-y-4">
+              <div class="space-y-5">
                 ${cardsHtml}
               </div>
             </div>
@@ -1818,13 +2377,157 @@
         .join('');
     }
 
+    const MONTH_NAMES_PT = [
+      'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+      'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+    ];
+
+    function renderCalendar() {
+      const body = $('calendar-body');
+      const chevron = $('calendar-chevron');
+      const toggleBtn = $('btn-toggle-calendar');
+      if (body && chevron && toggleBtn) {
+        body.classList.toggle('hidden', !state.calendarOpen);
+        chevron.classList.toggle('rotate-180', state.calendarOpen);
+        toggleBtn.setAttribute('aria-expanded', String(state.calendarOpen));
+      }
+
+      const monthLabel = $('calendar-month-label');
+      if (monthLabel) {
+        monthLabel.textContent = `${MONTH_NAMES_PT[state.calendarMonth]} ${state.calendarYear}`;
+      }
+
+      const selectedPill = $('calendar-selected-pill');
+      const clearCalBtn = $('btn-clear-date-filter');
+      const clearInlineBtn = $('btn-clear-date-inline');
+      const hasSpecificDate = state.dateMode === 'specific' && Boolean(state.selectedDate);
+
+      if (selectedPill) {
+        if (hasSpecificDate) {
+          selectedPill.textContent = Rules.formatShortDate(state.selectedDate);
+          selectedPill.classList.remove('hidden');
+        } else {
+          selectedPill.classList.add('hidden');
+        }
+      }
+      if (clearCalBtn) clearCalBtn.classList.toggle('hidden', !hasSpecificDate);
+      if (clearInlineBtn) clearInlineBtn.classList.toggle('hidden', !hasSpecificDate);
+
+      const datePicker = $('team-date-picker');
+      if (datePicker && datePicker.value !== (hasSpecificDate ? state.selectedDate : '')) {
+        datePicker.value = hasSpecificDate ? state.selectedDate : '';
+      }
+
+      // Mapeia status de cada data ('open' = verde | 'full' = vermelho)
+      const dayStatusMap = new Map();
+      for (const evt of state.events) {
+        if (!evt.data) continue;
+        const vagas = evt.vagas || [];
+        const hasOpen = vagas.some((v) => !v.ocupante);
+        const current = dayStatusMap.get(evt.data);
+        if (!current) {
+          dayStatusMap.set(evt.data, { hasOpen, count: 1 });
+        } else {
+          current.hasOpen = current.hasOpen || hasOpen;
+          current.count += 1;
+        }
+      }
+
+      const grid = $('calendar-days-grid');
+      if (!grid) return;
+
+      const firstDayWeekday = new Date(state.calendarYear, state.calendarMonth, 1).getDay();
+      const daysInMonth = new Date(state.calendarYear, state.calendarMonth + 1, 0).getDate();
+      const todayStr = Rules.getTodayDateStr();
+
+      const cells = [];
+      for (let i = 0; i < firstDayWeekday; i++) {
+        cells.push('<div aria-hidden="true"></div>');
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const yyyy = state.calendarYear;
+        const mm = String(state.calendarMonth + 1).padStart(2, '0');
+        const dd = String(day).padStart(2, '0');
+        const dateStr = `${yyyy}-${mm}-${dd}`;
+        const status = dayStatusMap.get(dateStr);
+        const isSelected = hasSpecificDate && state.selectedDate === dateStr;
+        const isToday = dateStr === todayStr;
+
+        let cellClasses = 'bg-gray-50/70 text-gray-500 border-transparent hover:border-gray-200 hover:bg-gray-100/70';
+        let dotHtml = '<span class="w-1.5 h-1.5 rounded-full bg-transparent"></span>';
+
+        if (status) {
+          if (status.hasOpen) {
+            cellClasses = 'bg-emerald-50 border-emerald-200 text-emerald-800 hover:bg-emerald-100/70 font-medium';
+            dotHtml = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>';
+          } else {
+            cellClasses = 'bg-red-50 border-red-200 text-red-800 hover:bg-red-100/70 font-medium';
+            dotHtml = '<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>';
+          }
+        }
+
+        if (isSelected) {
+          cellClasses += ' ring-2 ring-gold-500 border-gold-500 font-semibold';
+        }
+
+        cells.push(`
+          <button
+            type="button"
+            data-cal-date="${dateStr}"
+            title="${status ? `${status.count} ${status.count === 1 ? 'evento' : 'eventos'} (${status.hasOpen ? 'vagas abertas' : '100% preenchido'})` : 'Sem eventos'}"
+            class="h-10 sm:h-11 rounded-lg border flex flex-col items-center justify-center gap-0.5 text-xs sm:text-sm transition ${cellClasses}"
+          >
+            <span class="${isToday ? 'underline decoration-gold-500 decoration-2 underline-offset-2' : ''}">${day}</span>
+            ${dotHtml}
+          </button>
+        `);
+      }
+
+      grid.innerHTML = cells.join('');
+    }
+
+    function setSpecificDateFilter(dateStr) {
+      if (!dateStr) {
+        state.dateMode = 'all';
+        state.selectedDate = '';
+      } else {
+        state.dateMode = 'specific';
+        state.selectedDate = dateStr;
+        const [y, m] = dateStr.split('-').map(Number);
+        if (y && m) {
+          state.calendarYear = y;
+          state.calendarMonth = m - 1;
+        }
+      }
+      renderCalendar();
+      renderDateModeButtons();
+      renderGroupedEvents($('team-events-container'), getFilteredTeamEvents(), false);
+    }
+
     function getFilteredTeamEvents() {
       const query = Rules.normalizeName(state.searchQuery);
+      const todayStr = Rules.getTodayDateStr();
+
       return state.events.filter((evt) => {
         const vagas = evt.vagas || [];
         const openCount = vagas.filter((v) => !v.ocupante).length;
-        if (state.teamFilter === 'open' && openCount === 0) return false;
+        const isPast = Rules.isEventPast(evt);
+
+        // Filtro por data
+        if (state.dateMode === 'specific' && state.selectedDate) {
+          if (evt.data !== state.selectedDate) return false;
+        } else if (state.dateMode === 'today') {
+          if (evt.data !== todayStr) return false;
+        } else if (state.dateMode === 'upcoming') {
+          if (evt.data < todayStr || isPast) return false;
+        }
+
+        // Filtro por status
+        if (state.teamFilter === 'open' && (isPast || openCount === 0)) return false;
         if (state.teamFilter === 'full' && (vagas.length === 0 || openCount > 0)) return false;
+        if (state.teamFilter === 'past' && !isPast) return false;
+
         if (!query) return true;
 
         const haystack = [
@@ -1841,13 +2544,102 @@
       });
     }
 
+    function renderDateModeButtons() {
+      document.querySelectorAll('.date-mode-btn').forEach((btn) => {
+        const active = btn.dataset.dateMode === state.dateMode;
+        btn.className = active
+          ? 'date-mode-btn px-3 py-1.5 rounded-lg text-xs font-medium transition bg-gray-900 text-white border border-gray-900'
+          : 'date-mode-btn px-3 py-1.5 rounded-lg text-xs font-medium transition bg-white text-gray-500 border border-gray-200 hover:border-gray-300 hover:text-gray-800';
+      });
+    }
+
     function renderFilterButtons() {
       document.querySelectorAll('.team-filter-btn').forEach((btn) => {
         const active = btn.dataset.filter === state.teamFilter;
         btn.className = active
-          ? 'team-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-coral-500 text-white shadow-sm'
-          : 'team-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-white text-slate-600 border border-[#EAE2D6] hover:border-coral-300';
+          ? 'team-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition bg-gold-50 text-gold-700 border border-gold-400'
+          : 'team-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white text-gray-500 border border-gray-200 hover:border-gray-300 hover:text-gray-800';
       });
+    }
+
+    function renderAdminTeamList() {
+      const badge = $('admin-team-count-badge');
+      if (badge) badge.textContent = String(state.teamMembers.length);
+
+      const container = $('admin-team-list');
+      if (!container) return;
+
+      if (state.teamMembers.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-lg border border-dashed border-gray-200 bg-gray-50/60 p-6 text-center text-sm text-gray-500">
+            Nenhum colaborador cadastrado ainda. Adicione os nomes acima ou clique em <strong>"Carregar nomes de exemplo"</strong> abaixo.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.teamMembers
+        .map((member) => {
+          if (state.editingMemberId === member.id) {
+            return `
+              <div class="flex items-center gap-2 rounded-lg bg-gold-50/50 border border-gold-300 px-3 py-2">
+                <input
+                  id="edit-member-input-${escapeHtml(member.id)}"
+                  type="text"
+                  maxlength="60"
+                  value="${escapeHtml(member.nome)}"
+                  data-edit-member-input="${escapeHtml(member.id)}"
+                  class="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-white border border-gold-300 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-gold-400/25"
+                />
+                <button
+                  type="button"
+                  data-action="save-edit-member"
+                  data-member-id="${escapeHtml(member.id)}"
+                  class="px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-600 text-white text-xs font-medium shrink-0"
+                >
+                  Salvar
+                </button>
+                <button
+                  type="button"
+                  data-action="cancel-edit-member"
+                  class="px-2.5 py-1.5 rounded-lg bg-white border border-gray-200 text-gray-500 hover:text-gray-800 text-xs font-medium shrink-0"
+                >
+                  Cancelar
+                </button>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="flex items-center justify-between gap-3 rounded-lg bg-[#F9FAFB] border border-gray-200/80 px-3.5 py-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-8 h-8 rounded-full bg-white border border-gray-200 text-gold-700 text-xs font-semibold flex items-center justify-center shrink-0">
+                  ${escapeHtml(getInitials(member.nome))}
+                </span>
+                <span class="text-sm font-medium text-gray-900 truncate">${escapeHtml(member.nome)}</span>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  data-action="start-edit-member"
+                  data-member-id="${escapeHtml(member.id)}"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-gray-500 hover:text-gold-700 hover:bg-white transition"
+                >
+                  Editar
+                </button>
+                <button
+                  type="button"
+                  data-action="delete-member"
+                  data-member-id="${escapeHtml(member.id)}"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-gray-400 hover:text-red-600 hover:bg-white transition"
+                >
+                  Remover
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
     }
 
     function renderAdminDashboard() {
@@ -1873,22 +2665,34 @@
       });
       const openSlots = totalSlots - filledSlots;
 
-      $('admin-stats').innerHTML = `
-        <div class="rounded-xl bg-cream border border-[#EFE9DF] p-3 text-center">
-          <span class="block text-xl sm:text-2xl font-extrabold text-graphite">${state.isLoading ? '—' : state.events.length}</span>
-          <span class="block text-[11px] font-bold text-slate-500 mt-0.5">Eventos</span>
-        </div>
-        <div class="rounded-xl bg-emerald-50 border border-emerald-200/80 p-3 text-center">
-          <span class="block text-xl sm:text-2xl font-extrabold text-emerald-700">${state.isLoading ? '—' : filledSlots}</span>
-          <span class="block text-[11px] font-bold text-emerald-700/80 mt-0.5">Confirmadas</span>
-        </div>
-        <div class="rounded-xl bg-coral-50 border border-coral-200/80 p-3 text-center">
-          <span class="block text-xl sm:text-2xl font-extrabold text-coral-600">${state.isLoading ? '—' : openSlots}</span>
-          <span class="block text-[11px] font-bold text-coral-700/80 mt-0.5">Em Aberto</span>
-        </div>
-      `;
+      $('admin-stats').innerHTML = state.isLoading
+        ? `<span>Carregando resumo...</span>`
+        : `
+          <span><strong class="font-medium text-gray-800">${state.events.length}</strong> ${state.events.length === 1 ? 'evento' : 'eventos'}</span>
+          <span class="text-gray-300">&middot;</span>
+          <span><strong class="font-medium text-gray-800">${filledSlots}</strong> confirmadas</span>
+          <span class="text-gray-300">&middot;</span>
+          <span class="${openSlots > 0 ? 'text-gold-600 font-medium' : 'text-emerald-600 font-medium'}">${openSlots} em aberto</span>
+          <span class="text-gray-300">&middot;</span>
+          <span><strong class="font-medium text-gray-800">${state.teamMembers.length}</strong> na equipe</span>
+        `;
 
-      renderGroupedEvents($('admin-events-container'), state.events, true);
+      document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+        const active = btn.dataset.adminTab === state.adminTab;
+        btn.className = active
+          ? 'admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 bg-gold-50 text-gold-700 border border-gold-400'
+          : 'admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 bg-white text-gray-500 border border-gray-200 hover:border-gray-300 hover:text-gray-800';
+      });
+
+      const isEventsTab = state.adminTab === 'events';
+      $('admin-events-toolbar').classList.toggle('hidden', !isEventsTab);
+      $('admin-tab-events-panel').classList.toggle('hidden', !isEventsTab);
+      $('admin-tab-team-panel').classList.toggle('hidden', isEventsTab);
+
+      renderAdminTeamList();
+      if (isEventsTab) {
+        renderGroupedEvents($('admin-events-container'), state.events, true);
+      }
     }
 
     function renderAll() {
@@ -1896,6 +2700,8 @@
       if (state.currentView === 'team') {
         $('view-team').classList.remove('hidden');
         $('view-admin').classList.add('hidden');
+        renderCalendar();
+        renderDateModeButtons();
         renderFilterButtons();
         renderGroupedEvents($('team-events-container'), getFilteredTeamEvents(), false);
       } else {
@@ -1906,11 +2712,40 @@
     }
 
     // =========================================================================
-    // 7. FLUXOS INTERATIVOS: PEGAR VAGA, DESISTIR, ADMIN CRUD E WHATSAPP
+    // 7. FLUXOS INTERATIVOS: PEGAR VAGA (SELETOR OFICIAL), EQUIPE, ADMIN CRUD
     // =========================================================================
+    function populateClaimMemberSelect() {
+      const select = $('claim-member-select');
+      const emptyHint = $('claim-empty-team-hint');
+      const submitBtn = $('btn-confirm-claim');
+      if (!select) return;
+
+      const options = ['<option value="">Selecione seu nome...</option>'];
+      state.teamMembers.forEach((member) => {
+        options.push(`<option value="${escapeHtml(member.id)}">${escapeHtml(member.nome)}</option>`);
+      });
+      select.innerHTML = options.join('');
+
+      const hasTeam = state.teamMembers.length > 0;
+      select.disabled = !hasTeam;
+      submitBtn.disabled = !hasTeam;
+      emptyHint.classList.toggle('hidden', hasTeam);
+
+      if (hasTeam && state.lastMemberId && state.currentView === 'team') {
+        const exists = state.teamMembers.some((m) => m.id === state.lastMemberId);
+        if (exists) select.value = state.lastMemberId;
+      }
+    }
+
     function openClaimModal(eventId, slotId) {
       const evt = state.events.find((e) => e.id === eventId);
       if (!evt) return;
+
+      if (Rules.isEventPast(evt)) {
+        showToast('Este evento já foi encerrado e não aceita inscrições.', 'error');
+        return;
+      }
+
       const slot = (evt.vagas || []).find((v) => v.id === slotId);
       if (!slot || slot.ocupante) {
         showToast('Esta vaga já foi preenchida.', 'error');
@@ -1930,98 +2765,122 @@
         state.currentView === 'admin' ? 'Escalar colaborador na vaga' : 'Pegar esta vaga';
 
       $('claim-event-summary').innerHTML = `
-        <p class="font-extrabold text-graphite">${escapeHtml(evt.cliente)}</p>
-        <p class="text-xs text-slate-600">📅 ${escapeHtml(Rules.formatDateHeader(evt.data))} &bull; 🍽️ ${escapeHtml(evt.tipoBuffet)}</p>
-        <p class="text-xs text-coral-700 font-bold">
-          ⏰ Chegada: ${escapeHtml(evt.horarioChegada)} &bull; Evento: ${escapeHtml(evt.horarioInicio)} às ${escapeHtml(evt.horarioFim)}
+        <p class="font-semibold text-gray-900">${escapeHtml(evt.cliente)}</p>
+        <p class="text-xs text-gray-500">${escapeHtml(Rules.formatDateHeader(evt.data))} &middot; ${escapeHtml(evt.tipoBuffet)}</p>
+        <p class="text-xs text-gray-700 pt-0.5">
+          Chegada: <strong class="font-semibold text-gold-700">${escapeHtml(evt.horarioChegada)}</strong> &middot; Evento: ${escapeHtml(evt.horarioInicio)} às ${escapeHtml(evt.horarioFim)}
         </p>
-        <p class="text-[11px] text-slate-500">
-          Período ocupado (com 5h de descanso): <strong>${escapeHtml(evt.horarioChegada)} até ${escapeHtml(restEnd)}${escapeHtml(restNextDay)}</strong>.
+        <p class="text-[11px] text-gray-400">
+          Ocupação com 5h de descanso: <span class="font-medium text-gray-600">${escapeHtml(evt.horarioChegada)} até ${escapeHtml(restEnd)}${escapeHtml(restNextDay)}</span>
         </p>
       `;
 
-      const nameInput = $('claim-name-input');
-      nameInput.value = '';
-      hideClaimConflict();
-
-      if (state.lastMemberName && state.currentView === 'team') {
-        $('claim-saved-name-text').textContent = state.lastMemberName;
-        $('claim-saved-name-wrap').classList.remove('hidden');
-      } else {
-        $('claim-saved-name-wrap').classList.add('hidden');
-      }
-
+      populateClaimMemberSelect();
       openModal('modal-claim');
-      setTimeout(() => nameInput.focus(), 120);
-    }
-
-    function showClaimConflict(message) {
-      $('claim-conflict-message').textContent = message;
-      $('claim-conflict-alert').classList.remove('hidden');
-      $('btn-confirm-claim').disabled = true;
-    }
-
-    function hideClaimConflict() {
-      $('claim-conflict-alert').classList.add('hidden');
-      $('claim-conflict-message').textContent = '';
-      $('btn-confirm-claim').disabled = false;
-    }
-
-    function validateClaimInputLive() {
-      if (!state.activeClaim) return;
-      const rawName = $('claim-name-input').value;
-      if (!rawName.trim() || rawName.trim().length < 2) {
-        hideClaimConflict();
-        return;
-      }
-
-      const evt = state.events.find((e) => e.id === state.activeClaim.eventId);
-      if (!evt) return;
-
-      const result = Rules.checkScheduleConflict(state.events, evt, rawName);
-      if (result.hasConflict) {
-        showClaimConflict(result.message);
-      } else {
-        hideClaimConflict();
-      }
+      setTimeout(() => {
+        const sel = $('claim-member-select');
+        if (sel && !sel.disabled) sel.focus();
+      }, 120);
     }
 
     async function handleClaimSubmit(e) {
       e.preventDefault();
       if (!state.activeClaim) return;
 
+      const select = $('claim-member-select');
+      const selectedId = select.value;
+      const member = state.teamMembers.find((m) => m.id === selectedId);
+
+      if (!member) {
+        showToast('Selecione seu nome oficial na lista para confirmar.', 'error');
+        select.focus();
+        return;
+      }
+
       const submitBtn = $('btn-confirm-claim');
-      const memberName = Rules.cleanDisplayName($('claim-name-input').value);
       const { eventId, slotId, funcao } = state.activeClaim;
 
       setButtonBusy(submitBtn, true, 'Confirmando...');
       try {
-        const res = await dataStore.assignSlot(eventId, slotId, memberName);
+        const res = await dataStore.assignSlot(eventId, slotId, member.nome, member.id);
         if (!res.ok) {
           setButtonBusy(submitBtn, false);
-          showClaimConflict(res.message);
-          showToast(
-            res.errorType === 'ALREADY_TAKEN'
-              ? res.message
-              : 'Conflito de horário detectado! Inscrição bloqueada.',
-            'error'
-          );
+          if (res.errorType === 'TIME_OVERLAP' || res.errorType === 'SAME_EVENT') {
+            openConflictModal(res.message);
+          } else {
+            showToast(res.message, 'error');
+          }
           return;
         }
 
         if (state.currentView === 'team') {
-          state.lastMemberName = memberName;
+          state.lastMemberId = member.id;
         }
 
         state.activeClaim = null;
         setButtonBusy(submitBtn, false);
         closeModal('modal-claim');
-        showToast(`Vaga confirmada! ${memberName} escalado(a) como ${funcao}.`, 'success');
+        showToast(`Vaga confirmada! ${member.nome} escalado(a) como ${funcao}.`, 'success');
       } catch (err) {
         console.error('[Firestore] Erro ao confirmar vaga:', err);
         setButtonBusy(submitBtn, false);
         showToast('Erro ao salvar no servidor. Verifique sua conexão e tente novamente.', 'error');
       }
+    }
+
+    // --- Admin: Gerenciamento Oficial de Membros da Equipe ---
+    async function handleAddTeamMember(e) {
+      e.preventDefault();
+      const input = $('team-member-name-input');
+      const btn = $('btn-add-team-member');
+      const rawName = input.value;
+
+      setButtonBusy(btn, true, 'Salvando...');
+      try {
+        const created = await dataStore.addTeamMember(rawName);
+        input.value = '';
+        renderAdminDashboard();
+        showToast(`"${created.nome}" adicionado(a) à equipe oficial!`, 'success');
+      } catch (err) {
+        showToast(err.message || 'Erro ao adicionar colaborador.', 'error');
+      } finally {
+        setButtonBusy(btn, false);
+        input.focus();
+      }
+    }
+
+    async function handleSaveEditMember(memberId) {
+      const input = document.querySelector(`[data-edit-member-input="${memberId}"]`);
+      if (!input) return;
+      try {
+        const updated = await dataStore.updateTeamMember(memberId, input.value);
+        state.editingMemberId = null;
+        renderAdminDashboard();
+        showToast(`Nome atualizado para "${updated.nome}".`, 'success');
+      } catch (err) {
+        showToast(err.message || 'Erro ao atualizar nome.', 'error');
+      }
+    }
+
+    function requestDeleteTeamMember(memberId) {
+      const member = state.teamMembers.find((m) => m.id === memberId);
+      if (!member) return;
+
+      openConfirmModal({
+        title: 'Remover membro da lista oficial?',
+        message: `Deseja remover "${member.nome}" da equipe oficial? Ele(a) deixará de aparecer no seletor de vagas.`,
+        confirmLabel: 'Remover membro',
+        onConfirm: async () => {
+          try {
+            await dataStore.deleteTeamMember(memberId);
+            renderAdminDashboard();
+            showToast(`"${member.nome}" removido(a) da lista oficial.`, 'info');
+          } catch (err) {
+            console.error('[Firestore] Erro ao remover membro:', err);
+            showToast('Erro ao remover colaborador no servidor.', 'error');
+          }
+        }
+      });
     }
 
     function requestRemoveSlot(eventId, slotId, isAdminAction) {
@@ -2056,53 +2915,150 @@
     }
 
     // --- Admin: Formulário Criar / Editar Evento ---
+    function renderPresetRoleChips() {
+      const container = $('role-quick-chips');
+      if (!container) return;
+
+      const chipsHtml = state.presetRoles
+        .map(
+          (role) => `
+            <span class="inline-flex items-center rounded-lg bg-white border border-gray-200 hover:border-gold-300 text-[11px] font-medium text-gray-600 transition overflow-hidden">
+              <button
+                type="button"
+                data-quick-role="${escapeHtml(role)}"
+                class="pl-2.5 pr-1.5 py-1 hover:bg-gold-50 hover:text-gold-700 transition"
+                title="Adicionar ${escapeHtml(role)} ao evento"
+              >
+                + ${escapeHtml(role)}
+              </button>
+              <button
+                type="button"
+                data-remove-preset-role="${escapeHtml(role)}"
+                class="px-1.5 py-1 border-l border-gray-100 text-gray-400 hover:text-red-600 hover:bg-red-50 transition"
+                title="Remover atalho ${escapeHtml(role)}"
+                aria-label="Remover atalho ${escapeHtml(role)}"
+              >
+                &times;
+              </button>
+            </span>
+          `
+        )
+        .join('');
+
+      const addChipHtml = `
+        <button
+          id="btn-toggle-new-preset"
+          type="button"
+          class="px-2.5 py-1 rounded-lg bg-gold-50/70 hover:bg-gold-100 border border-dashed border-gold-400 text-[11px] font-medium text-gold-700 transition"
+        >
+          + Novo atalho
+        </button>
+      `;
+
+      const restoreHtml =
+        state.presetRoles.length === 0
+          ? `
+            <button
+              id="btn-restore-presets"
+              type="button"
+              class="px-2 py-1 text-[11px] font-medium text-gray-400 hover:text-gold-700 underline underline-offset-2 transition"
+            >
+              Restaurar padrões
+            </button>
+          `
+          : '';
+
+      container.innerHTML = chipsHtml + addChipHtml + restoreHtml;
+    }
+
+    function openNewPresetInput() {
+      const box = $('new-preset-role-box');
+      const input = $('new-preset-role-input');
+      box.classList.remove('hidden');
+      input.value = '';
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeNewPresetInput() {
+      $('new-preset-role-box').classList.add('hidden');
+      $('new-preset-role-input').value = '';
+    }
+
+    async function handleAddPresetRole() {
+      const input = $('new-preset-role-input');
+      const roleName = Rules.cleanDisplayName(input.value);
+      if (roleName.length < 2) {
+        showToast('Digite um nome válido para a função (mínimo 2 letras).', 'error');
+        input.focus();
+        return;
+      }
+
+      const normalized = Rules.normalizeName(roleName);
+      const exists = state.presetRoles.some((r) => Rules.normalizeName(r) === normalized);
+      if (exists) {
+        showToast(`A função "${roleName}" já existe nos atalhos.`, 'info');
+        closeNewPresetInput();
+        return;
+      }
+
+      state.presetRoles = [...state.presetRoles, roleName];
+      renderPresetRoleChips();
+      closeNewPresetInput();
+      await dataStore.savePresetRoles(state.presetRoles);
+      showToast(`Função "${roleName}" adicionada aos atalhos!`, 'success');
+    }
+
+    async function handleRemovePresetRole(roleName) {
+      const normalized = Rules.normalizeName(roleName);
+      state.presetRoles = state.presetRoles.filter((r) => Rules.normalizeName(r) !== normalized);
+      renderPresetRoleChips();
+      await dataStore.savePresetRoles(state.presetRoles);
+      showToast(`Atalho "${roleName}" removido.`, 'info');
+    }
+
+    async function handleRestorePresetRoles() {
+      state.presetRoles = [...CONFIG.COMMON_ROLES];
+      renderPresetRoleChips();
+      await dataStore.savePresetRoles(state.presetRoles);
+      showToast('Atalhos padrão restaurados!', 'success');
+    }
+
     function populateStaticFormOptions() {
       $('buffet-types-list').innerHTML = CONFIG.BUFFET_TYPES.map(
         (t) => `<option value="${escapeHtml(t)}"></option>`
       ).join('');
-
-      $('role-quick-chips').innerHTML = CONFIG.COMMON_ROLES.map(
-        (role) => `
-          <button
-            type="button"
-            data-quick-role="${escapeHtml(role)}"
-            class="px-2.5 py-1 rounded-lg bg-cream hover:bg-coral-50 border border-[#E5DDD0] hover:border-coral-200 text-[11px] font-bold text-slate-600 hover:text-coral-600 transition"
-          >
-            + ${escapeHtml(role)}
-          </button>
-        `
-      ).join('');
+      renderPresetRoleChips();
     }
 
     function createRoleRowElement(funcao, quantidade) {
       const row = document.createElement('div');
-      row.className = 'role-row flex items-center gap-2 bg-cream border border-[#E5DDD0] rounded-xl p-2';
+      row.className = 'role-row flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-lg p-2';
       row.innerHTML = `
         <input
           type="text"
-          class="role-name-input flex-1 min-w-0 px-3 py-2 rounded-lg bg-white border border-[#E5DDD0] text-sm font-semibold text-graphite focus:outline-none focus:ring-2 focus:ring-coral-500/40 focus:border-coral-500"
+          class="role-name-input flex-1 min-w-0 px-3 py-2 rounded-lg bg-white border border-gray-200 text-sm font-medium text-gray-900 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-500"
           placeholder="Nome da função (ex: Crepeiro)"
           value="${escapeHtml(funcao || '')}"
           required
         />
-        <div class="flex items-center bg-white border border-[#E5DDD0] rounded-lg overflow-hidden shrink-0">
-          <button type="button" class="btn-qty-minus w-9 h-9 flex items-center justify-center text-slate-600 hover:bg-slate-100 font-bold text-lg" aria-label="Diminuir vagas">−</button>
+        <div class="flex items-center bg-white border border-gray-200 rounded-lg overflow-hidden shrink-0">
+          <button type="button" class="btn-qty-minus w-9 h-9 flex items-center justify-center text-gray-500 hover:bg-gray-100 font-medium text-lg" aria-label="Diminuir vagas">−</button>
           <input
             type="number"
             min="1"
             max="30"
             value="${Number(quantidade) || 1}"
-            class="role-qty-input w-10 h-9 text-center text-sm font-extrabold text-graphite focus:outline-none"
+            class="role-qty-input w-10 h-9 text-center text-sm font-semibold text-gray-900 focus:outline-none"
             aria-label="Quantidade de vagas"
           />
-          <button type="button" class="btn-qty-plus w-9 h-9 flex items-center justify-center text-slate-600 hover:bg-slate-100 font-bold text-lg" aria-label="Aumentar vagas">+</button>
+          <button type="button" class="btn-qty-plus w-9 h-9 flex items-center justify-center text-gray-500 hover:bg-gray-100 font-medium text-lg" aria-label="Aumentar vagas">+</button>
         </div>
         <button
           type="button"
-          class="btn-remove-role p-2 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition shrink-0"
+          class="btn-remove-role p-2 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition shrink-0"
           aria-label="Remover função"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       `;
 
@@ -2176,6 +3132,7 @@
       const formError = $('event-form-error');
       formError.classList.add('hidden');
       formError.textContent = '';
+      closeNewPresetInput();
 
       const rolesList = $('event-roles-list');
       rolesList.innerHTML = '';
@@ -2371,6 +3328,27 @@
       if (typeof state.unsubscribe === 'function') {
         state.unsubscribe();
       }
+      if (typeof state.unsubscribeTeam === 'function') {
+        state.unsubscribeTeam();
+      }
+      if (typeof state.unsubscribeRoles === 'function') {
+        state.unsubscribeRoles();
+      }
+
+      state.unsubscribeRoles = dataStore.subscribePresetRoles((roles) => {
+        state.presetRoles = roles;
+        renderPresetRoleChips();
+      });
+
+      state.unsubscribeTeam = dataStore.subscribeTeamMembers((members) => {
+        state.teamMembers = members;
+        if (state.currentView === 'admin' && state.isAdminAuthenticated) {
+          renderAdminDashboard();
+        }
+        if (!$('modal-claim').classList.contains('hidden')) {
+          populateClaimMemberSelect();
+        }
+      });
 
       state.isLoading = true;
       state.connectionStatus = 'connecting';
@@ -2384,18 +3362,13 @@
           state.connectionStatus = 'live';
           $('firestore-error-banner').classList.add('hidden');
           renderAll();
-
-          // Revalida conflito em tempo real se o modal de inscrição estiver aberto
-          if (state.activeClaim && !$('modal-claim').classList.contains('hidden')) {
-            validateClaimInputLive();
-          }
         },
         (error) => {
           state.isLoading = false;
           state.connectionStatus = 'error';
           $('firestore-error-text').textContent =
             error && error.code === 'permission-denied'
-              ? 'Permissão negada no Firestore. Verifique se as regras de segurança da coleção "eventos" permitem leitura e escrita.'
+              ? 'Permissão negada no Firestore. Verifique se as regras de segurança das coleções "eventos" e "equipe" permitem leitura e escrita.'
               : 'Verifique sua conexão com a internet e tente novamente.';
           $('firestore-error-banner').classList.remove('hidden');
           renderAll();
@@ -2404,6 +3377,11 @@
     }
 
     function bindEvents() {
+      // Logo + Coroa clicável para recarregar a página
+      $('btn-brand-reload').addEventListener('click', () => {
+        window.location.reload();
+      });
+
       $('btn-retry-firestore').addEventListener('click', startFirestoreSync);
 
       $('btn-toggle-view').addEventListener('click', () => {
@@ -2413,6 +3391,58 @@
           setTimeout(() => $('admin-password-input').focus(), 80);
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Calendário interativo recolhível
+      $('btn-toggle-calendar').addEventListener('click', () => {
+        state.calendarOpen = !state.calendarOpen;
+        renderCalendar();
+      });
+
+      $('btn-cal-prev').addEventListener('click', () => {
+        state.calendarMonth -= 1;
+        if (state.calendarMonth < 0) {
+          state.calendarMonth = 11;
+          state.calendarYear -= 1;
+        }
+        renderCalendar();
+      });
+
+      $('btn-cal-next').addEventListener('click', () => {
+        state.calendarMonth += 1;
+        if (state.calendarMonth > 11) {
+          state.calendarMonth = 0;
+          state.calendarYear += 1;
+        }
+        renderCalendar();
+      });
+
+      $('calendar-days-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cal-date]');
+        if (!btn) return;
+        const clickedDate = btn.dataset.calDate;
+        if (state.dateMode === 'specific' && state.selectedDate === clickedDate) {
+          setSpecificDateFilter('');
+        } else {
+          setSpecificDateFilter(clickedDate);
+        }
+      });
+
+      $('btn-clear-date-filter').addEventListener('click', () => setSpecificDateFilter(''));
+      $('btn-clear-date-inline').addEventListener('click', () => setSpecificDateFilter(''));
+
+      $('team-date-picker').addEventListener('change', (e) => {
+        setSpecificDateFilter(e.target.value);
+      });
+
+      document.querySelectorAll('.date-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.dateMode = btn.dataset.dateMode;
+          state.selectedDate = '';
+          renderCalendar();
+          renderDateModeButtons();
+          renderGroupedEvents($('team-events-container'), getFilteredTeamEvents(), false);
+        });
       });
 
       $('team-search').addEventListener('input', (e) => {
@@ -2428,10 +3458,44 @@
         });
       });
 
+      // Abas do Painel Admin (Eventos vs Membros da Equipe)
+      document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.adminTab = btn.dataset.adminTab;
+          state.editingMemberId = null;
+          renderAdminDashboard();
+        });
+      });
+
+      // Cadastro oficial de membros da equipe
+      $('team-member-form').addEventListener('submit', handleAddTeamMember);
+      $('btn-seed-team-demo').addEventListener('click', () => {
+        openConfirmModal({
+          title: 'Carregar nomes de exemplo?',
+          message: 'Serão adicionados colaboradores de exemplo à coleção "equipe" no Firestore (sem duplicar nomes já existentes).',
+          confirmLabel: 'Carregar nomes',
+          onConfirm: async () => {
+            try {
+              const count = await dataStore.seedDemoTeamMembers();
+              renderAdminDashboard();
+              showToast(
+                count > 0
+                  ? `${count} colaboradores adicionados à equipe oficial!`
+                  : 'Todos os nomes de exemplo já estão cadastrados.',
+                count > 0 ? 'success' : 'info'
+              );
+            } catch (err) {
+              console.error('[Firestore] Erro ao popular equipe:', err);
+              showToast('Erro ao adicionar colaboradores de exemplo.', 'error');
+            }
+          }
+        });
+      });
+
       document.addEventListener('click', (e) => {
         const actionBtn = e.target.closest('[data-action]');
         if (actionBtn) {
-          const { action, eventId, slotId } = actionBtn.dataset;
+          const { action, eventId, slotId, memberId } = actionBtn.dataset;
           if (action === 'open-claim') openClaimModal(eventId, slotId);
           else if (action === 'member-cancel-slot') requestRemoveSlot(eventId, slotId, false);
           else if (action === 'admin-remove-slot') requestRemoveSlot(eventId, slotId, true);
@@ -2439,6 +3503,21 @@
             const evt = state.events.find((item) => item.id === eventId);
             if (evt) openEventFormModal(evt);
           } else if (action === 'admin-delete-event') requestDeleteEvent(eventId);
+          else if (action === 'start-edit-member') {
+            state.editingMemberId = memberId;
+            renderAdminTeamList();
+            setTimeout(() => {
+              const inp = document.querySelector(`[data-edit-member-input="${memberId}"]`);
+              if (inp) { inp.focus(); inp.select(); }
+            }, 40);
+          } else if (action === 'save-edit-member') {
+            handleSaveEditMember(memberId);
+          } else if (action === 'cancel-edit-member') {
+            state.editingMemberId = null;
+            renderAdminTeamList();
+          } else if (action === 'delete-member') {
+            requestDeleteTeamMember(memberId);
+          }
           return;
         }
 
@@ -2447,22 +3526,25 @@
       });
 
       document.addEventListener('keydown', (e) => {
+        // Enter no campo inline de edição de membro salva diretamente
+        if (e.key === 'Enter' && e.target && e.target.dataset && e.target.dataset.editMemberInput) {
+          e.preventDefault();
+          handleSaveEditMember(e.target.dataset.editMemberInput);
+          return;
+        }
         if (e.key === 'Escape') {
-          document.querySelectorAll('[role="dialog"]:not(.hidden)').forEach((dialog) => {
+          if (state.editingMemberId) {
+            state.editingMemberId = null;
+            renderAdminTeamList();
+          }
+          document.querySelectorAll('[role="dialog"]:not(.hidden), [role="alertdialog"]:not(.hidden)').forEach((dialog) => {
             closeModal(dialog.id);
           });
         }
       });
 
-      // Modal Pegar Vaga
-      $('claim-name-input').addEventListener('input', validateClaimInputLive);
+      // Modal Pegar Vaga (Seletor Oficial)
       $('claim-form').addEventListener('submit', handleClaimSubmit);
-      $('btn-use-saved-name').addEventListener('click', () => {
-        if (state.lastMemberName) {
-          $('claim-name-input').value = state.lastMemberName;
-          validateClaimInputLive();
-        }
-      });
 
       // Modal Confirmação
       $('btn-confirm-action').addEventListener('click', async () => {
@@ -2515,8 +3597,35 @@
       // Formulário Criar / Editar Evento
       $('btn-add-role-row').addEventListener('click', () => addRoleRow('', 1));
       $('role-quick-chips').addEventListener('click', (e) => {
+        const removeBtn = e.target.closest('[data-remove-preset-role]');
+        if (removeBtn) {
+          handleRemovePresetRole(removeBtn.dataset.removePresetRole);
+          return;
+        }
+        const addToggle = e.target.closest('#btn-toggle-new-preset');
+        if (addToggle) {
+          openNewPresetInput();
+          return;
+        }
+        const restoreBtn = e.target.closest('#btn-restore-presets');
+        if (restoreBtn) {
+          handleRestorePresetRoles();
+          return;
+        }
         const chip = e.target.closest('[data-quick-role]');
         if (chip) addRoleRow(chip.dataset.quickRole, 1);
+      });
+      $('btn-save-new-preset').addEventListener('click', handleAddPresetRole);
+      $('btn-cancel-new-preset').addEventListener('click', closeNewPresetInput);
+      $('new-preset-role-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleAddPresetRole();
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          e.stopPropagation();
+          closeNewPresetInput();
+        }
       });
       ['evt-data', 'evt-chegada', 'evt-inicio', 'evt-fim'].forEach((id) => {
         $(id).addEventListener('change', updateOccupancyPreview);
