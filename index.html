@@ -164,6 +164,22 @@
       0% { background-position: 200% 0; }
       100% { background-position: -200% 0; }
     }
+
+    @media print {
+      header, footer, #toast-container, [role="dialog"], [role="alertdialog"],
+      #admin-events-toolbar, .admin-tab-btn, #btn-admin-logout,
+      #btn-toggle-admin-calendar, #admin-calendar-body, #admin-search, #admin-date-picker,
+      .admin-date-mode-btn, .admin-filter-btn, #admin-active-filter-bar, #btn-seed-demo {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+      }
+      .tpf-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#F9FAFB] text-gray-800 antialiased selection:bg-gold-100 selection:text-gold-700">
@@ -253,6 +269,21 @@
     <!-- VISÃO A: EQUIPE (PÚBLICA E SIMPLES)                                  -->
     <!-- ==================================================================== -->
     <section id="view-team" aria-label="Escala da Equipe">
+      <!-- Barra de Identificação do Colaborador (Nome + WhatsApp para lembrete D-1) -->
+      <div id="member-identity-bar" class="mb-4 rounded-lg bg-white border border-gray-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm shadow-sm">
+        <div id="member-identity-info" class="flex items-center gap-2 text-gray-600 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-gold-500 shrink-0"></span>
+          <span class="truncate">Identifique-se para receber lembrete no WhatsApp 1 dia antes dos seus eventos.</span>
+        </div>
+        <button
+          id="btn-open-onboarding"
+          type="button"
+          class="text-xs font-medium text-gold-700 hover:text-gold-600 underline underline-offset-2 shrink-0"
+        >
+          Identificar-se
+        </button>
+      </div>
+
       <!-- Nota discreta da regra de 5 horas -->
       <div class="mb-5 rounded-lg bg-white border border-gray-200 border-l-2 border-l-gold-500 px-4 py-3 flex items-start gap-3 text-xs sm:text-sm text-gray-600 shadow-sm">
         <svg class="w-4 h-4 text-gold-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -416,7 +447,7 @@
     <!-- ==================================================================== -->
     <section id="view-admin" class="hidden" aria-label="Painel de Administração">
 
-      <!-- Tela de Login Admin -->
+      <!-- Tela de Login / Cadastro de Senha Admin (Email fixo: clarassbuffet@gmail.com) -->
       <div id="admin-login-box" class="max-w-md mx-auto mt-6 tpf-card rounded-lg p-6 sm:p-8">
         <div class="w-11 h-11 rounded-lg bg-gold-50 border border-gold-200/80 text-gold-500 flex items-center justify-center mx-auto mb-4">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
@@ -425,12 +456,51 @@
         </div>
         <h2 class="font-serif text-2xl font-semibold text-center text-gray-900">Painel da Dona</h2>
         <p class="text-sm text-gray-500 text-center mt-1.5 leading-relaxed">
-          Informe a senha administrativa para gerenciar os eventos e copiar a escala semanal.
+          Acesso administrativo protegido por senha com recuperação fixa por e-mail.
         </p>
 
-        <form id="admin-login-form" class="mt-6 space-y-4">
+        <!-- Alternância Entrar / Primeiro Acesso (Cadastrar Senha) -->
+        <div class="mt-5 grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-gray-100 border border-gray-200/80">
+          <button
+            id="btn-auth-mode-login"
+            type="button"
+            class="px-3 py-2 rounded-md text-xs font-medium transition bg-white text-gray-900 shadow-sm"
+          >
+            Entrar
+          </button>
+          <button
+            id="btn-auth-mode-register"
+            type="button"
+            class="px-3 py-2 rounded-md text-xs font-medium transition text-gray-500 hover:text-gray-800"
+          >
+            Cadastrar Senha
+          </button>
+        </div>
+
+        <form id="admin-login-form" class="mt-5 space-y-4">
+          <!-- E-mail administrativo FIXO e bloqueado para alteração -->
           <div>
-            <label for="admin-password-input" class="block text-xs font-medium text-gray-600 mb-1.5">
+            <label for="admin-fixed-email-display" class="block text-xs font-medium text-gray-600 mb-1.5">
+              E-mail oficial de acesso e recuperação (fixo)
+            </label>
+            <div class="relative">
+              <input
+                id="admin-fixed-email-display"
+                type="email"
+                value="clarassbuffet@gmail.com"
+                readonly
+                disabled
+                aria-readonly="true"
+                class="tpf-input w-full pl-3.5 pr-10 rounded-lg bg-gray-50 border border-gray-200 text-gray-600 font-medium cursor-not-allowed select-none"
+              />
+              <svg class="w-4 h-4 text-gold-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+          </div>
+
+          <div>
+            <label for="admin-password-input" id="admin-password-label" class="block text-xs font-medium text-gray-600 mb-1.5">
               Senha de acesso
             </label>
             <div class="relative">
@@ -438,7 +508,8 @@
                 id="admin-password-input"
                 type="password"
                 autocomplete="current-password"
-                placeholder="Digite a senha..."
+                placeholder="Digite sua senha..."
+                minlength="6"
                 required
                 class="tpf-input w-full pl-3.5 pr-11 rounded-lg bg-white border border-gray-200 text-gray-900 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-500"
               />
@@ -456,17 +527,37 @@
             </div>
           </div>
 
-          <div id="admin-login-error" class="hidden rounded-lg bg-red-50 border border-red-200 px-3.5 py-2.5 text-sm text-red-700">
-            Senha incorreta. Tente novamente.
+          <!-- Confirmação de senha (visível apenas no modo Cadastrar Senha) -->
+          <div id="admin-confirm-password-wrap" class="hidden">
+            <label for="admin-confirm-password-input" class="block text-xs font-medium text-gray-600 mb-1.5">
+              Confirmar nova senha (mínimo 6 caracteres)
+            </label>
+            <input
+              id="admin-confirm-password-input"
+              type="password"
+              autocomplete="new-password"
+              placeholder="Repita a senha escolhida..."
+              minlength="6"
+              class="tpf-input w-full px-3.5 rounded-lg bg-white border border-gray-200 text-gray-900 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-500"
+            />
           </div>
 
-          <button type="submit" class="tpf-btn tpf-btn-primary w-full rounded-lg font-medium text-sm sm:text-base">
+          <div id="admin-login-error" class="hidden rounded-lg bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs sm:text-sm text-red-700 leading-relaxed"></div>
+          <div id="admin-login-success" class="hidden rounded-lg bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs sm:text-sm text-emerald-700 leading-relaxed"></div>
+
+          <button id="btn-admin-auth-submit" type="submit" class="tpf-btn tpf-btn-primary w-full rounded-lg font-medium text-sm sm:text-base">
             Entrar no Painel
           </button>
 
-          <p class="text-xs text-center text-gray-400">
-            Senha inicial configurada: <code class="px-1.5 py-0.5 rounded bg-gray-100 text-gray-600 font-medium">buffet123</code>
-          </p>
+          <div class="pt-1 text-center">
+            <button
+              id="btn-forgot-password"
+              type="button"
+              class="text-xs font-medium text-gold-700 hover:text-gold-600 underline underline-offset-2 transition"
+            >
+              Esqueci minha senha (enviar e-mail para clarassbuffet@gmail.com)
+            </button>
+          </div>
         </form>
       </div>
 
@@ -497,22 +588,37 @@
             </button>
           </div>
 
-          <!-- Abas do Painel Admin: Eventos vs Membros da Equipe -->
-          <div class="mt-5 pt-4 border-t border-gray-100 flex items-center gap-2">
+          <!-- Abas do Painel Admin: Eventos, Lembretes (D-1), Equipe e Relatórios -->
+          <div class="mt-5 pt-4 border-t border-gray-100 flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
             <button
               type="button"
               data-admin-tab="events"
-              class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition"
+              class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition"
             >
               Eventos e Escala
             </button>
             <button
               type="button"
-              data-admin-tab="team"
-              class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5"
+              data-admin-tab="reminders"
+              class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition flex items-center gap-1.5"
             >
-              <span>Membros da Equipe</span>
+              <span>Lembretes (Amanhã)</span>
+              <span id="admin-reminders-count-badge" class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[11px] font-medium">0</span>
+            </button>
+            <button
+              type="button"
+              data-admin-tab="team"
+              class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition flex items-center gap-1.5"
+            >
+              <span>Equipe</span>
               <span id="admin-team-count-badge" class="px-1.5 py-0.5 rounded bg-gray-100 text-gray-600 text-[11px] font-medium">0</span>
+            </button>
+            <button
+              type="button"
+              data-admin-tab="reports"
+              class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition"
+            >
+              Organização &amp; Relatórios
             </button>
           </div>
 
@@ -703,31 +809,68 @@
           </div>
         </div>
 
-        <!-- ABA 2: Gerenciamento Oficial de Membros da Equipe (coleção "equipe") -->
+        <!-- ABA 2: Central de Lembretes no WhatsApp (1 dia antes do evento) -->
+        <div id="admin-tab-reminders-panel" class="hidden space-y-5">
+          <div class="tpf-card rounded-lg p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h3 class="text-base font-semibold text-gray-900">Lembretes do WhatsApp (1 dia antes)</h3>
+                <p class="text-xs sm:text-sm text-gray-500 mt-1 leading-relaxed">
+                  Todos os colaboradores escalados para os eventos de <strong id="reminders-tomorrow-label" class="font-medium text-gray-800">amanhã</strong> aparecem aqui com o lembrete pronto destacando <strong>horário de chegada</strong> e <strong>horário de saída</strong>.
+                </p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-medium shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                Fila Firestore ativa
+              </span>
+            </div>
+
+            <div id="admin-reminders-list" class="space-y-3">
+              <!-- Renderizado via JS -->
+            </div>
+
+            <!-- Próximos lembretes agendados (além de amanhã) -->
+            <div class="pt-4 border-t border-gray-100 space-y-2.5">
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-400">Próximos lembretes agendados</h4>
+              <div id="admin-upcoming-reminders-list" class="space-y-2">
+                <!-- Renderizado via JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ABA 3: Gerenciamento Oficial de Membros da Equipe (coleção "equipe") -->
         <div id="admin-tab-team-panel" class="hidden space-y-5">
           <div class="tpf-card rounded-lg p-5 sm:p-6 space-y-4">
             <div>
               <h3 class="text-base font-semibold text-gray-900">Cadastro Oficial da Equipe</h3>
               <p class="text-xs sm:text-sm text-gray-500 mt-1 leading-relaxed">
-                Cadastre os nomes oficiais dos colaboradores. Apenas integrantes desta lista poderão selecionar o próprio nome ao pegar vagas, evitando duplicidades e erros de digitação.
+                Cadastre os nomes oficiais e WhatsApp dos colaboradores. Quando eles acessam o site, selecionam o nome nesta lista e confirmam o telefone para receber lembretes 1 dia antes dos eventos.
               </p>
             </div>
 
-            <form id="team-member-form" class="flex flex-col sm:flex-row gap-2.5">
+            <form id="team-member-form" class="grid grid-cols-1 sm:grid-cols-[1fr_190px_auto] gap-2.5">
               <input
                 id="team-member-name-input"
                 type="text"
                 maxlength="60"
                 required
-                placeholder="Nome oficial (ex: Larissa, Evelin, Maria Clara, Miquéias...)"
-                class="tpf-input flex-1 px-3.5 rounded-lg bg-white border border-gray-300 text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-500"
+                placeholder="Nome oficial (ex: Larissa, Evelin, Miquéias...)"
+                class="tpf-input px-3.5 rounded-lg bg-white border border-gray-300 text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-500"
+              />
+              <input
+                id="team-member-phone-input"
+                type="tel"
+                maxlength="20"
+                placeholder="WhatsApp (61) 99999-9999"
+                class="tpf-input px-3.5 rounded-lg bg-white border border-gray-300 text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-500"
               />
               <button
                 id="btn-add-team-member"
                 type="submit"
                 class="tpf-btn tpf-btn-primary px-5 rounded-lg font-medium text-sm shrink-0"
               >
-                + Adicionar Membro
+                + Adicionar
               </button>
             </form>
 
@@ -743,6 +886,69 @@
                 class="underline underline-offset-2 text-gray-500 hover:text-gold-600 font-medium transition"
               >
                 Carregar nomes de exemplo
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ABA 4: Organização, Relatórios de Diárias, Exportação e Segurança -->
+        <div id="admin-tab-reports-panel" class="hidden space-y-5">
+          <!-- Ações Rápidas de Organização -->
+          <div class="tpf-card rounded-lg p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-base font-semibold text-gray-900">Controle de Escalas e Diárias</h3>
+                <p class="text-xs sm:text-sm text-gray-500 mt-0.5">
+                  Acompanhe quantas festas cada integrante assumiu no período e exporte para planilha ou impressão.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select
+                  id="report-month-filter"
+                  aria-label="Filtrar relatório por mês"
+                  class="px-3 py-2 rounded-lg bg-white border border-gray-200 text-xs font-medium text-gray-700 focus:outline-none focus:border-gold-500"
+                >
+                  <option value="all">Todos os meses</option>
+                </select>
+                <button
+                  id="btn-export-csv"
+                  type="button"
+                  class="px-3.5 py-2 rounded-lg bg-white hover:bg-gray-50 border border-gray-300 text-gray-700 text-xs font-medium transition"
+                >
+                  Exportar CSV (Excel)
+                </button>
+                <button
+                  id="btn-print-schedule"
+                  type="button"
+                  class="px-3.5 py-2 rounded-lg bg-white hover:bg-gray-50 border border-gray-300 text-gray-700 text-xs font-medium transition"
+                >
+                  Imprimir / PDF
+                </button>
+              </div>
+            </div>
+
+            <div id="admin-report-summary" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-gray-500"></div>
+
+            <div id="admin-attendance-list" class="space-y-2">
+              <!-- Tabela/Lista de participações por colaborador -->
+            </div>
+          </div>
+
+          <!-- Segurança da Conta da Dona (E-mail Fixo Irrevogável) -->
+          <div class="tpf-card rounded-lg p-5 sm:p-6 space-y-3">
+            <div class="flex items-start justify-between gap-3 flex-wrap">
+              <div>
+                <h3 class="text-base font-semibold text-gray-900">Segurança e Recuperação de Senha</h3>
+                <p class="text-xs sm:text-sm text-gray-500 mt-1 leading-relaxed">
+                  O e-mail de recuperação está travado permanentemente em <strong class="font-medium text-gray-900">clarassbuffet@gmail.com</strong> e não pode ser alterado.
+                </p>
+              </div>
+              <button
+                id="btn-admin-send-reset-email"
+                type="button"
+                class="tpf-btn px-4 rounded-lg bg-white hover:bg-gold-50 border border-gold-400 text-gold-700 font-medium text-xs sm:text-sm shrink-0"
+              >
+                Enviar link de troca de senha
               </button>
             </div>
           </div>
@@ -820,7 +1026,25 @@
             </svg>
           </div>
           <p id="claim-empty-team-hint" class="hidden mt-2 text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 leading-relaxed">
-            Nenhum integrante cadastrado ainda. A coordenação precisa adicionar os nomes em <strong>Área da Dona &rarr; Membros da Equipe</strong>.
+            Nenhum integrante cadastrado ainda. A coordenação precisa adicionar os nomes em <strong>Área da Dona &rarr; Equipe</strong>.
+          </p>
+        </div>
+
+        <!-- WhatsApp do colaborador para o lembrete 1 dia antes -->
+        <div>
+          <label for="claim-phone-input" class="block text-xs font-medium text-gray-600 mb-1.5">
+            WhatsApp para lembrete 1 dia antes *
+          </label>
+          <input
+            id="claim-phone-input"
+            type="tel"
+            maxlength="20"
+            placeholder="(61) 99999-9999"
+            required
+            class="tpf-input w-full px-3.5 rounded-lg bg-white border border-gray-300 text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-500"
+          />
+          <p class="mt-1 text-[11px] text-gray-400">
+            Você receberá os detalhes do evento com destaque para horário de chegada e horário de saída.
           </p>
         </div>
 
@@ -963,29 +1187,45 @@
           <input id="evt-local" type="text" required placeholder="Ex: Salão de Festas Res. Parque — Águas Claras" class="tpf-input w-full px-3.5 rounded-lg bg-white border border-gray-300 text-gray-900 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-500" />
         </div>
 
-        <!-- 3 Horários Fundamentais -->
+        <!-- Horários do Evento -->
         <div class="rounded-lg bg-gray-50 border border-gray-200 p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-semibold uppercase tracking-wider text-gray-700">Horários do Evento *</span>
             <span class="text-[11px] font-medium text-gold-600">+5h descanso automático</span>
           </div>
 
-          <div class="grid grid-cols-3 gap-2.5">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <div>
-              <label for="evt-chegada" class="block text-[11px] font-medium text-gold-700 mb-1">Chegada Equipe</label>
-              <input id="evt-chegada" type="time" required class="tpf-input w-full px-2.5 rounded-lg bg-white border border-gold-300 text-gray-900 font-semibold text-center focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-500" />
+              <label for="evt-saida" class="block text-[11px] font-medium text-gray-600 mb-1">Saída p/ Evento</label>
+              <input id="evt-saida" type="time" class="tpf-input w-full px-2 rounded-lg bg-white border border-gray-300 text-gray-900 font-medium text-center focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-500" />
             </div>
             <div>
-              <label for="evt-inicio" class="block text-[11px] font-medium text-gray-600 mb-1">Início Festa</label>
-              <input id="evt-inicio" type="time" required class="tpf-input w-full px-2.5 rounded-lg bg-white border border-gray-300 text-gray-900 font-medium text-center focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-500" />
+              <label for="evt-chegada" class="block text-[11px] font-medium text-gold-700 mb-1">Chegada Local *</label>
+              <input id="evt-chegada" type="time" required class="tpf-input w-full px-2 rounded-lg bg-white border border-gold-300 text-gray-900 font-semibold text-center focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-500" />
             </div>
             <div>
-              <label for="evt-fim" class="block text-[11px] font-medium text-gray-600 mb-1">Término</label>
-              <input id="evt-fim" type="time" required class="tpf-input w-full px-2.5 rounded-lg bg-white border border-gray-300 text-gray-900 font-medium text-center focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-500" />
+              <label for="evt-inicio" class="block text-[11px] font-medium text-gray-600 mb-1">Início Festa *</label>
+              <input id="evt-inicio" type="time" required class="tpf-input w-full px-2 rounded-lg bg-white border border-gray-300 text-gray-900 font-medium text-center focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-500" />
+            </div>
+            <div>
+              <label for="evt-fim" class="block text-[11px] font-medium text-gray-600 mb-1">Término *</label>
+              <input id="evt-fim" type="time" required class="tpf-input w-full px-2 rounded-lg bg-white border border-gray-300 text-gray-900 font-medium text-center focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-500" />
             </div>
           </div>
 
           <p id="evt-occupancy-preview" class="text-xs text-gray-500"></p>
+        </div>
+
+        <!-- Observações / Logística (Opcional) -->
+        <div>
+          <label for="evt-observacoes" class="block text-xs font-medium text-gray-600 mb-1.5">Observações / Logística (opcional)</label>
+          <textarea
+            id="evt-observacoes"
+            rows="2"
+            maxlength="300"
+            placeholder="Ex: Uniforme preto, entrada pelo portão de serviço, levar 2 chapas extras..."
+            class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-gray-300 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-500 resize-none"
+          ></textarea>
         </div>
 
         <!-- Funções e Quantidades -->
@@ -1105,6 +1345,95 @@
   </div>
 
   <!-- ====================================================================== -->
+  <!-- MODAL 5: BOAS-VINDAS / IDENTIFICAÇÃO DO COLABORADOR (NOME + WHATSAPP)  -->
+  <!-- ====================================================================== -->
+  <div id="modal-member-onboarding" class="hidden fixed inset-0 z-[52] flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
+    <div class="tpf-modal-backdrop fixed inset-0 bg-gray-900/35 backdrop-blur-[2px]"></div>
+
+    <div class="tpf-modal-panel relative w-full sm:max-w-md bg-white border border-gray-200 rounded-t-2xl sm:rounded-lg shadow-xl p-6 max-h-[92vh] overflow-y-auto">
+      <div class="w-10 h-1 rounded-full bg-gray-200 mx-auto mb-4 sm:hidden"></div>
+
+      <div class="text-center">
+        <div class="w-11 h-11 rounded-lg bg-gold-50 border border-gold-200/80 text-gold-500 flex items-center justify-center mx-auto mb-3">
+          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none">
+            <path d="M5.5 22.5L3.5 11.5L10.2 15.8L16 7.5L21.8 15.8L28.5 11.5L26.5 22.5H5.5Z" stroke="#C59B27" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M6.5 25.5H25.5" stroke="#C59B27" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 id="onboarding-title" class="font-serif text-2xl font-semibold text-gray-900">Bem-vindo(a) à Equipe</h3>
+        <p class="text-xs sm:text-sm text-gray-500 mt-1 leading-relaxed">
+          Escolha seu nome na lista oficial e informe seu WhatsApp para receber lembretes <strong>1 dia antes</strong> dos seus eventos.
+        </p>
+      </div>
+
+      <form id="onboarding-form" class="mt-5 space-y-4">
+        <div>
+          <label for="onboarding-member-select" class="block text-xs font-medium text-gray-600 mb-1.5">
+            Seu nome na equipe *
+          </label>
+          <div class="relative">
+            <select
+              id="onboarding-member-select"
+              required
+              class="tpf-input w-full appearance-none pl-3.5 pr-10 rounded-lg bg-white border border-gray-300 text-gray-900 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-500"
+            >
+              <option value="">Selecione seu nome...</option>
+            </select>
+            <svg class="w-4 h-4 text-gray-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
+          <p id="onboarding-empty-hint" class="hidden mt-2 text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+            A lista oficial da equipe ainda está sendo cadastrada pela coordenação.
+          </p>
+        </div>
+
+        <div>
+          <label for="onboarding-phone-input" class="block text-xs font-medium text-gray-600 mb-1.5">
+            Seu número de WhatsApp (com DDD) *
+          </label>
+          <input
+            id="onboarding-phone-input"
+            type="tel"
+            maxlength="20"
+            required
+            placeholder="(61) 99999-9999"
+            class="tpf-input w-full px-3.5 rounded-lg bg-white border border-gray-300 text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-gold-400/25 focus:border-gold-500"
+          />
+          <p class="mt-1 text-[11px] text-gray-400">
+            Usado para enviar o lembrete com horário de chegada e horário de saída 1 dia antes.
+          </p>
+        </div>
+
+        <button
+          id="btn-save-onboarding"
+          type="submit"
+          class="tpf-btn tpf-btn-primary w-full rounded-lg font-medium text-sm sm:text-base"
+        >
+          Confirmar e Ver Escala
+        </button>
+
+        <div class="pt-1 flex items-center justify-between gap-2 text-xs text-gray-400">
+          <button
+            id="btn-onboarding-skip"
+            type="button"
+            class="hover:text-gray-600 underline underline-offset-2"
+          >
+            Ver escala sem identificar agora
+          </button>
+          <button
+            id="btn-onboarding-admin"
+            type="button"
+            class="text-gold-700 hover:text-gold-600 font-medium underline underline-offset-2"
+          >
+            Sou a Dona (Admin)
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
   <!-- CONTAINER DE TOASTS FLUTUANTES (CANTO SUPERIOR DIREITO, AUTO-FECHAR 3s)-->
   <!-- ====================================================================== -->
   <div id="toast-container" class="fixed top-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-sm z-[70] flex flex-col gap-2.5 pointer-events-none"></div>
@@ -1114,6 +1443,14 @@
   <!-- ====================================================================== -->
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      sendPasswordResetEmail,
+      signOut,
+      onAuthStateChanged
+    } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
     import {
       getFirestore,
       collection,
@@ -1131,16 +1468,20 @@
     // =========================================================================
     // 1. CONFIGURAÇÕES GERAIS E FIREBASE
     // =========================================================================
-    const CONFIG = {
-      ADMIN_PASSWORD: 'buffet123',
+    // E-mail oficial e IMUTÁVEL da administração (sempre usado para login e recuperação)
+    const FIXED_ADMIN_EMAIL = 'clarassbuffet@gmail.com';
+
+    const CONFIG = Object.freeze({
+      FIXED_ADMIN_EMAIL,
       REST_HOURS_AFTER_EVENT: 5,
       COLLECTION_NAME: 'eventos',
       TEAM_COLLECTION_NAME: 'equipe',
+      REMINDERS_COLLECTION_NAME: 'lembretes_agendados',
       TEAM_FALLBACK_KEY: 'tpf_official_team_v1',
+      MEMBER_IDENTITY_KEY: 'tpf_member_identity_v1',
       PRESET_ROLES_COLLECTION: 'configuracoes',
       PRESET_ROLES_DOC: 'funcoes',
       PRESET_ROLES_FALLBACK_KEY: 'tpf_custom_preset_roles_v1',
-      ADMIN_SESSION_KEY: 'tpf_admin_authenticated',
       DEFAULT_DEMO_TEAM: [
         'Ana Paula',
         'Carlos Eduardo',
@@ -1176,7 +1517,7 @@
         'Churrasqueiro',
         'Coordenador(a)'
       ]
-    };
+    });
 
     const firebaseConfig = {
       apiKey: 'AIzaSyB583klMz04j20msRXld_duvsj-dBLPBo8',
@@ -1188,6 +1529,8 @@
     };
 
     const firebaseApp = initializeApp(firebaseConfig);
+    const auth = getAuth(firebaseApp);
+    auth.languageCode = 'pt';
     const db = getFirestore(firebaseApp);
     const eventosCollection = collection(db, CONFIG.COLLECTION_NAME);
     const equipeCollection = collection(db, CONFIG.TEAM_COLLECTION_NAME);
@@ -1221,6 +1564,69 @@
       cleanDisplayName(name) {
         if (!name || typeof name !== 'string') return '';
         return name.trim().replace(/\s+/g, ' ');
+      },
+
+      normalizePhone(raw) {
+        let digits = String(raw || '').replace(/\D/g, '');
+        if (digits.length >= 12 && digits.startsWith('55')) {
+          digits = digits.slice(2);
+        }
+        return digits.slice(0, 11);
+      },
+
+      isValidPhone(raw) {
+        const digits = this.normalizePhone(raw);
+        return digits.length === 10 || digits.length === 11;
+      },
+
+      formatPhoneDisplay(raw) {
+        const d = this.normalizePhone(raw);
+        if (!d) return '';
+        if (d.length <= 2) return `(${d}`;
+        if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+        if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+        return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7, 11)}`;
+      },
+
+      toWhatsAppNumber(raw) {
+        const d = this.normalizePhone(raw);
+        return d.length === 10 || d.length === 11 ? `55${d}` : '';
+      },
+
+      getReminderDateStr(eventDateStr) {
+        if (!eventDateStr) return '';
+        const [y, m, d] = String(eventDateStr).split('-').map(Number);
+        const dt = new Date(y, m - 1, d, 12, 0, 0);
+        dt.setDate(dt.getDate() - 1);
+        return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+      },
+
+      formatMemberReminderWhatsApp(event, slot, memberName) {
+        const lines = [];
+        lines.push(`✨ *LEMBRETE DE ESCALA — TUDO PRA FESTA* 👑`);
+        lines.push('');
+        lines.push(`Olá, *${memberName}*! Passando para lembrar do seu evento de *amanhã*:`);
+        lines.push('━━━━━━━━━━━━━━━━━━━━━━');
+        lines.push(`📅 *Data:* ${this.formatDateHeader(event.data)}`);
+        lines.push(`🍽️ *Evento:* ${event.cliente}`);
+        lines.push(`🥂 *Serviço:* ${event.tipoBuffet}`);
+        lines.push(`👤 *Sua função:* ${slot.funcao}`);
+        lines.push(`📍 *Local:* ${event.local}`);
+        lines.push(`👥 *Convidados:* ${event.convidados} pessoas`);
+        lines.push('━━━━━━━━━━━━━━━━━━━━━━');
+        if (event.horarioSaida) {
+          lines.push(`🚐 *HORÁRIO DE SAÍDA P/ O EVENTO: ${event.horarioSaida}*`);
+        }
+        lines.push(`⏰ *HORÁRIO DE CHEGADA NO LOCAL: ${event.horarioChegada}*`);
+        lines.push(`🎉 *Início da festa:* ${event.horarioInicio}`);
+        lines.push(`🏁 *HORÁRIO DE TÉRMINO / SAÍDA: ${event.horarioFim}*`);
+        if (event.observacoes) {
+          lines.push('━━━━━━━━━━━━━━━━━━━━━━');
+          lines.push(`📝 *Observações:* ${event.observacoes}`);
+        }
+        lines.push('━━━━━━━━━━━━━━━━━━━━━━');
+        lines.push('Por favor, confirme o recebimento deste lembrete. Contamos com você! 🧡');
+        return lines.join('\n');
       },
 
       parseLocalDateTime(dateStr, timeStr) {
@@ -1444,8 +1850,14 @@
             lines.push(`• Serviço: ${evt.tipoBuffet}`);
             lines.push(`• Local: ${evt.local}`);
             lines.push(`• Convidados: ${evt.convidados} pessoas`);
+            if (evt.horarioSaida) {
+              lines.push(`• 🚐 *Saída p/ o evento: ${evt.horarioSaida}*`);
+            }
             lines.push(`• ⏰ *Chegada da equipe: ${evt.horarioChegada}*`);
             lines.push(`• 🥂 Evento: ${evt.horarioInicio} às ${evt.horarioFim}`);
+            if (evt.observacoes) {
+              lines.push(`• 📝 Obs.: ${evt.observacoes}`);
+            }
             lines.push('*Equipe escalada:*');
 
             this.groupSlotsByRole(evt.vagas).forEach(({ funcao, slots }) => {
@@ -1527,9 +1939,11 @@
         tipoBuffet: data.tipoBuffet || '',
         local: data.local || '',
         convidados: Number(data.convidados) || 0,
+        horarioSaida: data.horarioSaida || '',
         horarioChegada: data.horarioChegada || '18:00',
         horarioInicio: data.horarioInicio || '20:00',
         horarioFim: data.horarioFim || '23:59',
+        observacoes: data.observacoes || '',
         vagas: Array.isArray(data.vagas) ? data.vagas : []
       };
     }
@@ -1570,9 +1984,11 @@
           tipoBuffet: payload.tipoBuffet.trim(),
           local: payload.local.trim(),
           convidados: Math.max(1, parseInt(payload.convidados, 10) || 30),
+          horarioSaida: (payload.horarioSaida || '').trim(),
           horarioChegada: payload.horarioChegada,
           horarioInicio: payload.horarioInicio,
           horarioFim: payload.horarioFim,
+          observacoes: (payload.observacoes || '').trim(),
           vagas: buildSlotsFromRoles(payload.funcoes, []),
           criadoEm: serverTimestamp()
         };
@@ -1591,9 +2007,11 @@
           tipoBuffet: payload.tipoBuffet.trim(),
           local: payload.local.trim(),
           convidados: Math.max(1, parseInt(payload.convidados, 10) || 30),
+          horarioSaida: (payload.horarioSaida || '').trim(),
           horarioChegada: payload.horarioChegada,
           horarioInicio: payload.horarioInicio,
           horarioFim: payload.horarioFim,
+          observacoes: (payload.observacoes || '').trim(),
           vagas: Array.isArray(payload.funcoes)
             ? buildSlotsFromRoles(payload.funcoes, existingSlots)
             : existingSlots,
@@ -1613,15 +2031,77 @@
       },
 
       /**
+       * Registra/atualiza um lembrete D-1 na coleção "lembretes_agendados" do Firestore
+       * (pronto para disparo automático via webhook/Cloud Function ou pela aba Lembretes).
+       */
+      async syncScheduledReminder(event, slot, memberName, phone) {
+        const waPhone = Rules.toWhatsAppNumber(phone);
+        if (!waPhone || !event || !slot) return;
+        try {
+          const reminderId = `${event.id}_${slot.id}`;
+          await setDoc(
+            doc(db, CONFIG.REMINDERS_COLLECTION_NAME, reminderId),
+            {
+              eventoId: event.id,
+              vagaId: slot.id,
+              dataEvento: event.data,
+              dataEnvioLembrete: Rules.getReminderDateStr(event.data),
+              cliente: event.cliente,
+              funcao: slot.funcao,
+              colaborador: memberName,
+              telefone: waPhone,
+              horarioSaida: event.horarioSaida || '',
+              horarioChegada: event.horarioChegada,
+              horarioInicio: event.horarioInicio,
+              horarioFim: event.horarioFim,
+              mensagem: Rules.formatMemberReminderWhatsApp(event, slot, memberName),
+              status: 'pendente',
+              atualizadoEm: serverTimestamp()
+            },
+            { merge: true }
+          );
+        } catch (err) {
+          console.warn('[Firestore] Fila lembretes_agendados indisponível:', err.code || err.message);
+        }
+      },
+
+      async cancelScheduledReminder(eventId, slotId) {
+        try {
+          await deleteDoc(doc(db, CONFIG.REMINDERS_COLLECTION_NAME, `${eventId}_${slotId}`));
+        } catch (_) {}
+      },
+
+      async markReminderSent(eventId, slotId, sentFlag = true) {
+        const eventRef = doc(db, CONFIG.COLLECTION_NAME, eventId);
+        const currentEvent = state.events.find((e) => e.id === eventId);
+        if (!currentEvent) return false;
+
+        const vagas = (currentEvent.vagas || []).map((s) => ({ ...s }));
+        const idx = vagas.findIndex((v) => v.id === slotId);
+        if (idx === -1) return false;
+
+        vagas[idx].lembreteEnviadoEm = sentFlag ? new Date().toISOString() : null;
+        await updateDoc(eventRef, { vagas, atualizadoEm: serverTimestamp() });
+
+        try {
+          await setDoc(
+            doc(db, CONFIG.REMINDERS_COLLECTION_NAME, `${eventId}_${slotId}`),
+            { status: sentFlag ? 'enviado' : 'pendente', enviadoEm: sentFlag ? serverTimestamp() : null },
+            { merge: true }
+          );
+        } catch (_) {}
+        return true;
+      },
+
+      /**
        * Inscrição em vaga com dupla proteção:
        * 1) Validação da regra de 5h contra todos os eventos atualizados no Firestore.
-       * 2) Transação atômica no documento do evento para evitar que duas pessoas
-       *    peguem a mesma vaga simultaneamente em celulares diferentes.
+       * 2) Transação atômica no documento do evento + agendamento de lembrete D-1.
        */
-      async assignSlot(eventId, slotId, memberName, memberId = null) {
+      async assignSlot(eventId, slotId, memberName, memberId = null, memberPhone = '') {
         const cleanedName = Rules.cleanDisplayName(memberName);
+        const cleanPhone = Rules.normalizePhone(memberPhone);
 
-        // Busca lista fresca do Firestore para garantir validação exata da regra de 5h
         const latestEvents = await this.getEvents();
         const targetEvent = latestEvents.find((e) => e.id === eventId);
         if (!targetEvent) {
@@ -1647,7 +2127,7 @@
         }
 
         const eventRef = doc(db, CONFIG.COLLECTION_NAME, eventId);
-        return runTransaction(db, async (transaction) => {
+        const result = await runTransaction(db, async (transaction) => {
           const snap = await transaction.get(eventRef);
           if (!snap.exists()) {
             return { ok: false, errorType: 'NOT_FOUND', message: 'Evento não encontrado.' };
@@ -1668,7 +2148,6 @@
             };
           }
 
-          // Verifica novamente se o usuário já está neste mesmo evento na versão mais recente do doc
           const alreadyHere = vagas.find(
             (v) =>
               v.ocupante &&
@@ -1687,6 +2166,8 @@
             ...vagas[slotIdx],
             ocupante: cleanedName,
             ocupanteId: memberId || null,
+            telefone: cleanPhone || null,
+            lembreteEnviadoEm: null,
             confirmadoEm: new Date().toISOString()
           };
 
@@ -1697,10 +2178,16 @@
 
           return { ok: true, slot: vagas[slotIdx] };
         });
+
+        if (result.ok) {
+          await this.syncScheduledReminder(targetEvent, result.slot, cleanedName, cleanPhone);
+        }
+
+        return result;
       },
 
       /**
-       * Desistência / Remoção de vaga: limpa o nome na vaga correspondente usando updateDoc.
+       * Remoção de vaga (exclusivo da Dona): limpa o nome e cancela o lembrete agendado.
        */
       async removeSlot(eventId, slotId) {
         const eventRef = doc(db, CONFIG.COLLECTION_NAME, eventId);
@@ -1718,12 +2205,15 @@
         const previousMember = vagas[slotIdx].ocupante;
         vagas[slotIdx].ocupante = null;
         vagas[slotIdx].ocupanteId = null;
+        vagas[slotIdx].telefone = null;
+        vagas[slotIdx].lembreteEnviadoEm = null;
         vagas[slotIdx].confirmadoEm = null;
 
         await updateDoc(eventRef, {
           vagas,
           atualizadoEm: serverTimestamp()
         });
+        await this.cancelScheduledReminder(eventId, slotId);
 
         return { ok: true, previousMember };
       },
@@ -1812,17 +2302,21 @@
       },
 
       // =======================================================================
-      // COLEÇÃO "equipe" NO FIRESTORE (CADASTRO OFICIAL DE COLABORADORES)
+      // COLEÇÃO "equipe" NO FIRESTORE (CADASTRO OFICIAL + WHATSAPP)
       // =======================================================================
       subscribeTeamMembers(onMembers) {
         return onSnapshot(
           equipeCollection,
           (snapshot) => {
             const members = snapshot.docs
-              .map((docSnap) => ({
-                id: docSnap.id,
-                nome: Rules.cleanDisplayName((docSnap.data() || {}).nome || '')
-              }))
+              .map((docSnap) => {
+                const d = docSnap.data() || {};
+                return {
+                  id: docSnap.id,
+                  nome: Rules.cleanDisplayName(d.nome || ''),
+                  telefone: Rules.normalizePhone(d.telefone || '')
+                };
+              })
               .filter((m) => m.nome)
               .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
 
@@ -1835,8 +2329,9 @@
         );
       },
 
-      async addTeamMember(rawName) {
+      async addTeamMember(rawName, rawPhone = '') {
         const nome = Rules.cleanDisplayName(rawName);
+        const telefone = Rules.normalizePhone(rawPhone);
         if (nome.length < 2) {
           throw new Error('Informe um nome com pelo menos 2 caracteres.');
         }
@@ -1850,12 +2345,13 @@
         try {
           const ref = await addDoc(equipeCollection, {
             nome,
+            telefone,
             criadoEm: serverTimestamp()
           });
-          return { id: ref.id, nome, syncedToCloud: true };
+          return { id: ref.id, nome, telefone, syncedToCloud: true };
         } catch (err) {
           if (err && err.code === 'permission-denied') {
-            const localMember = { id: `local_${Date.now().toString(36)}`, nome };
+            const localMember = { id: `local_${Date.now().toString(36)}`, nome, telefone };
             const updated = [...state.teamMembers, localMember].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
             state.teamMembers = updated;
             try { localStorage.setItem(CONFIG.TEAM_FALLBACK_KEY, JSON.stringify(updated)); } catch (_) {}
@@ -1865,7 +2361,7 @@
         }
       },
 
-      async updateTeamMember(memberId, rawName) {
+      async updateTeamMember(memberId, rawName, rawPhone) {
         const nome = Rules.cleanDisplayName(rawName);
         if (nome.length < 2) {
           throw new Error('Informe um nome com pelo menos 2 caracteres.');
@@ -1879,22 +2375,39 @@
           throw new Error(`Já existe outro membro cadastrado como "${nome}".`);
         }
 
+        const existing = state.teamMembers.find((m) => m.id === memberId);
+        const telefone = rawPhone !== undefined ? Rules.normalizePhone(rawPhone) : (existing ? existing.telefone || '' : '');
+
         try {
           await updateDoc(doc(db, CONFIG.TEAM_COLLECTION_NAME, memberId), {
             nome,
+            telefone,
             atualizadoEm: serverTimestamp()
           });
-          return { id: memberId, nome, syncedToCloud: true };
+          return { id: memberId, nome, telefone, syncedToCloud: true };
         } catch (err) {
           if (err && err.code === 'permission-denied') {
             const updated = state.teamMembers
-              .map((m) => (m.id === memberId ? { ...m, nome } : m))
+              .map((m) => (m.id === memberId ? { ...m, nome, telefone } : m))
               .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
             state.teamMembers = updated;
             try { localStorage.setItem(CONFIG.TEAM_FALLBACK_KEY, JSON.stringify(updated)); } catch (_) {}
-            return { id: memberId, nome, syncedToCloud: false };
+            return { id: memberId, nome, telefone, syncedToCloud: false };
           }
           throw err;
+        }
+      },
+
+      async updateTeamMemberPhone(memberId, rawPhone) {
+        const telefone = Rules.normalizePhone(rawPhone);
+        if (!memberId || !telefone) return;
+        try {
+          await updateDoc(doc(db, CONFIG.TEAM_COLLECTION_NAME, memberId), {
+            telefone,
+            atualizadoEm: serverTimestamp()
+          });
+        } catch (err) {
+          console.warn('[Firestore] Não foi possível atualizar telefone na coleção "equipe":', err.code || err.message);
         }
       },
 
@@ -1989,17 +2502,44 @@
       return [];
     }
 
+    function getInitialMemberIdentity() {
+      try {
+        const saved = localStorage.getItem(CONFIG.MEMBER_IDENTITY_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.memberId && parsed.nome) return parsed;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function saveMemberIdentityLocal(identity) {
+      state.memberIdentity = identity;
+      try {
+        if (identity) {
+          localStorage.setItem(CONFIG.MEMBER_IDENTITY_KEY, JSON.stringify(identity));
+        } else {
+          localStorage.removeItem(CONFIG.MEMBER_IDENTITY_KEY);
+        }
+      } catch (_) {}
+    }
+
     const _todayInit = new Date();
     const state = {
       events: [],
       teamMembers: getInitialTeamMembers(),
+      teamLoaded: false,
       presetRoles: getInitialPresetRoles(),
+      memberIdentity: getInitialMemberIdentity(),
+      onboardingPromptedThisSession: false,
       isLoading: true,
       connectionStatus: 'connecting', // 'connecting' | 'live' | 'error'
       currentView: 'team', // 'team' | 'admin'
-      adminTab: 'events', // 'events' | 'team'
+      adminAuthMode: 'login', // 'login' | 'register'
+      adminTab: 'events', // 'events' | 'reminders' | 'team' | 'reports'
+      reportMonth: 'all',
       editingMemberId: null,
-      isAdminAuthenticated: sessionStorage.getItem(CONFIG.ADMIN_SESSION_KEY) === 'true',
+      isAdminAuthenticated: false,
       teamFilter: 'all', // 'all' | 'open' | 'full' | 'past'
       dateMode: 'all', // 'all' | 'today' | 'upcoming' | 'specific'
       selectedDate: '',
@@ -2342,7 +2882,16 @@
 
       const adminActionsHtml = isAdminMode
         ? `
-          <div class="flex items-center justify-end gap-2.5 pt-4 mt-5 border-t border-gray-100">
+          <div class="flex flex-wrap items-center justify-end gap-2 pt-4 mt-5 border-t border-gray-100">
+            <button
+              type="button"
+              data-action="admin-duplicate-event"
+              data-event-id="${escapeHtml(evt.id)}"
+              class="tpf-btn px-3.5 rounded-lg bg-white hover:bg-gray-50 text-gray-600 hover:text-gray-900 border border-gray-200 font-medium text-xs sm:text-sm flex items-center justify-center gap-1.5"
+            >
+              <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              Duplicar
+            </button>
             <button
               type="button"
               data-action="admin-edit-event"
@@ -2422,19 +2971,19 @@
           <div class="mt-5 rounded-lg bg-[#F9FAFB] border border-gray-200/80 grid grid-cols-2 divide-x divide-gray-200">
             <div class="px-4 py-3">
               <span class="block text-[11px] font-medium uppercase tracking-wider ${isPast ? 'text-gray-400' : 'text-gold-600'}">
-                Chegada da equipe
+                Chegada no local
               </span>
               <span class="block text-lg sm:text-xl font-semibold text-gray-900 mt-0.5 leading-tight">
                 ${escapeHtml(evt.horarioChegada)}
               </span>
-              <span class="block text-[11px] text-gray-400 mt-0.5">
-                Montagem e carga
+              <span class="block text-[11px] text-gray-500 mt-0.5">
+                ${evt.horarioSaida ? `Saída p/ evento: <strong class="font-medium text-gray-700">${escapeHtml(evt.horarioSaida)}</strong>` : 'Montagem e carga'}
               </span>
             </div>
 
             <div class="px-4 py-3">
               <span class="block text-[11px] font-medium uppercase tracking-wider text-gray-400">
-                Evento
+                Evento &amp; Saída
               </span>
               <span class="block text-base sm:text-lg font-medium text-gray-800 mt-0.5 leading-tight">
                 ${escapeHtml(evt.horarioInicio)} às ${escapeHtml(evt.horarioFim)}${escapeHtml(fimNextDayBadge)}
@@ -2444,6 +2993,16 @@
               </span>
             </div>
           </div>
+
+          ${
+            evt.observacoes
+              ? `
+                <div class="mt-3 rounded-lg bg-gold-50/50 border border-gold-200/70 px-3.5 py-2 text-xs text-gray-600 leading-relaxed">
+                  <span class="font-medium text-gold-700">Obs.:</span> ${escapeHtml(evt.observacoes)}
+                </div>
+              `
+              : ''
+          }
 
           <!-- Linha sutil de progresso -->
           <div class="mt-5 mb-5">
@@ -2818,6 +3377,440 @@
       renderGroupedEvents($('admin-events-container'), filtered, true);
     }
 
+    function resolveSlotPhone(slot) {
+      if (slot && slot.telefone && Rules.isValidPhone(slot.telefone)) {
+        return Rules.normalizePhone(slot.telefone);
+      }
+      if (!slot || !slot.ocupante) return '';
+      const byId = slot.ocupanteId
+        ? state.teamMembers.find((m) => m.id === slot.ocupanteId)
+        : null;
+      if (byId && byId.telefone) return byId.telefone;
+      const byName = state.teamMembers.find(
+        (m) => Rules.normalizeName(m.nome) === Rules.normalizeName(slot.ocupante)
+      );
+      return byName && byName.telefone ? byName.telefone : '';
+    }
+
+    function renderMemberIdentityBar() {
+      const infoEl = $('member-identity-info');
+      const btnEl = $('btn-open-onboarding');
+      if (!infoEl || !btnEl) return;
+
+      if (state.memberIdentity && state.memberIdentity.nome) {
+        const memberObj = state.teamMembers.find((m) => m.id === state.memberIdentity.memberId);
+        const displayName = memberObj ? memberObj.nome : state.memberIdentity.nome;
+        const rawPhone = (memberObj && memberObj.telefone) || state.memberIdentity.telefone || '';
+        const formattedPhone = rawPhone ? Rules.formatPhoneDisplay(rawPhone) : 'Sem WhatsApp';
+        infoEl.innerHTML = `
+          <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+          <span class="truncate">Olá, <strong class="font-medium text-gray-900">${escapeHtml(displayName)}</strong> &middot; <span class="text-gray-500">${escapeHtml(formattedPhone)}</span></span>
+        `;
+        btnEl.textContent = 'Alterar';
+      } else {
+        infoEl.innerHTML = `
+          <span class="w-2 h-2 rounded-full bg-gold-500 shrink-0"></span>
+          <span class="truncate">Identifique-se para receber lembrete no WhatsApp 1 dia antes dos seus eventos.</span>
+        `;
+        btnEl.textContent = 'Identificar-se';
+      }
+    }
+
+    function populateOnboardingSelect() {
+      const select = $('onboarding-member-select');
+      const phoneInput = $('onboarding-phone-input');
+      const emptyHint = $('onboarding-empty-hint');
+      const saveBtn = $('btn-save-onboarding');
+      if (!select) return;
+
+      const currentValue = select.value || (state.memberIdentity ? state.memberIdentity.memberId : '');
+      const options = ['<option value="">Selecione seu nome...</option>'];
+      state.teamMembers.forEach((member) => {
+        options.push(`<option value="${escapeHtml(member.id)}">${escapeHtml(member.nome)}</option>`);
+      });
+      select.innerHTML = options.join('');
+
+      const hasTeam = state.teamMembers.length > 0;
+      select.disabled = !hasTeam;
+      saveBtn.disabled = !hasTeam;
+      emptyHint.classList.toggle('hidden', hasTeam);
+
+      if (hasTeam && currentValue && state.teamMembers.some((m) => m.id === currentValue)) {
+        select.value = currentValue;
+        const member = state.teamMembers.find((m) => m.id === currentValue);
+        const phone = (member && member.telefone) || (state.memberIdentity && state.memberIdentity.telefone) || '';
+        if (phone && !phoneInput.value) {
+          phoneInput.value = Rules.formatPhoneDisplay(phone);
+        }
+      }
+    }
+
+    function openOnboardingModal() {
+      populateOnboardingSelect();
+      const phoneInput = $('onboarding-phone-input');
+      if (state.memberIdentity && state.memberIdentity.telefone) {
+        phoneInput.value = Rules.formatPhoneDisplay(state.memberIdentity.telefone);
+      } else {
+        const selId = $('onboarding-member-select').value;
+        const mem = state.teamMembers.find((m) => m.id === selId);
+        phoneInput.value = mem && mem.telefone ? Rules.formatPhoneDisplay(mem.telefone) : '';
+      }
+      openModal('modal-member-onboarding');
+    }
+
+    async function handleOnboardingSubmit(e) {
+      e.preventDefault();
+      const select = $('onboarding-member-select');
+      const phoneInput = $('onboarding-phone-input');
+      const saveBtn = $('btn-save-onboarding');
+
+      const member = state.teamMembers.find((m) => m.id === select.value);
+      if (!member) {
+        showToast('Selecione seu nome oficial na lista.', 'error');
+        select.focus();
+        return;
+      }
+
+      if (!Rules.isValidPhone(phoneInput.value)) {
+        showToast('Informe um WhatsApp válido com DDD (ex: (61) 99999-9999).', 'error');
+        phoneInput.focus();
+        return;
+      }
+
+      const cleanPhone = Rules.normalizePhone(phoneInput.value);
+      setButtonBusy(saveBtn, true, 'Salvando...');
+      try {
+        await dataStore.updateTeamMemberPhone(member.id, cleanPhone);
+        saveMemberIdentityLocal({
+          memberId: member.id,
+          nome: member.nome,
+          telefone: cleanPhone
+        });
+        state.lastMemberId = member.id;
+        renderMemberIdentityBar();
+        closeModal('modal-member-onboarding');
+        showToast(`Tudo certo, ${member.nome}! Seu WhatsApp foi salvo para os lembretes.`, 'success');
+      } finally {
+        setButtonBusy(saveBtn, false);
+      }
+    }
+
+    function renderAdminReminders() {
+      const tomorrowStr = Rules.toDateStrOffset(1);
+      const labelEl = $('reminders-tomorrow-label');
+      if (labelEl) labelEl.textContent = Rules.formatDateHeader(tomorrowStr);
+
+      const tomorrowItems = [];
+      const upcomingItems = [];
+
+      for (const evt of state.events) {
+        if (!evt.data || Rules.isEventPast(evt)) continue;
+        const isTomorrow = evt.data === tomorrowStr;
+        const isFutureAfterTomorrow = evt.data > tomorrowStr;
+        if (!isTomorrow && !isFutureAfterTomorrow) continue;
+
+        for (const slot of evt.vagas || []) {
+          if (!slot.ocupante) continue;
+          const phone = resolveSlotPhone(slot);
+          const item = { evt, slot, phone, isSent: Boolean(slot.lembreteEnviadoEm) };
+          if (isTomorrow) tomorrowItems.push(item);
+          else upcomingItems.push(item);
+        }
+      }
+
+      const pendingCount = tomorrowItems.filter((i) => !i.isSent).length;
+      const badge = $('admin-reminders-count-badge');
+      if (badge) {
+        badge.textContent = String(pendingCount);
+        badge.className = pendingCount > 0
+          ? 'px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[11px] font-semibold'
+          : 'px-1.5 py-0.5 rounded bg-gray-100 text-gray-500 text-[11px] font-medium';
+      }
+
+      const listEl = $('admin-reminders-list');
+      if (listEl) {
+        if (tomorrowItems.length === 0) {
+          listEl.innerHTML = `
+            <div class="rounded-lg border border-dashed border-gray-200 bg-gray-50/60 p-6 text-center text-sm text-gray-500">
+              Nenhum colaborador escalado para eventos de amanhã (${escapeHtml(Rules.formatShortDate(tomorrowStr))}).
+            </div>
+          `;
+        } else {
+          listEl.innerHTML = tomorrowItems
+            .map(({ evt, slot, phone, isSent }) => {
+              const waNum = Rules.toWhatsAppNumber(phone);
+              const formattedPhone = phone ? Rules.formatPhoneDisplay(phone) : '';
+              return `
+                <div class="rounded-lg border ${isSent ? 'border-emerald-200 bg-emerald-50/40' : 'border-gray-200 bg-[#F9FAFB]'} p-4 space-y-3">
+                  <div class="flex flex-wrap items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-sm font-semibold text-gray-900">${escapeHtml(slot.ocupante)}</span>
+                        <span class="px-2 py-0.5 rounded bg-gold-50 border border-gold-200 text-gold-700 text-[11px] font-medium">${escapeHtml(slot.funcao)}</span>
+                        ${
+                          isSent
+                            ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[11px] font-medium">Lembrete enviado ✓</span>'
+                            : '<span class="px-2 py-0.5 rounded bg-amber-50 border border-amber-200 text-amber-700 text-[11px] font-medium">Pendente</span>'
+                        }
+                      </div>
+                      <p class="text-xs text-gray-600 mt-1">${escapeHtml(evt.cliente)} &middot; ${escapeHtml(evt.local)}</p>
+                      <p class="text-xs text-gray-500 mt-0.5">
+                        ${evt.horarioSaida ? `Saída p/ evento: <strong class="text-gray-800">${escapeHtml(evt.horarioSaida)}</strong> &middot; ` : ''}
+                        Chegada: <strong class="text-gold-700">${escapeHtml(evt.horarioChegada)}</strong> &middot;
+                        Saída/Término: <strong class="text-gray-800">${escapeHtml(evt.horarioFim)}</strong>
+                      </p>
+                      <p class="text-[11px] mt-1 ${waNum ? 'text-gray-500' : 'text-red-600 font-medium'}">
+                        ${waNum ? `WhatsApp: ${escapeHtml(formattedPhone)}` : 'Sem telefone cadastrado — adicione na aba Equipe.'}
+                      </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                      ${
+                        waNum
+                          ? `
+                            <button
+                              type="button"
+                              data-action="send-reminder-whatsapp"
+                              data-event-id="${escapeHtml(evt.id)}"
+                              data-slot-id="${escapeHtml(slot.id)}"
+                              class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium transition flex items-center gap-1.5"
+                            >
+                              Enviar no WhatsApp
+                            </button>
+                          `
+                          : ''
+                      }
+                      <button
+                        type="button"
+                        data-action="copy-reminder-text"
+                        data-event-id="${escapeHtml(evt.id)}"
+                        data-slot-id="${escapeHtml(slot.id)}"
+                        class="px-3 py-2 rounded-lg bg-white hover:bg-gray-50 border border-gray-200 text-gray-600 text-xs font-medium transition"
+                      >
+                        Copiar texto
+                      </button>
+                      <button
+                        type="button"
+                        data-action="toggle-reminder-sent"
+                        data-event-id="${escapeHtml(evt.id)}"
+                        data-slot-id="${escapeHtml(slot.id)}"
+                        data-sent="${isSent ? 'true' : 'false'}"
+                        class="px-3 py-2 rounded-lg bg-white hover:bg-gray-50 border border-gray-200 text-gray-500 text-xs font-medium transition"
+                      >
+                        ${isSent ? 'Desmarcar' : 'Marcar enviado'}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
+        }
+      }
+
+      const upcomingEl = $('admin-upcoming-reminders-list');
+      if (upcomingEl) {
+        if (upcomingItems.length === 0) {
+          upcomingEl.innerHTML = '<p class="text-xs text-gray-400">Nenhum outro lembrete futuro agendado no momento.</p>';
+        } else {
+          upcomingEl.innerHTML = upcomingItems
+            .slice(0, 12)
+            .map(({ evt, slot, phone }) => {
+              const remindDate = Rules.formatShortDate(Rules.getReminderDateStr(evt.data));
+              return `
+                <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white border border-gray-200/80 px-3.5 py-2 text-xs">
+                  <div class="min-w-0">
+                    <span class="font-medium text-gray-800">${escapeHtml(slot.ocupante)}</span>
+                    <span class="text-gray-400">(${escapeHtml(slot.funcao)})</span>
+                    <span class="text-gray-500">&middot; ${escapeHtml(evt.cliente)} (${escapeHtml(Rules.formatShortDate(evt.data))})</span>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0 text-[11px]">
+                    <span class="${phone ? 'text-gray-500' : 'text-amber-600'}">${phone ? escapeHtml(Rules.formatPhoneDisplay(phone)) : 'Sem telefone'}</span>
+                    <span class="px-2 py-0.5 rounded bg-gray-100 text-gray-600 font-medium">Lembrar em ${escapeHtml(remindDate)}</span>
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
+        }
+      }
+    }
+
+    function renderAdminReports() {
+      const monthSelect = $('report-month-filter');
+      if (!monthSelect) return;
+
+      const monthsSet = new Set();
+      state.events.forEach((evt) => {
+        if (evt.data && evt.data.length >= 7) monthsSet.add(evt.data.slice(0, 7));
+      });
+      const months = Array.from(monthsSet).sort().reverse();
+
+      const currentVal = state.reportMonth;
+      monthSelect.innerHTML = [
+        '<option value="all">Todos os meses</option>',
+        ...months.map((ym) => {
+          const [y, m] = ym.split('-').map(Number);
+          return `<option value="${ym}">${MONTH_NAMES_PT[(m || 1) - 1]} ${y}</option>`;
+        })
+      ].join('');
+      if (currentVal !== 'all' && months.includes(currentVal)) {
+        monthSelect.value = currentVal;
+      } else {
+        state.reportMonth = 'all';
+        monthSelect.value = 'all';
+      }
+
+      const relevantEvents = state.events.filter((evt) =>
+        state.reportMonth === 'all' ? true : (evt.data || '').startsWith(state.reportMonth)
+      );
+
+      const countsByMember = new Map();
+      let totalAssignments = 0;
+      let pastEventsCount = 0;
+
+      relevantEvents.forEach((evt) => {
+        const isPast = Rules.isEventPast(evt);
+        if (isPast) pastEventsCount += 1;
+        (evt.vagas || []).forEach((slot) => {
+          if (!slot.ocupante) return;
+          totalAssignments += 1;
+          const key = Rules.normalizeName(slot.ocupante);
+          if (!countsByMember.has(key)) {
+            countsByMember.set(key, {
+              nome: slot.ocupante,
+              telefone: resolveSlotPhone(slot),
+              total: 0,
+              realizados: 0,
+              agendados: 0
+            });
+          }
+          const rec = countsByMember.get(key);
+          rec.total += 1;
+          if (isPast) rec.realizados += 1;
+          else rec.agendados += 1;
+          if (!rec.telefone) rec.telefone = resolveSlotPhone(slot);
+        });
+      });
+
+      const summaryEl = $('admin-report-summary');
+      if (summaryEl) {
+        summaryEl.innerHTML = `
+          <span><strong class="font-medium text-gray-800">${relevantEvents.length}</strong> eventos no período</span>
+          <span class="text-gray-300">&middot;</span>
+          <span><strong class="font-medium text-gray-800">${pastEventsCount}</strong> realizados</span>
+          <span class="text-gray-300">&middot;</span>
+          <span><strong class="font-medium text-gray-800">${totalAssignments}</strong> diárias / escalas confirmadas</span>
+        `;
+      }
+
+      const listEl = $('admin-attendance-list');
+      if (!listEl) return;
+
+      const sorted = Array.from(countsByMember.values()).sort((a, b) => b.total - a.total || a.nome.localeCompare(b.nome, 'pt-BR'));
+      if (sorted.length === 0) {
+        listEl.innerHTML = `
+          <div class="rounded-lg border border-dashed border-gray-200 bg-gray-50/60 p-6 text-center text-sm text-gray-500">
+            Nenhuma participação registrada neste período ainda.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = sorted
+        .map((rec) => {
+          const waNum = Rules.toWhatsAppNumber(rec.telefone);
+          return `
+            <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-[#F9FAFB] border border-gray-200/80 px-4 py-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-8 h-8 rounded-full bg-white border border-gray-200 text-gold-700 text-xs font-semibold flex items-center justify-center shrink-0">
+                  ${escapeHtml(getInitials(rec.nome))}
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-gray-900 truncate">${escapeHtml(rec.nome)}</p>
+                  <p class="text-xs text-gray-500">
+                    ${rec.realizados} ${rec.realizados === 1 ? 'realizado' : 'realizados'} &middot; ${rec.agendados} ${rec.agendados === 1 ? 'agendado' : 'agendados'}
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <span class="px-2.5 py-1 rounded-md bg-white border border-gray-200 text-xs font-semibold text-gray-800">
+                  ${rec.total} ${rec.total === 1 ? 'escala' : 'escalas'}
+                </span>
+                ${
+                  waNum
+                    ? `
+                      <a
+                        href="https://wa.me/${waNum}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Conversar no WhatsApp"
+                        class="p-2 rounded-lg bg-white border border-gray-200 hover:border-emerald-300 text-emerald-600 transition"
+                      >
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.97.57 3.81 1.56 5.36L2 22l4.78-1.52A9.97 9.97 0 0012.03 22C17.56 22 22 17.52 22 12S17.56 2 12.03 2zm5.82 14.12c-.25.7-1.45 1.34-2.01 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.74-.65-3.06-1.32-5.05-4.43-5.2-4.63-.15-.21-1.24-1.65-1.24-3.15s.78-2.23 1.06-2.53c.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.53.25.6.86 2.09.94 2.24.08.15.13.33.02.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.21.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/></svg>
+                      </a>
+                    `
+                    : ''
+                }
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function exportScheduleCsv() {
+      const relevantEvents = state.events.filter((evt) =>
+        state.reportMonth === 'all' ? true : (evt.data || '').startsWith(state.reportMonth)
+      );
+
+      if (relevantEvents.length === 0) {
+        showToast('Nenhum evento disponível para exportar.', 'info');
+        return;
+      }
+
+      const csvEscape = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+      const header = ['Data', 'Cliente', 'Serviço', 'Local', 'Convidados', 'Saída Base', 'Chegada Local', 'Início', 'Término', 'Função', 'Colaborador', 'WhatsApp', 'Status'];
+      const rows = [header.map(csvEscape).join(';')];
+
+      relevantEvents.forEach((evt) => {
+        const isPast = Rules.isEventPast(evt);
+        (evt.vagas || []).forEach((slot) => {
+          const phone = resolveSlotPhone(slot);
+          rows.push(
+            [
+              Rules.formatShortDate(evt.data),
+              evt.cliente,
+              evt.tipoBuffet,
+              evt.local,
+              evt.convidados,
+              evt.horarioSaida || '-',
+              evt.horarioChegada,
+              evt.horarioInicio,
+              evt.horarioFim,
+              slot.funcao,
+              slot.ocupante || 'Vaga livre',
+              phone ? Rules.formatPhoneDisplay(phone) : '-',
+              isPast ? 'Encerrado' : slot.ocupante ? 'Confirmado' : 'Em aberto'
+            ]
+              .map(csvEscape)
+              .join(';')
+          );
+        });
+      });
+
+      const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `escala-tudo-pra-festa-${state.reportMonth}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Planilha CSV exportada com sucesso!', 'success');
+    }
+
     function renderAdminTeamList() {
       const badge = $('admin-team-count-badge');
       if (badge) badge.textContent = String(state.teamMembers.length);
@@ -2838,33 +3831,48 @@
         .map((member) => {
           if (state.editingMemberId === member.id) {
             return `
-              <div class="flex items-center gap-2 rounded-lg bg-gold-50/50 border border-gold-300 px-3 py-2">
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 rounded-lg bg-gold-50/50 border border-gold-300 px-3 py-2.5">
                 <input
                   id="edit-member-input-${escapeHtml(member.id)}"
                   type="text"
                   maxlength="60"
                   value="${escapeHtml(member.nome)}"
                   data-edit-member-input="${escapeHtml(member.id)}"
+                  placeholder="Nome oficial"
                   class="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-white border border-gold-300 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-gold-400/25"
                 />
-                <button
-                  type="button"
-                  data-action="save-edit-member"
-                  data-member-id="${escapeHtml(member.id)}"
-                  class="px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-600 text-white text-xs font-medium shrink-0"
-                >
-                  Salvar
-                </button>
-                <button
-                  type="button"
-                  data-action="cancel-edit-member"
-                  class="px-2.5 py-1.5 rounded-lg bg-white border border-gray-200 text-gray-500 hover:text-gray-800 text-xs font-medium shrink-0"
-                >
-                  Cancelar
-                </button>
+                <input
+                  id="edit-member-phone-${escapeHtml(member.id)}"
+                  type="tel"
+                  maxlength="20"
+                  value="${escapeHtml(member.telefone ? Rules.formatPhoneDisplay(member.telefone) : '')}"
+                  data-edit-member-phone="${escapeHtml(member.id)}"
+                  placeholder="(61) 99999-9999"
+                  class="sm:w-44 px-3 py-1.5 rounded-lg bg-white border border-gold-300 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-gold-400/25"
+                />
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    data-action="save-edit-member"
+                    data-member-id="${escapeHtml(member.id)}"
+                    class="px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-600 text-white text-xs font-medium"
+                  >
+                    Salvar
+                  </button>
+                  <button
+                    type="button"
+                    data-action="cancel-edit-member"
+                    class="px-2.5 py-1.5 rounded-lg bg-white border border-gray-200 text-gray-500 hover:text-gray-800 text-xs font-medium"
+                  >
+                    Cancelar
+                  </button>
+                </div>
               </div>
             `;
           }
+
+          const waNum = Rules.toWhatsAppNumber(member.telefone);
+          const phoneLabel = member.telefone ? Rules.formatPhoneDisplay(member.telefone) : 'WhatsApp não informado';
 
           return `
             <div class="flex items-center justify-between gap-3 rounded-lg bg-[#F9FAFB] border border-gray-200/80 px-3.5 py-2.5">
@@ -2872,9 +3880,27 @@
                 <span class="w-8 h-8 rounded-full bg-white border border-gray-200 text-gold-700 text-xs font-semibold flex items-center justify-center shrink-0">
                   ${escapeHtml(getInitials(member.nome))}
                 </span>
-                <span class="text-sm font-medium text-gray-900 truncate">${escapeHtml(member.nome)}</span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-gray-900 truncate">${escapeHtml(member.nome)}</p>
+                  <p class="text-[11px] ${member.telefone ? 'text-gray-500' : 'text-gray-400'} truncate">${escapeHtml(phoneLabel)}</p>
+                </div>
               </div>
               <div class="flex items-center gap-1 shrink-0">
+                ${
+                  waNum
+                    ? `
+                      <a
+                        href="https://wa.me/${waNum}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Abrir WhatsApp de ${escapeHtml(member.nome)}"
+                        class="p-1.5 rounded-lg text-emerald-600 hover:bg-white transition"
+                      >
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.97.57 3.81 1.56 5.36L2 22l4.78-1.52A9.97 9.97 0 0012.03 22C17.56 22 22 17.52 22 12S17.56 2 12.03 2zm5.82 14.12c-.25.7-1.45 1.34-2.01 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.74-.65-3.06-1.32-5.05-4.43-5.2-4.63-.15-.21-1.24-1.65-1.24-3.15s.78-2.23 1.06-2.53c.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.53.25.6.86 2.09.94 2.24.08.15.13.33.02.53-.1.21-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.21.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/></svg>
+                      </a>
+                    `
+                    : ''
+                }
                 <button
                   type="button"
                   data-action="start-edit-member"
@@ -2936,18 +3962,27 @@
       document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
         const active = btn.dataset.adminTab === state.adminTab;
         btn.className = active
-          ? 'admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 bg-gold-50 text-gold-700 border border-gold-400'
-          : 'admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 bg-white text-gray-500 border border-gray-200 hover:border-gray-300 hover:text-gray-800';
+          ? 'admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition flex items-center gap-1.5 bg-gold-50 text-gold-700 border border-gold-400'
+          : 'admin-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition flex items-center gap-1.5 bg-white text-gray-500 border border-gray-200 hover:border-gray-300 hover:text-gray-800';
       });
 
       const isEventsTab = state.adminTab === 'events';
+      const isRemindersTab = state.adminTab === 'reminders';
+      const isTeamTab = state.adminTab === 'team';
+      const isReportsTab = state.adminTab === 'reports';
+
       $('admin-events-toolbar').classList.toggle('hidden', !isEventsTab);
       $('admin-tab-events-panel').classList.toggle('hidden', !isEventsTab);
-      $('admin-tab-team-panel').classList.toggle('hidden', isEventsTab);
+      $('admin-tab-reminders-panel').classList.toggle('hidden', !isRemindersTab);
+      $('admin-tab-team-panel').classList.toggle('hidden', !isTeamTab);
+      $('admin-tab-reports-panel').classList.toggle('hidden', !isReportsTab);
 
       renderAdminTeamList();
+      renderAdminReminders();
       if (isEventsTab) {
         renderAdminEventsSection();
+      } else if (isReportsTab) {
+        renderAdminReports();
       }
     }
 
@@ -2956,6 +3991,7 @@
       if (state.currentView === 'team') {
         $('view-team').classList.remove('hidden');
         $('view-admin').classList.add('hidden');
+        renderMemberIdentityBar();
         renderCalendar();
         renderDateModeButtons();
         renderFilterButtons();
@@ -2968,8 +4004,21 @@
     }
 
     // =========================================================================
-    // 7. FLUXOS INTERATIVOS: PEGAR VAGA (SELETOR OFICIAL), EQUIPE, ADMIN CRUD
+    // 7. FLUXOS INTERATIVOS: PEGAR VAGA (SELETOR OFICIAL + WHATSAPP), EQUIPE
     // =========================================================================
+    function syncClaimPhoneForMember(memberId) {
+      const phoneInput = $('claim-phone-input');
+      if (!phoneInput) return;
+      const member = state.teamMembers.find((m) => m.id === memberId);
+      if (member && member.telefone) {
+        phoneInput.value = Rules.formatPhoneDisplay(member.telefone);
+      } else if (state.memberIdentity && state.memberIdentity.memberId === memberId && state.memberIdentity.telefone) {
+        phoneInput.value = Rules.formatPhoneDisplay(state.memberIdentity.telefone);
+      } else {
+        phoneInput.value = '';
+      }
+    }
+
     function populateClaimMemberSelect() {
       const select = $('claim-member-select');
       const emptyHint = $('claim-empty-team-hint');
@@ -2987,9 +4036,15 @@
       submitBtn.disabled = !hasTeam;
       emptyHint.classList.toggle('hidden', hasTeam);
 
-      if (hasTeam && state.lastMemberId && state.currentView === 'team') {
-        const exists = state.teamMembers.some((m) => m.id === state.lastMemberId);
-        if (exists) select.value = state.lastMemberId;
+      const preferredId =
+        (state.currentView === 'team' && state.memberIdentity && state.memberIdentity.memberId) ||
+        (state.currentView === 'team' && state.lastMemberId) ||
+        '';
+      if (hasTeam && preferredId && state.teamMembers.some((m) => m.id === preferredId)) {
+        select.value = preferredId;
+        syncClaimPhoneForMember(preferredId);
+      } else {
+        $('claim-phone-input').value = '';
       }
     }
 
@@ -3024,6 +4079,7 @@
         <p class="font-semibold text-gray-900">${escapeHtml(evt.cliente)}</p>
         <p class="text-xs text-gray-500">${escapeHtml(Rules.formatDateHeader(evt.data))} &middot; ${escapeHtml(evt.tipoBuffet)}</p>
         <p class="text-xs text-gray-700 pt-0.5">
+          ${evt.horarioSaida ? `Saída: <strong class="font-semibold text-gray-900">${escapeHtml(evt.horarioSaida)}</strong> &middot; ` : ''}
           Chegada: <strong class="font-semibold text-gold-700">${escapeHtml(evt.horarioChegada)}</strong> &middot; Evento: ${escapeHtml(evt.horarioInicio)} às ${escapeHtml(evt.horarioFim)}
         </p>
         <p class="text-[11px] text-gray-400">
@@ -3044,6 +4100,7 @@
       if (!state.activeClaim) return;
 
       const select = $('claim-member-select');
+      const phoneInput = $('claim-phone-input');
       const selectedId = select.value;
       const member = state.teamMembers.find((m) => m.id === selectedId);
 
@@ -3053,12 +4110,19 @@
         return;
       }
 
+      if (!Rules.isValidPhone(phoneInput.value)) {
+        showToast('Informe um WhatsApp válido com DDD para receber o lembrete 1 dia antes.', 'error');
+        phoneInput.focus();
+        return;
+      }
+
+      const cleanPhone = Rules.normalizePhone(phoneInput.value);
       const submitBtn = $('btn-confirm-claim');
       const { eventId, slotId, funcao } = state.activeClaim;
 
       setButtonBusy(submitBtn, true, 'Confirmando...');
       try {
-        const res = await dataStore.assignSlot(eventId, slotId, member.nome, member.id);
+        const res = await dataStore.assignSlot(eventId, slotId, member.nome, member.id, cleanPhone);
         if (!res.ok) {
           setButtonBusy(submitBtn, false);
           if (res.errorType === 'TIME_OVERLAP' || res.errorType === 'SAME_EVENT') {
@@ -3069,14 +4133,18 @@
           return;
         }
 
+        // Mantém o telefone sincronizado na coleção "equipe" e na sessão do colaborador
+        await dataStore.updateTeamMemberPhone(member.id, cleanPhone);
         if (state.currentView === 'team') {
           state.lastMemberId = member.id;
+          saveMemberIdentityLocal({ memberId: member.id, nome: member.nome, telefone: cleanPhone });
+          renderMemberIdentityBar();
         }
 
         state.activeClaim = null;
         setButtonBusy(submitBtn, false);
         closeModal('modal-claim');
-        showToast(`Vaga confirmada! ${member.nome} escalado(a) como ${funcao}.`, 'success');
+        showToast(`Vaga confirmada! ${member.nome} escalado(a) como ${funcao} (lembrete D-1 agendado).`, 'success');
       } catch (err) {
         console.error('[Firestore] Erro ao confirmar vaga:', err);
         setButtonBusy(submitBtn, false);
@@ -3087,34 +4155,50 @@
     // --- Admin: Gerenciamento Oficial de Membros da Equipe ---
     async function handleAddTeamMember(e) {
       e.preventDefault();
-      const input = $('team-member-name-input');
+      const nameInput = $('team-member-name-input');
+      const phoneInput = $('team-member-phone-input');
       const btn = $('btn-add-team-member');
-      const rawName = input.value;
+
+      if (phoneInput.value.trim() && !Rules.isValidPhone(phoneInput.value)) {
+        showToast('Telefone inválido. Use DDD + número (ex: (61) 99999-9999).', 'error');
+        phoneInput.focus();
+        return;
+      }
 
       setButtonBusy(btn, true, 'Salvando...');
       try {
-        const created = await dataStore.addTeamMember(rawName);
-        input.value = '';
+        const created = await dataStore.addTeamMember(nameInput.value, phoneInput.value);
+        nameInput.value = '';
+        phoneInput.value = '';
         renderAdminDashboard();
         showToast(`"${created.nome}" adicionado(a) à equipe oficial!`, 'success');
       } catch (err) {
         showToast(err.message || 'Erro ao adicionar colaborador.', 'error');
       } finally {
         setButtonBusy(btn, false);
-        input.focus();
+        nameInput.focus();
       }
     }
 
     async function handleSaveEditMember(memberId) {
-      const input = document.querySelector(`[data-edit-member-input="${memberId}"]`);
-      if (!input) return;
+      const nameInput = document.querySelector(`[data-edit-member-input="${memberId}"]`);
+      const phoneInput = document.querySelector(`[data-edit-member-phone="${memberId}"]`);
+      if (!nameInput) return;
+
+      const rawPhone = phoneInput ? phoneInput.value : '';
+      if (rawPhone.trim() && !Rules.isValidPhone(rawPhone)) {
+        showToast('Telefone inválido. Use DDD + número (ex: (61) 99999-9999).', 'error');
+        if (phoneInput) phoneInput.focus();
+        return;
+      }
+
       try {
-        const updated = await dataStore.updateTeamMember(memberId, input.value);
+        const updated = await dataStore.updateTeamMember(memberId, nameInput.value, rawPhone);
         state.editingMemberId = null;
         renderAdminDashboard();
-        showToast(`Nome atualizado para "${updated.nome}".`, 'success');
+        showToast(`Cadastro de "${updated.nome}" atualizado.`, 'success');
       } catch (err) {
-        showToast(err.message || 'Erro ao atualizar nome.', 'error');
+        showToast(err.message || 'Erro ao atualizar colaborador.', 'error');
       }
     }
 
@@ -3382,7 +4466,8 @@
       previewEl.textContent = `Período de bloqueio da equipe: ${chegada} até ${endRestTime}${nextDay} (término + ${interval.restHours}h).`;
     }
 
-    function openEventFormModal(eventToEdit) {
+    function openEventFormModal(eventToEdit, options = {}) {
+      const isDuplicate = Boolean(options && options.duplicate);
       const formError = $('event-form-error');
       formError.classList.add('hidden');
       formError.textContent = '';
@@ -3392,16 +4477,18 @@
       rolesList.innerHTML = '';
 
       if (eventToEdit) {
-        $('event-form-title').textContent = 'Editar Evento';
-        $('evt-id').value = eventToEdit.id;
-        $('evt-data').value = eventToEdit.data;
-        $('evt-cliente').value = eventToEdit.cliente;
+        $('event-form-title').textContent = isDuplicate ? 'Duplicar Evento' : 'Editar Evento';
+        $('evt-id').value = isDuplicate ? '' : eventToEdit.id;
+        $('evt-data').value = isDuplicate ? Rules.getTodayDateStr() : eventToEdit.data;
+        $('evt-cliente').value = isDuplicate ? `${eventToEdit.cliente} (Cópia)` : eventToEdit.cliente;
         $('evt-tipo').value = eventToEdit.tipoBuffet;
         $('evt-local').value = eventToEdit.local;
         $('evt-convidados').value = eventToEdit.convidados;
+        $('evt-saida').value = eventToEdit.horarioSaida || '';
         $('evt-chegada').value = eventToEdit.horarioChegada;
         $('evt-inicio').value = eventToEdit.horarioInicio;
         $('evt-fim').value = eventToEdit.horarioFim;
+        $('evt-observacoes').value = eventToEdit.observacoes || '';
 
         const grouped = Rules.groupSlotsByRole(eventToEdit.vagas);
         if (grouped.length > 0) {
@@ -3409,19 +4496,20 @@
         } else {
           addRoleRow('Auxiliar', 1);
         }
-        $('event-edit-slots-hint').classList.remove('hidden');
+        $('event-edit-slots-hint').classList.toggle('hidden', isDuplicate);
       } else {
         $('event-form-title').textContent = 'Novo Evento';
         $('evt-id').value = '';
-        const now = new Date();
-        $('evt-data').value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        $('evt-data').value = Rules.getTodayDateStr();
         $('evt-cliente').value = '';
         $('evt-tipo').value = 'Rodízio de Crepe Francês';
         $('evt-local').value = '';
         $('evt-convidados').value = 50;
+        $('evt-saida').value = '';
         $('evt-chegada').value = '18:00';
         $('evt-inicio').value = '20:00';
         $('evt-fim').value = '23:59';
+        $('evt-observacoes').value = '';
 
         addRoleRow('Crepeiro', 1);
         addRoleRow('Auxiliar', 1);
@@ -3458,9 +4546,11 @@
         tipoBuffet: $('evt-tipo').value.trim(),
         local: $('evt-local').value.trim(),
         convidados: parseInt($('evt-convidados').value, 10) || 30,
+        horarioSaida: $('evt-saida').value,
         horarioChegada: $('evt-chegada').value,
         horarioInicio: $('evt-inicio').value,
         horarioFim: $('evt-fim').value,
+        observacoes: $('evt-observacoes').value.trim(),
         funcoes
       };
 
@@ -3566,36 +4656,164 @@
       openModal('modal-whatsapp');
     }
 
-    // --- Autenticação Admin ---
-    function handleAdminLogin(e) {
+    // --- Autenticação Admin (Firebase Auth travado em clarassbuffet@gmail.com) ---
+    function setAdminAuthMode(mode) {
+      state.adminAuthMode = mode === 'register' ? 'register' : 'login';
+      const isRegister = state.adminAuthMode === 'register';
+
+      $('btn-auth-mode-login').className = !isRegister
+        ? 'px-3 py-2 rounded-md text-xs font-medium transition bg-white text-gray-900 shadow-sm'
+        : 'px-3 py-2 rounded-md text-xs font-medium transition text-gray-500 hover:text-gray-800';
+
+      $('btn-auth-mode-register').className = isRegister
+        ? 'px-3 py-2 rounded-md text-xs font-medium transition bg-white text-gray-900 shadow-sm'
+        : 'px-3 py-2 rounded-md text-xs font-medium transition text-gray-500 hover:text-gray-800';
+
+      $('admin-password-label').textContent = isRegister
+        ? 'Crie sua senha de acesso (mínimo 6 caracteres)'
+        : 'Senha de acesso';
+      $('admin-password-input').autocomplete = isRegister ? 'new-password' : 'current-password';
+      $('admin-confirm-password-wrap').classList.toggle('hidden', !isRegister);
+      $('admin-confirm-password-input').required = isRegister;
+      $('btn-admin-auth-submit').textContent = isRegister ? 'Cadastrar Senha e Entrar' : 'Entrar no Painel';
+      $('admin-login-error').classList.add('hidden');
+      $('admin-login-success').classList.add('hidden');
+    }
+
+    function translateFirebaseAuthError(error) {
+      const code = (error && error.code) || '';
+      if (code === 'auth/invalid-credential' || code === 'auth/wrong-password') {
+        return 'Senha incorreta. Se esqueceu, clique em "Esqueci minha senha" para enviar um link para clarassbuffet@gmail.com.';
+      }
+      if (code === 'auth/user-not-found') {
+        return 'Nenhuma senha foi cadastrada ainda para clarassbuffet@gmail.com. Use a aba "Cadastrar Senha" acima para definir sua primeira senha.';
+      }
+      if (code === 'auth/email-already-in-use') {
+        return 'A senha para clarassbuffet@gmail.com já foi cadastrada anteriormente. Clique em "Entrar" ou em "Esqueci minha senha" para redefinir por e-mail.';
+      }
+      if (code === 'auth/weak-password') {
+        return 'A senha precisa ter pelo menos 6 caracteres.';
+      }
+      if (code === 'auth/operation-not-allowed') {
+        return 'Ative o provedor "E-mail/senha" no Firebase Console (Authentication → Sign-in method) para habilitar o login e a recuperação por e-mail.';
+      }
+      if (code === 'auth/too-many-requests') {
+        return 'Muitas tentativas seguidas. Aguarde alguns minutos ou use "Esqueci minha senha".';
+      }
+      return 'Não foi possível autenticar agora. Verifique sua conexão e tente novamente.';
+    }
+
+    async function handleAdminLogin(e) {
       e.preventDefault();
-      const input = $('admin-password-input');
+      const passInput = $('admin-password-input');
+      const confirmInput = $('admin-confirm-password-input');
       const errorBox = $('admin-login-error');
-      if (input.value === CONFIG.ADMIN_PASSWORD) {
-        state.isAdminAuthenticated = true;
-        sessionStorage.setItem(CONFIG.ADMIN_SESSION_KEY, 'true');
-        input.value = '';
-        errorBox.classList.add('hidden');
-        renderAll();
-        showToast('Bem-vinda ao Painel de Administração!', 'success');
-      } else {
+      const successBox = $('admin-login-success');
+      const submitBtn = $('btn-admin-auth-submit');
+
+      errorBox.classList.add('hidden');
+      successBox.classList.add('hidden');
+
+      const password = passInput.value;
+      if (password.length < 6) {
+        errorBox.textContent = 'A senha deve ter no mínimo 6 caracteres.';
         errorBox.classList.remove('hidden');
-        input.focus();
-        input.select();
+        return;
+      }
+
+      if (state.adminAuthMode === 'register' && password !== confirmInput.value) {
+        errorBox.textContent = 'As senhas digitadas não coincidem. Verifique e tente novamente.';
+        errorBox.classList.remove('hidden');
+        confirmInput.focus();
+        return;
+      }
+
+      setButtonBusy(submitBtn, true, state.adminAuthMode === 'register' ? 'Cadastrando...' : 'Entrando...');
+      try {
+        // Sempre usa o e-mail fixo e imutável FIXED_ADMIN_EMAIL (clarassbuffet@gmail.com)
+        if (state.adminAuthMode === 'register') {
+          await createUserWithEmailAndPassword(auth, FIXED_ADMIN_EMAIL, password);
+          showToast('Senha cadastrada com sucesso! Bem-vinda ao Painel da Dona.', 'success');
+        } else {
+          await signInWithEmailAndPassword(auth, FIXED_ADMIN_EMAIL, password);
+          showToast('Bem-vinda ao Painel de Administração!', 'success');
+        }
+        passInput.value = '';
+        confirmInput.value = '';
+      } catch (err) {
+        console.error('[Firebase Auth] Erro no acesso admin:', err);
+        errorBox.textContent = translateFirebaseAuthError(err);
+        errorBox.classList.remove('hidden');
+      } finally {
+        setButtonBusy(submitBtn, false);
       }
     }
 
-    function handleAdminLogout() {
+    async function handleSendPasswordReset(triggerBtn) {
+      const errorBox = $('admin-login-error');
+      const successBox = $('admin-login-success');
+      if (errorBox) errorBox.classList.add('hidden');
+      if (successBox) successBox.classList.add('hidden');
+
+      if (triggerBtn) setButtonBusy(triggerBtn, true, 'Enviando...');
+      try {
+        // SEMPRE envia exclusivamente para clarassbuffet@gmail.com (não editável)
+        await sendPasswordResetEmail(auth, FIXED_ADMIN_EMAIL);
+        const msg = `E-mail de redefinição de senha enviado para ${FIXED_ADMIN_EMAIL}! Verifique sua caixa de entrada e spam.`;
+        if (successBox && !state.isAdminAuthenticated) {
+          successBox.textContent = msg;
+          successBox.classList.remove('hidden');
+        }
+        showToast(msg, 'success', 4500);
+      } catch (err) {
+        console.error('[Firebase Auth] Erro ao enviar recuperação de senha:', err);
+        const msg = translateFirebaseAuthError(err);
+        if (errorBox && !state.isAdminAuthenticated) {
+          errorBox.textContent = msg;
+          errorBox.classList.remove('hidden');
+        }
+        showToast(msg, 'error', 4500);
+      } finally {
+        if (triggerBtn) setButtonBusy(triggerBtn, false);
+      }
+    }
+
+    async function handleAdminLogout() {
+      try {
+        await signOut(auth);
+      } catch (err) {
+        console.error('[Firebase Auth] Erro ao sair:', err);
+      }
       state.isAdminAuthenticated = false;
-      sessionStorage.removeItem(CONFIG.ADMIN_SESSION_KEY);
       state.currentView = 'team';
       renderAll();
       showToast('Você saiu do Painel da Dona.', 'info');
     }
 
+    function initAdminAuthObserver() {
+      onAuthStateChanged(auth, (user) => {
+        const isOfficialOwner = Boolean(
+          user && user.email && user.email.toLowerCase() === FIXED_ADMIN_EMAIL.toLowerCase()
+        );
+        state.isAdminAuthenticated = isOfficialOwner;
+        renderAll();
+      });
+    }
+
     // =========================================================================
     // 8. CONEXÃO TEMPO REAL COM FIRESTORE E EVENT LISTENERS
     // =========================================================================
+    function maybePromptMemberOnboarding() {
+      if (state.onboardingPromptedThisSession) return;
+      if (state.currentView !== 'team') return;
+      if (state.isAdminAuthenticated) return;
+      if (state.memberIdentity && state.memberIdentity.memberId && Rules.isValidPhone(state.memberIdentity.telefone)) {
+        return;
+      }
+      state.onboardingPromptedThisSession = true;
+      openOnboardingModal();
+    }
+
     function startFirestoreSync() {
       if (typeof state.unsubscribe === 'function') {
         state.unsubscribe();
@@ -3614,12 +4832,32 @@
 
       state.unsubscribeTeam = dataStore.subscribeTeamMembers((members) => {
         state.teamMembers = members;
+        state.teamLoaded = true;
+
+        // Mantém identidade salva sincronizada se a dona editou nome/telefone
+        if (state.memberIdentity) {
+          const updatedMember = members.find((m) => m.id === state.memberIdentity.memberId);
+          if (updatedMember) {
+            saveMemberIdentityLocal({
+              memberId: updatedMember.id,
+              nome: updatedMember.nome,
+              telefone: updatedMember.telefone || state.memberIdentity.telefone || ''
+            });
+          }
+        }
+
+        renderMemberIdentityBar();
         if (state.currentView === 'admin' && state.isAdminAuthenticated) {
           renderAdminDashboard();
         }
         if (!$('modal-claim').classList.contains('hidden')) {
           populateClaimMemberSelect();
         }
+        if (!$('modal-member-onboarding').classList.contains('hidden')) {
+          populateOnboardingSelect();
+        }
+
+        maybePromptMemberOnboarding();
       });
 
       state.isLoading = true;
@@ -3634,6 +4872,7 @@
           state.connectionStatus = 'live';
           $('firestore-error-banner').classList.add('hidden');
           renderAll();
+          maybePromptMemberOnboarding();
         },
         (error) => {
           state.isLoading = false;
@@ -3837,14 +5076,46 @@
       document.addEventListener('click', (e) => {
         const actionBtn = e.target.closest('[data-action]');
         if (actionBtn) {
-          const { action, eventId, slotId, memberId } = actionBtn.dataset;
+          const { action, eventId, slotId, memberId, sent } = actionBtn.dataset;
           if (action === 'open-claim') openClaimModal(eventId, slotId);
           else if (action === 'admin-remove-slot') requestRemoveSlot(eventId, slotId);
-          else if (action === 'admin-edit-event') {
+          else if (action === 'admin-duplicate-event') {
+            const evt = state.events.find((item) => item.id === eventId);
+            if (evt) openEventFormModal(evt, { duplicate: true });
+          } else if (action === 'admin-edit-event') {
             const evt = state.events.find((item) => item.id === eventId);
             if (evt) openEventFormModal(evt);
           } else if (action === 'admin-delete-event') requestDeleteEvent(eventId);
-          else if (action === 'start-edit-member') {
+          else if (action === 'send-reminder-whatsapp') {
+            const evt = state.events.find((item) => item.id === eventId);
+            const slot = evt && (evt.vagas || []).find((v) => v.id === slotId);
+            if (evt && slot && slot.ocupante) {
+              const phone = resolveSlotPhone(slot);
+              const waNum = Rules.toWhatsAppNumber(phone);
+              if (!waNum) {
+                showToast('Colaborador sem WhatsApp cadastrado.', 'error');
+              } else {
+                const msg = Rules.formatMemberReminderWhatsApp(evt, slot, slot.ocupante);
+                window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+                dataStore.markReminderSent(eventId, slotId, true).catch(() => {});
+                showToast(`Lembrete aberto no WhatsApp de ${slot.ocupante}!`, 'success');
+              }
+            }
+          } else if (action === 'copy-reminder-text') {
+            const evt = state.events.find((item) => item.id === eventId);
+            const slot = evt && (evt.vagas || []).find((v) => v.id === slotId);
+            if (evt && slot && slot.ocupante) {
+              const msg = Rules.formatMemberReminderWhatsApp(evt, slot, slot.ocupante);
+              copyTextToClipboard(msg).then((ok) => {
+                if (ok) showToast(`Lembrete de ${slot.ocupante} copiado!`, 'success');
+              });
+            }
+          } else if (action === 'toggle-reminder-sent') {
+            const markAsSent = sent !== 'true';
+            dataStore.markReminderSent(eventId, slotId, markAsSent).then(() => {
+              showToast(markAsSent ? 'Lembrete marcado como enviado.' : 'Lembrete marcado como pendente.', 'info');
+            }).catch(() => showToast('Erro ao atualizar status do lembrete.', 'error'));
+          } else if (action === 'start-edit-member') {
             state.editingMemberId = memberId;
             renderAdminTeamList();
             setTimeout(() => {
@@ -3866,11 +5137,53 @@
         if (closeBtn) closeModal(closeBtn.dataset.closeModal);
       });
 
+      // Máscara automática de telefone WhatsApp nos campos tel
+      const attachPhoneMask = (el) => {
+        if (!el) return;
+        el.addEventListener('input', (e) => {
+          e.target.value = Rules.formatPhoneDisplay(e.target.value);
+        });
+      };
+      attachPhoneMask($('onboarding-phone-input'));
+      attachPhoneMask($('claim-phone-input'));
+      attachPhoneMask($('team-member-phone-input'));
+      document.addEventListener('input', (e) => {
+        if (e.target && e.target.dataset && e.target.dataset.editMemberPhone) {
+          e.target.value = Rules.formatPhoneDisplay(e.target.value);
+        }
+      });
+
+      // Onboarding do Colaborador (Nome + Telefone na entrada do site)
+      $('btn-open-onboarding').addEventListener('click', openOnboardingModal);
+      $('onboarding-member-select').addEventListener('change', (e) => {
+        const mem = state.teamMembers.find((m) => m.id === e.target.value);
+        if (mem && mem.telefone) {
+          $('onboarding-phone-input').value = Rules.formatPhoneDisplay(mem.telefone);
+        }
+      });
+      $('onboarding-form').addEventListener('submit', handleOnboardingSubmit);
+      $('btn-onboarding-skip').addEventListener('click', () => {
+        closeModal('modal-member-onboarding');
+      });
+      $('btn-onboarding-admin').addEventListener('click', () => {
+        closeModal('modal-member-onboarding');
+        state.currentView = 'admin';
+        renderAll();
+        if (!state.isAdminAuthenticated) {
+          setTimeout(() => $('admin-password-input').focus(), 80);
+        }
+      });
+
       document.addEventListener('keydown', (e) => {
         // Enter no campo inline de edição de membro salva diretamente
-        if (e.key === 'Enter' && e.target && e.target.dataset && e.target.dataset.editMemberInput) {
+        if (
+          e.key === 'Enter' &&
+          e.target &&
+          e.target.dataset &&
+          (e.target.dataset.editMemberInput || e.target.dataset.editMemberPhone)
+        ) {
           e.preventDefault();
-          handleSaveEditMember(e.target.dataset.editMemberInput);
+          handleSaveEditMember(e.target.dataset.editMemberInput || e.target.dataset.editMemberPhone);
           return;
         }
         if (e.key === 'Escape') {
@@ -3884,7 +5197,10 @@
         }
       });
 
-      // Modal Pegar Vaga (Seletor Oficial)
+      // Modal Pegar Vaga (Seletor Oficial + WhatsApp)
+      $('claim-member-select').addEventListener('change', (e) => {
+        syncClaimPhoneForMember(e.target.value);
+      });
       $('claim-form').addEventListener('submit', handleClaimSubmit);
 
       // Modal Confirmação
@@ -3901,13 +5217,29 @@
         }
       });
 
-      // Admin Login / Logout
+      // Admin Login / Cadastro de Senha / Recuperação Fixa (clarassbuffet@gmail.com)
+      $('btn-auth-mode-login').addEventListener('click', () => setAdminAuthMode('login'));
+      $('btn-auth-mode-register').addEventListener('click', () => setAdminAuthMode('register'));
       $('admin-login-form').addEventListener('submit', handleAdminLogin);
+      $('btn-forgot-password').addEventListener('click', () => handleSendPasswordReset($('btn-forgot-password')));
+      $('btn-admin-send-reset-email').addEventListener('click', () => handleSendPasswordReset($('btn-admin-send-reset-email')));
       $('btn-toggle-password').addEventListener('click', () => {
         const input = $('admin-password-input');
         input.type = input.type === 'password' ? 'text' : 'password';
       });
       $('btn-admin-logout').addEventListener('click', handleAdminLogout);
+
+      // Relatórios e Organização do Admin
+      $('report-month-filter').addEventListener('change', (e) => {
+        state.reportMonth = e.target.value;
+        renderAdminReports();
+      });
+      $('btn-export-csv').addEventListener('click', exportScheduleCsv);
+      $('btn-print-schedule').addEventListener('click', () => {
+        state.adminTab = 'events';
+        renderAdminDashboard();
+        setTimeout(() => window.print(), 120);
+      });
 
       // Admin Ações
       $('btn-new-event').addEventListener('click', () => openEventFormModal(null));
@@ -3976,7 +5308,9 @@
 
     // Inicialização
     populateStaticFormOptions();
+    setAdminAuthMode('login');
     bindEvents();
+    initAdminAuthObserver();
     startFirestoreSync();
   </script>
 </body>
